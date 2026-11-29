@@ -20,7 +20,7 @@
   "description": "当サイトの早見表（給与収入300万〜800万円・25万円刻み×家族構成3区分）にもとづき、ふるさと納税の控除上限額の目安と寄附済み額を差し引いた今年の残り枠、自己負担2,000円を除く控除対象額目安を即時計算します。",
   "inLanguage": "ja",
   "datePublished": "2026-11-12",
-  "dateModified": "2026-11-18",
+  "dateModified": "2026-11-29",
   "author": {
     "@type": "Organization",
     "name": "ふるさと納税限度額ナビ編集部"
@@ -105,7 +105,7 @@
   "url": "https://kurashinavi.dpdns.org/furusato/simulator/",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Web",
-  "dateModified": "2026-11-18",
+  "dateModified": "2026-11-29",
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}
 }
 </script>
@@ -481,6 +481,19 @@
   </div>
   </dl>
   </section>
+
+<section class="card" aria-label="詳細計算モード">
+<h2>詳細計算モード｜住民税決定通知書の「所得割額」から上限を計算</h2>
+<p>上の簡易シミュレーターは年収と家族構成からの目安です。手元に<strong>住民税決定通知書</strong>（特別徴収税額の決定通知書）がある場合は、そこに印字された<strong>所得割額（税額控除前）</strong>を使うと、家族構成や各種控除をすでに反映した、より実額に近い上限を計算できます。所得割額の通知書での確認場所は<a href="../keisan/">限度額の計算方法のページ</a>で図解しています。</p>
+<form id="dmForm" onsubmit="return false;">
+<p><label for="dmShodoku">住民税所得割額（円）<br><input type="number" id="dmShodoku" min="0" step="100" value="287000" inputmode="numeric" style="width:100%;max-width:320px;padding:10px;font-size:16px;"></label></p>
+<p><label for="dmKazei">所得税の課税所得（円）<br><input type="number" id="dmKazei" min="0" step="1000" value="3000000" inputmode="numeric" style="width:100%;max-width:320px;padding:10px;font-size:16px;"></label><br><small>源泉徴収票の「給与所得控除後の金額」から「所得控除の額の合計額」を差し引いた金額です。所得税の限界税率の判定に使います。</small></p>
+<p><label><input type="checkbox" id="dmLoan"> 住宅ローン控除（住宅借入金等特別控除）を住民税で受けている</label></p>
+<p><button type="button" id="dmCalc" style="padding:12px 28px;font-size:16px;cursor:pointer;">詳細計算する</button></p>
+</form>
+<div id="dmResult" aria-live="polite"></div>
+<p><small>計算式：控除上限額 ＝ 住民税所得割額 × 20％ ÷（90％ − 所得税率 × 1.021）＋ 5,000円（総務省が示す控除の仕組みに基づく）。計算例：所得割額287,000円・所得税率10％ → 約76,900円となり、総務省の目安（年収600万円・独身で77,000円）とほぼ一致します。住宅ローン控除や医療費控除などの状況によって実際の上限は前後するため、最終確認はお住まいの市区町村への問い合わせが確実です。</small></p>
+</section>
 </main>
 
 <footer class="site-footer">
@@ -566,6 +579,36 @@
       }
     });
   }
+})();
+</script>
+
+<script>
+(function(){
+  function rateFor(kazei){
+    if(kazei<=1950000) return 0.05;
+    if(kazei<=3300000) return 0.10;
+    if(kazei<=6950000) return 0.20;
+    if(kazei<=9000000) return 0.23;
+    if(kazei<=18000000) return 0.33;
+    if(kazei<=40000000) return 0.40;
+    return 0.45;
+  }
+  document.getElementById('dmCalc').addEventListener('click',function(){
+    var shodoku=parseFloat(document.getElementById('dmShodoku').value)||0;
+    var kazei=parseFloat(document.getElementById('dmKazei').value)||0;
+    var loan=document.getElementById('dmLoan').checked;
+    var rate=rateFor(kazei);
+    var limit=Math.floor((shodoku*0.2/(0.9-rate*1.021)+5000)/100)*100;
+    var out='';
+    if(shodoku<=0){
+      out='<p><strong>所得割額が0円のため、自己負担2,000円で収まる寄附枠はありません。</strong>住民税が非課税の場合、ふるさと納税の控除は受けられません。</p>';
+    } else {
+      out='<p>適用される所得税率：<strong>'+Math.round(rate*100)+'%</strong>（課税所得 '+kazei.toLocaleString('ja-JP')+'円から判定）</p>';
+      out+='<p>あなたの控除上限額の目安は <strong style="font-size:1.3em;">'+limit.toLocaleString('ja-JP')+'円</strong> です。この金額までの寄附なら、自己負担は原則2,000円に収まります。</p>';
+      if(loan) out+='<p><strong>注意：</strong>住宅ローン控除を住民税で受けている場合、所得割の枠を住宅ローン控除が先に使うため、ふるさと納税の特例分が上限まで入りきらないことがあります。実際の上限は市区町村の住民税担当窓口で確認してください。</p>';
+    }
+    document.getElementById('dmResult').innerHTML=out;
+  });
 })();
 </script>
 </body>
