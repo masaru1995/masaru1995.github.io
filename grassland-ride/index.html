@@ -1,21 +1,40 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Grassland / Endless Ride</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Grassland / Endless Ride — Pro</title>
 <style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101b24;color:#fff;font:13px system-ui}canvas{display:block}#hud{position:fixed;inset:0;pointer-events:none;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;text-shadow:0 2px 8px #000}h1{font-weight:300;font-size:clamp(20px,4vw,48px);letter-spacing:.18em;margin:4px 0}small{letter-spacing:.14em}#info{align-self:flex-end;text-align:right}#error{position:fixed;top:40%;left:10%;right:10%;color:white;white-space:pre-wrap} </style></head>
-<body><div id="hud"><div><small>FIELD NOTES / 01</small><h1>THE LONG WAY</h1></div><div id="info">SCROLL / PINCH · LENS<br><span id="stats"></span><br>H · HUD / SPACE · PAUSE</div></div><div id="error"></div>
+<body><div id="hud"><div><small>FIELD NOTES / 02</small><h1>THE LONG WAY</h1></div><div id="info">SCROLL / PINCH · LENS<br><span id="stats"></span><br>H · HUD / SPACE · PAUSE</div></div><div id="error"></div>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+
 // EDIT THIS OBJECT TO MAKE ANOTHER FILM.
 const CONFIG = {
   speed: 19, fisheyeStrength: 1, initialLens: 0.15,
-  particleCount: 850, particleType: 'pollen', // pollen | seed | rain
+  particleCount: 850, particleType: 'pollen',
   cloudAmount: 0.62, weather: 0.12, wind: [0.8,0.2],
-  sun: { elevation: 13, azimuth: 225, color: '#ffd2a0', intensity: 3.2 },
-  skyTop: '#527ca3', skyHorizon: '#e1bda0', grass: '#718451',
-  road: '#786e60', bike: '#a83b27', jacket: '#28353c',
+  sun: { elevation: 14, azimuth: 228, color: '#ffd9ae', intensity: 2.8 },
+  skyHorizon: '#dcdcc8',
   fov: 44, camera: [3.7,2.25,6.8], anchor: [0,1.25,-0.5],
   roadWidth: 3.8, segmentLength: 18, segmentCount: 14,
-  grassPerSegment: 430, roadsidePerSegment: 18, seed: 4281,
-  maxPixelRatio: 1.5, cloudScale: 0.65, exposure: 1.05, hud: true
+  seed: 4281, maxPixelRatio: 1.5, exposure: 1.02, hud: true,
+  envIntensity: 0.35,
+  assets: {
+    hdri: 'https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/evening_meadow_2k.hdr',
+    grassDiff: 'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_diff_1k.jpg',
+    grassNor: 'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_nor_gl_1k.jpg',
+    grassRough: 'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_rough_1k.jpg',
+    bike: 'https://cdn.3dassets.dev/assets/15415/v1/model.glb',
+    oak: 'https://cdn.3dassets.dev/assets/38720/v1/model.glb',
+    pine: 'https://cdn.3dassets.dev/assets/38716/v1/model.glb',
+    birch: 'https://cdn.3dassets.dev/assets/38726/v1/model.glb',
+    bush: 'https://cdn.3dassets.dev/assets/38735/v1/model.glb',
+    tuft: 'https://cdn.3dassets.dev/assets/38745/v1/model.glb',
+    flowers: 'https://cdn.3dassets.dev/assets/38751/v1/model.glb',
+    boulder: 'https://cdn.3dassets.dev/assets/38756/v1/model.glb',
+  }
 };
 const clamp=THREE.MathUtils.clamp, mod=THREE.MathUtils.euclideanModulo;
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
@@ -23,84 +42,258 @@ const TAU=Math.PI*2; let seed=CONFIG.seed>>>0;
 function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
 function range(a,b){return a+(b-a)*rand();}
 function smooth(a,b,x){let u=clamp((x-a)/(b-a),0,1);return u*u*(3-2*u);}
-const scene=new THREE.Scene(); scene.fog=new THREE.FogExp2(CONFIG.skyHorizon,0.009);
+
+const scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(CONFIG.skyHorizon,0.006);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,CONFIG.maxPixelRatio));
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=CONFIG.exposure;
-renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.prepend(renderer.domElement);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+document.body.prepend(renderer.domElement);
 const camera=new THREE.PerspectiveCamera(CONFIG.fov,1,0.08,1200);
 const sunDir=V(); const sunColor=new THREE.Color(CONFIG.sun.color);
 const elev=THREE.MathUtils.degToRad(CONFIG.sun.elevation), az=THREE.MathUtils.degToRad(CONFIG.sun.azimuth);
 sunDir.set(Math.cos(elev)*Math.sin(az),Math.sin(elev),Math.cos(elev)*Math.cos(az)).normalize();
-scene.add(new THREE.HemisphereLight(CONFIG.skyTop,CONFIG.grass,1.65));
-const sun=new THREE.DirectionalLight(sunColor,CONFIG.sun.intensity);sun.position.copy(sunDir).multiplyScalar(80);scene.add(sun);
-// 3D volumetric cloud density, sampled in world space along view rays.
-const skyUniforms={uTime:{value:0},uStation:{value:0},uSun:{value:sunDir},uSunColor:{value:sunColor},uAmount:{value:CONFIG.cloudAmount},uWeather:{value:CONFIG.weather},uWind:{value:new THREE.Vector2(...CONFIG.wind)},uTop:{value:new THREE.Color(CONFIG.skyTop)},uHorizon:{value:new THREE.Color(CONFIG.skyHorizon)}};
-const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:skyUniforms,
-vertexShader:`varying vec3 vWorld;void main(){vWorld=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vWorld,1.);}`,
-fragmentShader:`varying vec3 vWorld;uniform float uTime,uStation,uAmount,uWeather;uniform vec3 uSun,uSunColor,uTop,uHorizon;uniform vec2 uWind;
-float hash(vec3 p){p=fract(p*.3183099+vec3(.1,.2,.3));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
-float noise3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
-float density(vec3 p){vec3 q=p*vec3(.028,.065,.028);q.xz-=uWind*uTime*.025;float n=.58*noise3(q)+.27*noise3(q*2.03)+.15*noise3(q*4.17);float layer=smoothstep(24.,34.,p.y)*(1.-smoothstep(49.,65.,p.y));return max(0.,n-mix(.82,.28,clamp(uAmount,0.,1.)))*layer*2.8;}
-void main(){vec3 d=normalize(vWorld-cameraPosition);float h=max(d.y,0.);float mu=max(dot(d,uSun),0.);vec3 col=mix(uHorizon,uTop,smoothstep(0.,.8,h));col+=uSunColor*(.13*pow(mu,10.)+2.4*pow(mu,900.));col=mix(col,vec3(.27,.31,.35),uWeather*.45);
-if(d.y>.012 && uAmount>.001){vec3 origin=cameraPosition+vec3(0,0,-uStation);float a=max(0.,(24.-origin.y)/d.y);float b=min(850.,(65.-origin.y)/d.y);if(b>a){float stepLen=(b-a)/20.;float trans=1.;vec3 accum=vec3(0.);for(int i=0;i<20;i++){vec3 p=origin+d*(a+(float(i)+.5)*stepLen);float den=density(p);if(den>.002){float shade=exp(-density(p+uSun*8.)*1.8);vec3 light=mix(vec3(.35,.41,.48),uSunColor*1.15,shade)*mix(1.,.58,uWeather);light+=uSunColor*.20*pow(mu,8.);float alpha=1.-exp(-den*stepLen*.065);accum+=trans*alpha*light;trans*=1.-alpha;if(trans<.015)break;}}col=mix(col,accum+trans*col,smoothstep(.012,.075,d.y));}}
-gl_FragColor=vec4(col,1.);#include <tonemapping_fragment>
-#include <colorspace_fragment>
-}`.replace(';#include',';\n#include')});
-// Render clouds to a reduced-resolution target, then use a sky sphere with that image.
-const skyScene=new THREE.Scene();const sky=new THREE.Mesh(new THREE.SphereGeometry(950,32,16),skyMat);sky.frustumCulled=false;skyScene.add(sky);
-const skyTarget=new THREE.WebGLRenderTarget(1,1,{depthBuffer:false,type:THREE.HalfFloatType});
-const skyBackground=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{tex:{value:skyTarget.texture}},vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,1.,1.);}`,fragmentShader:`varying vec2 vUv;uniform sampler2D tex;void main(){gl_FragColor=texture2D(tex,vUv);}`}));skyBackground.renderOrder=-1000;skyBackground.frustumCulled=false;scene.add(skyBackground);
+scene.add(new THREE.HemisphereLight(0xbfd4e6,0x59683f,.4));
+const sun=new THREE.DirectionalLight(sunColor,CONFIG.sun.intensity);
+sun.position.copy(sunDir).multiplyScalar(70);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+sun.shadow.camera.left=-42;sun.shadow.camera.right=42;sun.shadow.camera.top=42;sun.shadow.camera.bottom=-42;
+sun.shadow.camera.near=5;sun.shadow.camera.far=180;sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.05;
+scene.add(sun);scene.add(sun.target);
+
 const mat=(color,roughness=.86,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
-const grassMat=mat(CONFIG.grass),roadMat=mat(CONFIG.road),edgeMat=mat('#b2a187'),rubber=mat('#16191b'),metal=mat('#626b70',.27,.75),dark=mat('#272d30'),paint=mat(CONFIG.bike,.32,.35),jacket=mat(CONFIG.jacket),pants=mat('#26323e'),helmet=mat('#dfd5bd',.24),visor=mat('#172a35',.19,.55);
-const dummy=new THREE.Object3D();const color=new THREE.Color();
 function mesh(g,m,parent,x=0,y=0,z=0){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);parent.add(o);return o;}
 function ball(parent,m,x,y,z,sx,sy,sz){const o=mesh(new THREE.SphereGeometry(1,20,12),m,parent,x,y,z);o.scale.set(sx,sy,sz);return o;}
 function box(parent,m,x,y,z,sx,sy,sz){return mesh(new THREE.BoxGeometry(sx,sy,sz),m,parent,x,y,z);}
-function rod(parent,m,a,b,r){const av=V(...a),bv=V(...b),v=bv.clone().sub(av);const o=mesh(new THREE.CylinderGeometry(r,r,v.length(),10),m,parent);o.position.copy(av).add(bv).multiplyScalar(.5);o.quaternion.setFromUnitVectors(V(0,1,0),v.normalize());return o;}
-// Procedural motorcycle and rider. Forward is -Z; replace this group with GLB if desired.
-const bike=new THREE.Group();scene.add(bike);const wheels=[];
-for(const z of [-1.03,.97]){const w=new THREE.Group();w.position.set(0,.43,z);bike.add(w);wheels.push(w);const tire=mesh(new THREE.TorusGeometry(.33,.105,12,36),rubber,w);tire.rotation.y=Math.PI/2;const rim=mesh(new THREE.TorusGeometry(.245,.025,8,28),metal,w);rim.rotation.y=Math.PI/2;for(let i=0;i<10;i++){let a=i*TAU/10;rod(w,metal,[0,0,0],[0,.245*Math.cos(a),.245*Math.sin(a)],.013);}const hub=mesh(new THREE.CylinderGeometry(.105,.105,.22,16),metal,w);hub.rotation.z=Math.PI/2;}
-for(const x of [-.16,.16]){rod(bike,metal,[x,.43,-1.03],[x,1.13,-.67],.035);rod(bike,dark,[x,.43,.97],[x,.8,.12],.045);rod(bike,paint,[x,.58,.15],[x,1.08,-.46],.052);}
-ball(bike,paint,0,1.02,-.32,.33,.27,.55);box(bike,rubber,0,1.04,.43,.45,.13,.68);box(bike,metal,0,.68,-.05,.48,.43,.55);for(let i=0;i<5;i++)box(bike,dark,0,.55+i*.075,-.05,.52,.025,.48);
-rod(bike,metal,[.31,.56,-.1],[.31,.64,.99],.065);rod(bike,metal,[-.45,1.18,-.75],[.45,1.18,-.75],.034);ball(bike,helmet,0,1.05,-.91,.19,.15,.1);ball(bike,paint,0,.94,1.03,.17,.09,.08);box(bike,dark,0,.81,1.16,.2,.18,.025);
-const rider=new THREE.Group();bike.add(rider);const torso=ball(rider,jacket,0,1.42,.23,.28,.43,.23);torso.rotation.x=-.37;ball(rider,pants,0,1.13,.32,.27,.18,.24);ball(rider,helmet,0,1.91,-.03,.23,.25,.23);ball(rider,visor,0,1.94,-.19,.19,.105,.10);
-for(const x of [-1,1]){rod(rider,jacket,[x*.22,1.65,.1],[x*.36,1.42,-.36],.085);rod(rider,jacket,[x*.36,1.42,-.36],[x*.40,1.19,-.75],.068);ball(rider,rubber,x*.40,1.19,-.75,.08,.06,.08);rod(rider,pants,[x*.19,1.18,.32],[x*.33,.86,-.05],.105);rod(rider,pants,[x*.33,.86,-.05],[x*.29,.57,.38],.085);box(rider,rubber,x*.30,.55,.32,.16,.15,.27);}
-// Soft contact shadow (no shadow-map cost).
-const c=document.createElement('canvas');c.width=c.height=128;const ctx=c.getContext('2d');const grad=ctx.createRadialGradient(64,64,0,64,64,64);grad.addColorStop(0,'rgba(0,0,0,.65)');grad.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=grad;ctx.fillRect(0,0,128,128);const shadow=mesh(new THREE.PlaneGeometry(2.0,3.6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}),scene,0,.022,0);shadow.rotation.x=-Math.PI/2;
+function rod(parent,m,a,b,r){const av=V(...a),bv=V(...b),v=bv.clone().sub(av);const o=mesh(new THREE.CylinderGeometry(r,r,v.length(),10),m,parent);o.position.copy(av).add(bv).multiplyScalar(.5);o.quaternion.setFromUnitVectors(V(0,1,0),v.normalize());o.castShadow=true;return o;}
+
 // Station is the only accumulated travel coordinate. Periodic height keeps recycled terrain seams continuous.
 const L=CONFIG.segmentLength,N=CONFIG.segmentCount,cycle=L*N,R=CONFIG.roadWidth;
 function heightAt(x,s){const edge=smooth(R*.5,R*.5+6,Math.abs(x));return edge*(.38*Math.sin(x*.24)+.55*Math.sin(s*TAU/cycle*3+x*.11)+.22*Math.cos(s*TAU/cycle*7-x*.2));}
-function terrainGeo(index){const g=new THREE.PlaneGeometry(144,L,72,12);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,heightAt(p.getX(i),index*L-p.getZ(i)));g.computeVertexNormals();return g;}
-const blade=new THREE.BufferGeometry();blade.setAttribute('position',new THREE.Float32BufferAttribute([-.045,0,0,.045,0,0,.018,.32,.045, .045,0,0,.06,.17,.025,.018,.32,.045],3));blade.computeVertexNormals();const bladeMat=new THREE.MeshStandardMaterial({color:'white',side:THREE.DoubleSide,roughness:1});
-const segments=[];const postGeo=new THREE.BoxGeometry(.11,.75,.12);const rockGeo=new THREE.DodecahedronGeometry(1,0);
-for(let i=0;i<N;i++){const g=new THREE.Group();scene.add(g);segments.push(g);mesh(terrainGeo(i),grassMat,g);const road=mesh(new THREE.PlaneGeometry(R,L),roadMat,g,0,.018,0);road.rotation.x=-Math.PI/2;for(const side of [-1,1]){const edge=mesh(new THREE.PlaneGeometry(.12,L),edgeMat,g,side*(R/2-.08),.023,0);edge.rotation.x=-Math.PI/2;}
-const grass=new THREE.InstancedMesh(blade,bladeMat,CONFIG.grassPerSegment);grass.frustumCulled=false;g.add(grass);for(let j=0;j<grass.count;j++){const x=(rand()<.5?-1:1)*range(R*.5+.1,26),z=range(-L/2,L/2);dummy.position.set(x,heightAt(x,i*L-z),z);dummy.rotation.set(0,range(0,TAU),range(-.22,.22));dummy.scale.setScalar(range(.65,2.3));dummy.updateMatrix();grass.setMatrixAt(j,dummy.matrix);color.setHSL(range(.17,.27),range(.25,.52),range(.23,.46));grass.setColorAt(j,color);}grass.instanceMatrix.needsUpdate=true;grass.instanceColor.needsUpdate=true;
-const rocks=new THREE.InstancedMesh(rockGeo,mat('#73786a'),CONFIG.roadsidePerSegment);rocks.frustumCulled=false;g.add(rocks);for(let j=0;j<rocks.count;j++){let x=(rand()<.5?-1:1)*range(R/2+.5,32),z=range(-L/2,L/2),r=range(.13,.56);dummy.position.set(x,heightAt(x,i*L-z)+r*.25,z);dummy.rotation.set(0,range(0,TAU),0);dummy.scale.set(r,r*.55,r*.8);dummy.updateMatrix();rocks.setMatrixAt(j,dummy.matrix);}rocks.instanceMatrix.needsUpdate=true;
-if(i%2===0)for(const side of [-1,1]){let x=side*(R/2+.5);mesh(postGeo,edgeMat,g,x,heightAt(x,i*L)+.375,0);box(g,dark,x,heightAt(x,i*L)+.61,0,.12,.15,.13);}}
-// Single landscape parent; all distant elements use the same closed 140-second path.
+
+const dummy=new THREE.Object3D();
+const rig=new THREE.Group();scene.add(rig);       // bike + rider, forward = -Z
 const landscape=new THREE.Group();scene.add(landscape);
-for(let row=0;row<3;row++){const m=mat(['#8b9b99','#708b87','#506e66'][row]);for(let i=0;i<19;i++){let x=(i-9)*33+range(-15,15),z=-330+row*62+range(-12,12),h=range(20,61)*(1-row*.14);let mountain=mesh(new THREE.ConeGeometry(range(27,54),h,7,1),m,landscape,x,h*.36-4,z);mountain.rotation.y=range(0,TAU);mountain.scale.z=range(.7,1.5);}}
-const meadow=mesh(new THREE.PlaneGeometry(1600,1600),grassMat,landscape,0,-1.15,-300);meadow.rotation.x=-Math.PI/2;
-const castle=new THREE.Group();castle.position.set(-61,1,-127);landscape.add(castle);const stone=mat('#aaa397');box(castle,stone,0,4,0,13,8,6);for(const x of [-6,6]){box(castle,stone,x,6,0,3.4,12,4);for(let j=0;j<3;j++)box(castle,stone,x-1.15+j*1.15,12.4,0,.55,.8,4);}box(castle,dark,0,1.6,3.02,2.4,3.2,.04);
-// Fixed particle pool. Alpha is per instance; shared sun and weather drive highlights.
-const P=Math.max(0,Math.floor(CONFIG.particleCount));const particleGeo=new THREE.PlaneGeometry(1,1);const alphaAttr=new THREE.InstancedBufferAttribute(new Float32Array(P),1);particleGeo.setAttribute('aFade',alphaAttr);
-const particleMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{uSun:{value:sunDir},uColor:{value:sunColor},uWeather:{value:CONFIG.weather},uRain:{value:CONFIG.particleType==='rain'?1:0}},vertexShader:`attribute float aFade;varying vec2 vUv;varying float vFade;varying vec3 vPos;void main(){vUv=uv;vFade=aFade;vec4 p=modelMatrix*instanceMatrix*vec4(position,1.);vPos=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`,fragmentShader:`varying vec2 vUv;varying float vFade;varying vec3 vPos;uniform vec3 uSun,uColor;uniform float uWeather,uRain;void main(){vec2 q=vUv*2.-1.;float a=pow(max(0.,1.-length(q)),.8)*vFade;float glint=pow(max(0.,dot(normalize(cameraPosition-vPos),-uSun)),4.);vec3 col=mix(vec3(.9,.77,.45),uColor,glint*.7);col=mix(col,vec3(.65,.78,.9),max(uRain,uWeather*.6));gl_FragColor=vec4(col,a*.85);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}`});
-const particles=new THREE.InstancedMesh(particleGeo,particleMat,P);particles.frustumCulled=false;particles.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(particles);const seeds=Array.from({length:P},()=>({z:range(0,34),x:range(-12,12),y:range(.1,5.4),phase:range(0,TAU),size:range(.025,.08)}));
+const segments=[];
+let wheels=[], particleSys=null, tuftSys=null, flowerSys=null;
+
+async function init(){
+  const texLoader=new THREE.TextureLoader();
+  const loadTex=(url,srgb)=>{const t=texLoader.load(url);t.wrapS=t.wrapT=THREE.RepeatWrapping;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;};
+  const gltf=new GLTFLoader();
+  const [hdri,grassDiff,grassNor,grassRough,bikeG,oakG,pineG,birchG,bushG,tuftG,flowersG,boulderG]=await Promise.all([
+    new RGBELoader().loadAsync(CONFIG.assets.hdri),
+    loadTex(CONFIG.assets.grassDiff,true),loadTex(CONFIG.assets.grassNor,false),loadTex(CONFIG.assets.grassRough,false),
+    gltf.loadAsync(CONFIG.assets.bike),gltf.loadAsync(CONFIG.assets.oak),gltf.loadAsync(CONFIG.assets.pine),
+    gltf.loadAsync(CONFIG.assets.birch),gltf.loadAsync(CONFIG.assets.bush),gltf.loadAsync(CONFIG.assets.tuft),
+    gltf.loadAsync(CONFIG.assets.flowers),gltf.loadAsync(CONFIG.assets.boulder),
+  ]);
+
+  // HDRI sky + image-based lighting (Poly Haven evening_meadow, CC0)
+  hdri.mapping=THREE.EquirectangularReflectionMapping;
+  scene.background=hdri;scene.backgroundIntensity=0.95;
+  const pmrem=new THREE.PMREMGenerator(renderer);
+  scene.environment=pmrem.fromEquirectangular(hdri).texture;
+  scene.environmentIntensity=CONFIG.envIntensity;
+
+  // ---- terrain segments (station-recycled) with PBR grass ----
+  const grassMat=new THREE.MeshStandardMaterial({map:grassDiff,normalMap:grassNor,roughnessMap:grassRough,roughness:1,metalness:0,normalScale:new THREE.Vector2(.8,.8)});
+  const roadMat=mat(0x4a4643,.95), edgeMat=mat(0xd9d2b8,.8), dashMat=mat(0xd8cf9e,.8);
+  function terrainGeo(index){
+    const g=new THREE.PlaneGeometry(220,L,72,12);g.rotateX(-Math.PI/2);
+    const p=g.attributes.position,uv=g.attributes.uv;
+    for(let i=0;i<p.count;i++){p.setY(i,heightAt(p.getX(i),index*L-p.getZ(i)));uv.setXY(i,uv.getX(i)*48,uv.getY(i)*6);}
+    g.computeVertexNormals();return g;
+  }
+  const floraLib={oak:oakG.scene,pine:pineG.scene,birch:birchG.scene,bush:bushG.scene,boulder:boulderG.scene};
+  function flora(kind,parent,x,y,z,s,ry){
+    const o=floraLib[kind].clone(true);
+    o.position.set(x,y,z);o.scale.setScalar(s);o.rotation.y=ry;
+    o.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true;}});
+    parent.add(o);return o;
+  }
+  for(let i=0;i<N;i++){
+    const g=new THREE.Group();scene.add(g);segments.push(g);
+    const terr=mesh(terrainGeo(i),grassMat,g);terr.receiveShadow=true;
+    const road=mesh(new THREE.PlaneGeometry(R,L),roadMat,g,0,.018,0);road.rotation.x=-Math.PI/2;road.receiveShadow=true;
+    for(const sx of [-1,1]){const e=mesh(new THREE.PlaneGeometry(.09,L),edgeMat,g,sx*(R/2-.12),.02,0);e.rotation.x=-Math.PI/2;}
+    for(let d=0;d<3;d++){const dash=mesh(new THREE.PlaneGeometry(.13,1.6),dashMat,g,0,.021,-L/2+3+d*6);dash.rotation.x=-Math.PI/2;}
+    // roadside flora slots (segment-local; y follows the same height field as the terrain)
+    const treeKinds=['oak','pine','oak','pine','oak'];
+    for(let sIdx=0;sIdx<2;sIdx++){
+      const side=rand()<.5?-1:1, x=side*range(9,30), z=range(-L/2+1,L/2-1);
+      flora(treeKinds[Math.floor(rand()*treeKinds.length)],g,x,heightAt(x,i*L-z)-.06,z,range(2.6,4.2),rand()*TAU);
+    }
+    for(let sIdx=0;sIdx<3;sIdx++){
+      const side=rand()<.5?-1:1, x=side*range(2.6,12), z=range(-L/2,L/2);
+      flora('bush',g,x,heightAt(x,i*L-z)-.04,z,range(1.2,2.2),rand()*TAU);
+    }
+    if(rand()<.7){const side=rand()<.5?-1:1, x=side*range(3,16), z=range(-L/2,L/2);
+      flora('boulder',g,x,heightAt(x,i*L-z)-.1,z,range(1,2.4),rand()*TAU);}
+  }
+
+  // ---- distant landscape: one parent, closed 140-second loop ----
+  {
+    const hillMat=mat(0x8b9b99,1), hillMat2=mat(0x708b87,1);
+    for(let row=0;row<3;row++){
+      for(let i=0;i<15;i++){
+        const x=(i-7)*46+range(-16,16), z=-300+row*70+range(-14,14), h=range(24,64)*(1-row*.13);
+        const m=mesh(new THREE.ConeGeometry(range(30,52),h,5),row%2?hillMat:hillMat2,landscape,x,h/2-2,z);
+        m.rotation.y=rand()*TAU;
+      }
+    }
+    const meadow=mesh(new THREE.PlaneGeometry(1600,1600),mat(0x6f7f4a,1),landscape,0,-1.3,-320);meadow.rotation.x=-Math.PI/2;
+    const castle=new THREE.Group();castle.position.set(-64,2,-150);landscape.add(castle);
+    const stone=mat(0xa79c8b,.95);
+    box(castle,stone,0,5,0,15,10,7);
+    for(const x of [-7,7]){box(castle,stone,x,7.5,0,4,15,4.5);const roof=mesh(new THREE.ConeGeometry(3.4,4.5,4),mat(0x74584a,.9),castle,x,17.2,0);roof.rotation.y=Math.PI/4;}
+  }
+
+  // ---- bike (CC0 superbike GLB; nose +Z in file, rotated to forward -Z) ----
+  const bike=bikeG.scene;
+  bike.rotation.y=Math.PI;
+  bike.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true;}});
+  rig.add(bike);
+  const wf=bike.getObjectByName('wheel-front'), wr=bike.getObjectByName('wheel-rear');
+  if(wf)wheels.push(wf); if(wr)wheels.push(wr);
+  const stand=bike.getObjectByName('side-stand'); if(stand) stand.visible=false;
+
+  // ---- rider (stylised, seated; leathers + clearcoat helmet) ----
+  const leathers=mat(0x23272c,.55,.05), pantsM=mat(0x1d232a,.6), gloveM=mat(0x14171a,.5);
+  const helmetM=new THREE.MeshPhysicalMaterial({color:0xe9e2d2,roughness:.18,clearcoat:1,clearcoatRoughness:.12});
+  const visorM=new THREE.MeshPhysicalMaterial({color:0x10151c,roughness:.08,metalness:.4,clearcoat:1});
+  const torso=ball(rig,leathers,0,1.24,0.16,.27,.40,.22);torso.rotation.x=-.42;torso.castShadow=true;
+  ball(rig,pantsM,0,1.02,0.34,.26,.17,.23).castShadow=true;
+  ball(rig,helmetM,0,1.56,-0.06,.225,.245,.235).castShadow=true;
+  ball(rig,visorM,0,1.57,-0.225,.185,.10,.09);
+  for(const s of [-1,1]){
+    rod(rig,leathers,[s*.20,1.44,0.02],[s*.31,1.20,-0.28],.075);
+    rod(rig,leathers,[s*.31,1.20,-0.28],[s*.27,1.04,-0.56],.06);
+    ball(rig,gloveM,s*.27,1.03,-0.58,.075,.06,.09);
+    rod(rig,pantsM,[s*.15,1.06,0.34],[s*.26,0.64,0.02],.095);
+    rod(rig,pantsM,[s*.26,0.64,0.02],[s*.23,0.40,0.22],.075);
+    box(rig,gloveM,s*.23,0.36,0.30,.15,.11,.26);
+  }
+  rig.traverse(n=>{if(n.isMesh)n.castShadow=true;});
+
+  // ---- instanced grass tufts + flowers (station corridor recycle) ----
+  function makeInstancedFrom(gltfScene,count){
+    const parts=[];
+    gltfScene.traverse(n=>{if(n.isMesh)parts.push(n);});
+    const meshes=parts.map(src=>{
+      const im=new THREE.InstancedMesh(src.geometry,src.material,count);
+      im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);im.frustumCulled=false;scene.add(im);return {im,src};
+    });
+    return {meshes,count,
+      set(i,matrix){for(const {im,src} of meshes){dummy.matrix.copy(matrix).multiply(src.matrixWorld);im.setMatrixAt(i,dummy.matrix);}},
+      done(){for(const {im} of meshes)im.instanceMatrix.needsUpdate=true;}};
+  }
+  // note: source scenes are at identity, so matrixWorld == local matrix chain; bake once:
+  function bakeMats(gltfScene){gltfScene.updateMatrixWorld(true);}
+  bakeMats(tuftG.scene); bakeMats(flowersG.scene);
+  tuftSys=makeInstancedFrom(tuftG.scene,420);
+  flowerSys=makeInstancedFrom(flowersG.scene,130);
+  tuftSys.seeds=Array.from({length:420},()=>({z:range(0,34),x:(rand()<.5?-1:1)*range(3.2,16),s:range(.35,.7),ry:rand()*TAU}));
+  flowerSys.seeds=Array.from({length:130},()=>({z:range(0,34),x:(rand()<.5?-1:1)*range(3,14),s:range(.5,.9),ry:rand()*TAU}));
+
+  // ---- pollen particles: fixed pool, 34-unit corridor (same shader as v1) ----
+  const P=Math.max(0,Math.floor(CONFIG.particleCount));
+  const particleGeo=new THREE.PlaneGeometry(1,1);
+  const alphaAttr=new THREE.InstancedBufferAttribute(new Float32Array(P),1);particleGeo.setAttribute('aFade',alphaAttr);
+  const particleMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{uSun:{value:sunDir},uColor:{value:sunColor},uWeather:{value:CONFIG.weather},uRain:{value:0}},vertexShader:`attribute float aFade;varying vec2 vUv;varying float vFade;varying vec3 vPos;void main(){vUv=uv;vFade=aFade;vec4 p=modelMatrix*instanceMatrix*vec4(position,1.);vPos=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`,fragmentShader:`varying vec2 vUv;varying float vFade;varying vec3 vPos;uniform vec3 uSun,uColor;uniform float uWeather,uRain;void main(){vec2 q=vUv*2.-1.;float a=pow(max(0.,1.-length(q)),.8)*vFade;float glint=pow(max(0.,dot(normalize(cameraPosition-vPos),-uSun)),4.);vec3 col=mix(vec3(.9,.77,.45),uColor,glint*.7);col=mix(col,vec3(.65,.78,.9),max(uRain,uWeather*.6));gl_FragColor=vec4(col,a*.85);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}`});
+  const particles=new THREE.InstancedMesh(particleGeo,particleMat,P);
+  particles.frustumCulled=false;particles.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(particles);
+  const pseeds=Array.from({length:P},()=>({z:range(0,34),x:range(-12,12),y:range(.1,5.4),phase:range(0,TAU),size:range(.025,.08)}));
+  particleSys={particles,alphaAttr,pseeds,P};
+
+  startLoop();
+}
+
 // Final anchored fisheye pass. Render target includes overscan; inverse mapping samples within it.
-const target=new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType});const postScene=new THREE.Scene(),postCamera=new THREE.OrthographicCamera(-1,1,1,-1,0,1);const postUniforms={tex:{value:target.texture},center:{value:new THREE.Vector2(.5,.5)},curve:{value:0},aspect:{value:1}};
-const post=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:postUniforms,vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`,fragmentShader:`varying vec2 vUv;uniform sampler2D tex;uniform vec2 center;uniform float curve,aspect;void main(){vec2 delta=vUv-center;vec2 p=delta*vec2(aspect,1.);vec2 farCorner=max(center,1.-center)*vec2(aspect,1.);float r2=dot(p,p)/max(dot(farCorner,farCorner),.0001);vec2 uv=center+delta*(1.+curve*r2)/(1.+curve);vec3 col=texture2D(tex,uv).rgb;float vignette=1.-.13*smoothstep(.22,.75,length(vUv-.5));gl_FragColor=vec4(col*vignette,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}`});postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),post));
-let station=0,t=0,lens=CONFIG.initialLens,lensTarget=lens,paused=false;const anchor=V(...CONFIG.anchor),basePos=V(...CONFIG.camera),projected=V(),baseQuat=new THREE.Quaternion();
-function lensUpdate(dt){lens=THREE.MathUtils.lerp(lens,lensTarget,1-Math.exp(-dt*9));const w=clamp(lens*CONFIG.fisheyeStrength,0,1),spread=1+.72*w,curve=.30*w*w;camera.position.copy(basePos);camera.position.x+=.045*Math.sin(t*.8);camera.position.y+=.035*Math.sin(t*1.5);camera.lookAt(0,1.25,-2.8);baseQuat.copy(camera.quaternion);camera.fov=CONFIG.fov;camera.updateProjectionMatrix();camera.updateMatrixWorld();projected.copy(anchor).project(camera);camera.position.sub(anchor).divideScalar(spread).add(anchor);camera.quaternion.copy(baseQuat);camera.fov=THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(CONFIG.fov)*.5)*spread*(1+curve)));camera.updateProjectionMatrix(); // shift projection to preserve the original projected subject even with overscan
-const e=camera.projectionMatrix.elements;e[8]=projected.x*curve/(1+curve)*-1;e[9]=projected.y*curve/(1+curve)*-1;camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();camera.updateMatrixWorld();postUniforms.center.value.set(projected.x*.5+.5,projected.y*.5+.5);postUniforms.curve.value=curve;}
-function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);camera.aspect=w/h;postUniforms.aspect.value=w/h;const size=renderer.getDrawingBufferSize(new THREE.Vector2());target.setSize(size.x,size.y);skyTarget.setSize(Math.max(1,Math.floor(size.x*CONFIG.cloudScale)),Math.max(1,Math.floor(size.y*CONFIG.cloudScale)));}addEventListener('resize',resize);resize();
-addEventListener('wheel',e=>{e.preventDefault();lensTarget=clamp(lensTarget+e.deltaY*.0012,0,1);},{passive:false});let pinch=0;addEventListener('touchstart',e=>{if(e.touches.length===2)pinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);},{passive:true});addEventListener('touchmove',e=>{if(e.touches.length===2){e.preventDefault();let d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)lensTarget=clamp(lensTarget+(d-pinch)*.005,0,1);pinch=d;}},{passive:false});addEventListener('touchend',()=>pinch=0);const hud=document.querySelector('#hud');hud.style.display=CONFIG.hud?'flex':'none';addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();paused=!paused;}if(e.key.toLowerCase()==='h')hud.style.display=hud.style.display==='none'?'flex':'none';if(e.key==='ArrowUp')lensTarget=clamp(lensTarget+.1,0,1);if(e.key==='ArrowDown')lensTarget=clamp(lensTarget-.1,0,1);});
-let last=performance.now();function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;if(!paused){t+=dt;station+=CONFIG.speed*dt;}
-for(let i=0;i<N;i++)segments[i].position.z=mod(station-i*L+cycle-2*L,cycle)-(cycle-2*L); // range [-cycle+2L,2L), behind camera wraps to far end
-const a=TAU*(t%140)/140;landscape.position.set(1.2*(1-Math.cos(a)),0,12*Math.sin(a));
-bike.rotation.z=.035*Math.sin(t*1.15);bike.position.y=.012*Math.sin(t*9);for(const wheel of wheels)wheel.rotation.x=-station/.435;shadow.position.x=bike.position.x;
-lensUpdate(dt);sky.position.copy(camera.position);skyUniforms.uTime.value=t;skyUniforms.uStation.value=station;
-for(let i=0;i<P;i++){const s=seeds[i],flutter=.7*Math.sin(t*1.7+s.phase),z=mod(s.z+station+flutter,34)-24,x=s.x+.45*Math.sin(t*.8+s.phase),y=heightAt(x,station-z)+s.y+(CONFIG.particleType==='rain'?-mod(t*8+s.y,5)+2.5:.16*Math.sin(t*2+s.phase));dummy.position.set(x,y,z);dummy.quaternion.copy(camera.quaternion);dummy.scale.set(s.size,CONFIG.particleType==='rain'?s.size*8:s.size*(CONFIG.particleType==='seed'?1.8:1),1);dummy.updateMatrix();particles.setMatrixAt(i,dummy.matrix);alphaAttr.setX(i,smooth(-24,-20,z)*(1-smooth(6,10,z))*smooth(.02,.4,y));}particles.instanceMatrix.needsUpdate=true;alphaAttr.needsUpdate=true;
-renderer.setRenderTarget(skyTarget);renderer.render(skyScene,camera);renderer.setRenderTarget(target);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(postScene,postCamera);document.querySelector('#stats').textContent=`${(station/1000).toFixed(2)} KM  /  ${Math.round(CONFIG.speed*3.6)} KM/H  /  LENS ${Math.round(lens*100)}%`;}
-requestAnimationFrame(frame);
-</script></body></html>
+const target=new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType});
+const postScene=new THREE.Scene(),postCamera=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+const postUniforms={tex:{value:target.texture},center:{value:new THREE.Vector2(.5,.5)},curve:{value:0},aspect:{value:1}};
+const post=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:postUniforms,vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`,fragmentShader:`varying vec2 vUv;uniform sampler2D tex;uniform vec2 center;uniform float curve,aspect;void main(){vec2 delta=vUv-center;vec2 p=delta*vec2(aspect,1.);vec2 farCorner=max(center,1.-center)*vec2(aspect,1.);float r2=dot(p,p)/max(dot(farCorner,farCorner),.0001);vec2 uv=center+delta*(1.+curve*r2)/(1.+curve);vec3 col=texture2D(tex,uv).rgb;float vignette=1.-.13*smoothstep(.22,.75,length(vUv-.5));gl_FragColor=vec4(col*vignette,1.);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}`});
+postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),post));
+
+let station=0,t=0,lens=CONFIG.initialLens,lensTarget=lens,paused=false;
+const anchor=V(...CONFIG.anchor),basePos=V(...CONFIG.camera),projected=V(),baseQuat=new THREE.Quaternion();
+function lensUpdate(dt){
+  lens=THREE.MathUtils.lerp(lens,lensTarget,1-Math.exp(-dt*9));
+  const w=clamp(lens*CONFIG.fisheyeStrength,0,1),spread=1+.72*w,curve=.30*w*w;
+  camera.position.copy(basePos);
+  camera.position.x+=.045*Math.sin(t*.8);camera.position.y+=.035*Math.sin(t*1.5);
+  camera.lookAt(0,1.25,-2.8);baseQuat.copy(camera.quaternion);
+  camera.fov=CONFIG.fov;camera.updateProjectionMatrix();camera.updateMatrixWorld();
+  projected.copy(anchor).project(camera);
+  camera.position.sub(anchor).divideScalar(spread).add(anchor);
+  camera.quaternion.copy(baseQuat);
+  camera.fov=THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(CONFIG.fov)*.5)*spread*(1+curve)));
+  camera.updateProjectionMatrix();
+  const e=camera.projectionMatrix.elements;
+  e[8]=projected.x*curve/(1+curve)*-1;e[9]=projected.y*curve/(1+curve)*-1;
+  camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();camera.updateMatrixWorld();
+  postUniforms.center.value.set(projected.x*.5+.5,projected.y*.5+.5);
+  postUniforms.curve.value=curve;
+}
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);camera.aspect=w/h;postUniforms.aspect.value=w/h;const size=renderer.getDrawingBufferSize(new THREE.Vector2());target.setSize(size.x,size.y);}
+addEventListener('resize',resize);resize();
+addEventListener('wheel',e=>{e.preventDefault();lensTarget=clamp(lensTarget+e.deltaY*.0012,0,1);},{passive:false});
+let pinch=0;
+addEventListener('touchstart',e=>{if(e.touches.length===2)pinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);},{passive:true});
+addEventListener('touchmove',e=>{if(e.touches.length===2){e.preventDefault();let d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)lensTarget=clamp(lensTarget+(d-pinch)*.005,0,1);pinch=d;}},{passive:false});
+addEventListener('touchend',()=>pinch=0);
+const hud=document.querySelector('#hud');hud.style.display=CONFIG.hud?'flex':'none';
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();paused=!paused;}if(e.key.toLowerCase()==='h')hud.style.display=hud.style.display==='none'?'flex':'none';if(e.key==='ArrowUp')lensTarget=clamp(lensTarget+.1,0,1);if(e.key==='ArrowDown')lensTarget=clamp(lensTarget-.1,0,1);});
+
+const _m=new THREE.Matrix4(), _q=new THREE.Quaternion(), _e=new THREE.Euler(), _s=new THREE.Vector3(), _p=new THREE.Vector3();
+function scatter(sys,travel){
+  if(!sys)return;
+  sys.seeds.forEach((sd,i)=>{
+    const z=mod(sd.z+travel,34)-24;
+    _p.set(sd.x,heightAt(sd.x,travel-z)-.03,z);
+    _e.set(0,sd.ry,0);_q.setFromEuler(_e);_s.setScalar(sd.s);
+    _m.compose(_p,_q,_s);sys.set(i,_m);
+  });
+  sys.done();
+}
+let last=performance.now();
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt=Math.min((now-last)/1000,.05);last=now;
+  if(!paused){t+=dt;station+=CONFIG.speed*dt;}
+  for(let i=0;i<N;i++)segments[i].position.z=mod(station-i*L+cycle-2*L,cycle)-(cycle-2*L);
+  const a=TAU*(t%140)/140;
+  landscape.position.set(1.2*(1-Math.cos(a)),0,12*Math.sin(a));
+  rig.rotation.z=.035*Math.sin(t*1.15);rig.position.y=.012*Math.sin(t*9);
+  for(const wheel of wheels)wheel.rotation.x=-station/.34;
+  lensUpdate(dt);
+  scatter(tuftSys,station);scatter(flowerSys,station);
+  if(particleSys){
+    const {particles,alphaAttr,pseeds,P}=particleSys;
+    for(let i=0;i<P;i++){
+      const s=pseeds[i],flutter=.7*Math.sin(t*1.7+s.phase),z=mod(s.z+station+flutter,34)-24;
+      const x=s.x+.45*Math.sin(t*.8+s.phase),y=heightAt(x,station-z)+s.y+.16*Math.sin(t*2+s.phase);
+      dummy.position.set(x,y,z);dummy.quaternion.copy(camera.quaternion);
+      dummy.scale.set(s.size,s.size,1);dummy.updateMatrix();
+      particles.setMatrixAt(i,dummy.matrix);
+      alphaAttr.setX(i,smooth(-24,-20,z)*(1-smooth(6,10,z))*smooth(.02,.4,y));
+    }
+    particles.instanceMatrix.needsUpdate=true;alphaAttr.needsUpdate=true;
+  }
+  renderer.setRenderTarget(target);renderer.render(scene,camera);
+  renderer.setRenderTarget(null);renderer.render(postScene,postCamera);
+  document.querySelector('#stats').textContent=`${(station/1000).toFixed(2)} KM  /  ${Math.round(CONFIG.speed*3.6)} KM/H  /  LENS ${Math.round(lens*100)}%`;
+}
+function startLoop(){requestAnimationFrame(frame);}
+init().catch(err=>{document.querySelector('#error').textContent=String(err&&err.message||err);console.error(err);});
+</script>
+</body></html>
