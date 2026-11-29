@@ -1,0 +1,134 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>相続税の簡易シミュレーター｜課税価格と相続人の構成から税額の目安を計算 | 相続相談ナビ</title><meta name="description" content="相続税の簡易シミュレーター。課税価格の合計額と法定相続人の構成（配偶者・子・親・兄弟姉妹）を選ぶだけで、基礎控除、課税遺産総額、相続税の総額、相続人ごとの納付額の目安を計算します。国税庁の速算表と計算手順に基づく試算です。"><link rel="canonical" href="https://kurashinavi.dpdns.org/souzoku/simulator.html"><meta property="og:type" content="website"><meta property="og:title" content="相続税の簡易シミュレーター｜税額の目安を計算 | 相続相談ナビ"><meta property="og:url" content="https://kurashinavi.dpdns.org/souzoku/simulator.html"><meta property="og:description" content="課税価格の合計額と相続人の構成から、相続税の総額と相続人ごとの納付額の目安を計算します。国税庁の速算表に基づく簡易試算です。"><style>*{box-sizing:border-box}body{margin:0;background:#f8f7f2;color:#252c27;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.95}a{color:#23584a;text-underline-offset:3px}header{background:#173e34;color:#fff}header a{color:#fff} .wrap{max-width:1080px;margin:auto;padding:0 24px}.brand{display:flex;justify-content:space-between;align-items:center;padding:20px 0}.brand b{font-family:"Yu Mincho",serif;font-size:27px;letter-spacing:.07em}.brand a{text-decoration:none}.brand small{color:#d5e3d8}nav{border-top:1px solid #ffffff35;display:flex;flex-wrap:wrap;gap:0}nav a{padding:12px 14px;font-size:14px;text-decoration:none}nav a[aria-current=page]{background:#fff;color:#173e34}main{max-width:860px;margin:auto;padding:32px 24px 64px}.crumb,.meta{font-size:13px;color:#59645d}h1,h2,h3{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;line-height:1.55}h1{font-size:clamp(27px,4vw,39px);margin:20px 0 12px}h2{font-size:25px;border-bottom:1px solid #9aada2;padding-bottom:9px;margin-top:45px}h3{font-size:19px;margin-bottom:4px}.conclusion{border:1px solid #668778;border-left:5px solid #23584a;background:#edf2ec;padding:19px 22px;margin:25px 0}.conclusion strong{color:#173e34;display:block;font-size:17px}.toc{border-top:1px solid #b7c0b6;border-bottom:1px solid #b7c0b6;padding:14px 0}.toc ol{padding-left:24px;margin:4px 0}.toc a{font-size:15px}table{border-collapse:collapse;width:100%;background:white;font-size:15px;margin:16px 0 25px}th,td{border:1px solid #aab7ac;padding:11px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#e0e9df;color:#173e34} .tablewrap{overflow-x:auto}.cta{border-top:2px solid #23584a;border-bottom:1px solid #9aada2;background:#edf2ec;padding:20px;margin:30px 0}.cta button{font:inherit;background:#23584a;color:white;border:0;padding:12px 22px;max-width:100%;text-align:left}.cta small{display:block;color:#52635b;margin-top:9px}.faq{border-bottom:1px solid #bac5bb;padding:12px 0}.faq p{margin:4px 0 12px}.notice{border-top:1px solid #aab7ac;padding:16px 0;font-size:13px;color:#52635b}.related{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;padding-left:20px}footer{background:#173e34;color:white;padding:24px 0}footer a{color:#fff;margin-right:20px}footer small{display:block;margin-top:15px} @media(max-width:600px){.wrap,main{padding-left:16px;padding-right:16px}.brand{align-items:flex-start;flex-direction:column;gap:5px}nav a{padding:8px 10px;font-size:13px}main{padding-top:20px}th,td{padding:8px;font-size:13px}.related{grid-template-columns:1fr}h2{font-size:22px}}</style><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://kurashinavi.dpdns.org/souzoku/simulator.html", "url": "https://kurashinavi.dpdns.org/souzoku/simulator.html", "name": "相続税の簡易シミュレーター｜課税価格と相続人の構成から税額の目安を計算", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "くらしナビ編集部"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしナビ", "item": "https://kurashinavi.dpdns.org/"}, {"@type": "ListItem", "position": 2, "name": "相続相談ナビ", "item": "https://kurashinavi.dpdns.org/souzoku/"}, {"@type": "ListItem", "position": 3, "name": "相続税の簡易シミュレーター", "item": "https://kurashinavi.dpdns.org/souzoku/simulator.html"}]}, {"@type": "FAQPage", "@id": "https://kurashinavi.dpdns.org/souzoku/simulator.html#faq", "mainEntity": [{"@type": "Question", "name": "シミュレーターの結果はそのまま申告に使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使えません。財産の評価、特例、税額控除などを簡略化した目安の試算です。申告の要否は国税庁の申告要否判定コーナーや税理士で確認してください。"}}, {"@type": "Question", "name": "配偶者の税額が0円になるのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "配偶者の税額軽減により、配偶者が取得した財産が法定相続分相当額または1億6,000万円のいずれか多い金額までは相続税がかからないためです。このシミュレーターでは法定相続分どおりの取得を仮定しているため、配偶者の納付額は0円になります。"}}, {"@type": "Question", "name": "課税価格の合計額には何を入れますか？", "acceptedAnswer": {"@type": "Answer", "text": "預金、不動産、有価証券などの相続財産の評価額の合計から、債務や葬式費用を差し引いた金額の目安を入れてください。不動産は売却価格ではなく相続税評価額で計算します。"}}]}]}</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "相続税がかかるのはどんな場合？基礎控除の目安",
+  "description": "相続税は、課税価格の合計額が基礎控除（3,000万円＋600万円×法定相続人の数）を超える場合に原則として申告が必要です。特例の適用には申告が必要な場合があるため、境界に近い場合は税理士へ相談しましょう。",
+  "inLanguage": "ja",
+  "datePublished": "2026-11-25",
+  "dateModified": "2026-11-29",
+  "author": {
+    "@type": "Organization",
+    "name": "相続相談ナビ編集部"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "相続相談ナビ編集部"
+  },
+  "mainEntityOfPage": "https://kurashinavi.dpdns.org/souzoku/zeikin.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "相続相談ナビ",
+      "item": "https://kurashinavi.dpdns.org/souzoku/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "相続税がかかるのはどんな場合？基礎控除の目安",
+      "item": "https://kurashinavi.dpdns.org/souzoku/zeikin.html"
+    }
+  ]
+}
+</script>
+</head><body><header><div class="wrap"><div class="brand"><a href="index.html"><b>相続相談ナビ</b></a><small>くらしナビ編集部｜相続の相談先を選ぶ</small></div><nav aria-label="メインナビゲーション"><a href="index.html">相談先の選び方</a><a href="muryou.html">無料相談</a><a href="hiyou.html">費用相場</a><a href="zeikin.html">相続税</a><a href="simulator.html" aria-current="page">税額シミュレーター</a><a href="houki.html">相続放棄</a><a href="yuigon.html">遺言書</a></nav></div></header><main><div class="crumb"><a href="https://kurashinavi.dpdns.org/">くらしナビ</a> / <a href="index.html">相続相談ナビ</a> / 相続税シミュレーター</div><article><h1>相続税の簡易シミュレーター｜税額の目安を計算</h1><p class="meta">更新日：2026年11月29日　｜　くらしナビ編集部</p><div class="conclusion"><strong>結論</strong>課税価格の合計額と法定相続人の構成を入力すると、基礎控除・課税遺産総額・相続税の総額・相続人ごとの納付額の目安を計算します。計算手順と税率は国税庁の公表資料（速算表）に基づきますが、特例や評価を簡略化した試算のため、申告の要否判断には使えません。</div>
+<section id="sim"><h2>シミュレーター</h2>
+<form id="simForm" onsubmit="return false;">
+<p><label for="total">課税価格の合計額（万円）<br><input type="number" id="total" min="0" step="100" value="8000" inputmode="numeric" style="width:100%;max-width:320px;padding:10px;font-size:16px;"></label></p>
+<p><label for="pattern">法定相続人の構成<br><select id="pattern" style="width:100%;max-width:320px;padding:10px;font-size:16px;">
+<option value="spouse_children" selected>配偶者と子</option>
+<option value="children">子のみ</option>
+<option value="spouse">配偶者のみ</option>
+<option value="spouse_parents">配偶者と親</option>
+<option value="parents">親のみ</option>
+<option value="spouse_siblings">配偶者と兄弟姉妹</option>
+<option value="siblings">兄弟姉妹のみ</option>
+</select></label></p>
+<p id="countRow"><label for="count">子・親・兄弟姉妹の人数<br><select id="count" style="width:100%;max-width:320px;padding:10px;font-size:16px;">
+<option value="1">1人</option><option value="2" selected>2人</option><option value="3">3人</option><option value="4">4人</option><option value="5">5人</option>
+</select></label></p>
+<p><button type="button" id="calcBtn" style="padding:12px 28px;font-size:16px;cursor:pointer;">計算する</button></p>
+</form>
+<div id="result" aria-live="polite"></div>
+<p class="notice">前提：遺産は法定相続分どおりに取得するものとして計算しています。配偶者の税額軽減（法定相続分相当額まで非課税）を適用し、兄弟姉妹が相続する場合は税額の2割加算を適用しています。小規模宅地等の特例、未成年者控除・障害者控除、生前贈与の加算、相続時精算課税は考慮していません。不動産などの評価額は相続税評価額で入力してください。</p>
+</section>
+<section id="steps"><h2>計算の手順</h2><p>相続税は次の手順で計算します（国税庁「相続税の計算」に基づきます）。</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">手順</th><th scope="col">内容</th></tr></thead><tbody>
+<tr><td>1. 基礎控除</td><td>3,000万円＋600万円×法定相続人の数</td></tr>
+<tr><td>2. 課税遺産総額</td><td>課税価格の合計額－基礎控除（0以下なら原則として申告不要）</td></tr>
+<tr><td>3. 相続税の総額</td><td>課税遺産総額を法定相続分で分け、各金額に速算表（税率・控除額）を当てはめて合計</td></tr>
+<tr><td>4. 各人の税額</td><td>相続税の総額を、実際に取得した財産の割合で按分</td></tr>
+<tr><td>5. 税額控除</td><td>配偶者の税額軽減などを差し引く</td></tr>
+</tbody></table></div>
+<p>速算表や計算例の詳しい説明は<a href="zeikin.html">相続税の基礎控除と速算表のページ</a>にまとめています。申告が必要かどうかは、国税庁の「<a href="https://www.keisan.nta.go.jp/oshirase/sozoku/yohihantei/goriyomae/shinkoku.html">相続税の申告要否判定コーナー</a>」でも確認できます。</p></section>
+<section id="example"><h2>計算例（課税価格1億円・配偶者と子2人）</h2><div class="tablewrap"><table><thead><tr><th scope="col">項目</th><th scope="col">金額</th></tr></thead><tbody>
+<tr><td>基礎控除</td><td>3,000万円＋600万円×3人＝4,800万円</td></tr>
+<tr><td>課税遺産総額</td><td>1億円－4,800万円＝5,200万円</td></tr>
+<tr><td>相続税の総額</td><td>配偶者分340万円＋子145万円×2人＝630万円</td></tr>
+<tr><td>取得割合で按分</td><td>配偶者315万円／子は各157万5,000円</td></tr>
+<tr><td>配偶者の税額軽減後</td><td>配偶者0円／子は各157万5,000円（合計315万円）</td></tr>
+</tbody></table></div><p>上のシミュレーターに「10,000万円・配偶者と子・2人」と入力すると同じ結果になります。なお按分は実際の取得割合で行うため、法定相続分と異なる割合で分けた場合は各人の税額も変わります。</p></section>
+<div class="cta"><strong>あわせて確認したい関連ガイド</strong><p>税額の目安が分かったら、申告手続きの流れと専門家への依頼費用も確認しておきましょう。</p><ul class="related"><li><a href="zeikin.html">相続税がかかるのはどんな場合？基礎控除の目安</a></li><li><a href="hiyou.html">相続手続きの費用相場</a></li><li><a href="index.html">相続相談はどこにする？相談先の選び方</a></li></ul></div>
+<section id="faq"><h2>よくある質問</h2><div class="faq"><h3>Q. シミュレーターの結果はそのまま申告に使えますか？</h3><p>使えません。財産の評価、特例、税額控除などを簡略化した目安の試算です。申告の要否は国税庁の申告要否判定コーナーや税理士で確認してください。</p></div><div class="faq"><h3>Q. 配偶者の税額が0円になるのはなぜですか？</h3><p>配偶者の税額軽減により、配偶者が取得した財産が法定相続分相当額または1億6,000万円のいずれか多い金額までは相続税がかからないためです。このシミュレーターでは法定相続分どおりの取得を仮定しているため、配偶者の納付額は0円になります。</p></div><div class="faq"><h3>Q. 課税価格の合計額には何を入れますか？</h3><p>預金、不動産、有価証券などの相続財産の評価額の合計から、債務や葬式費用を差し引いた金額の目安を入れてください。不動産は売却価格ではなく相続税評価額で計算します。</p></div></section>
+<h2>参考資料</h2><ul><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm">国税庁：相続税の計算</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4102.htm">国税庁：相続税がかかる場合</a></li><li><a href="https://www.keisan.nta.go.jp/oshirase/sozoku/yohihantei/goriyomae/shinkoku.html">国税庁：相続税の申告要否判定コーナー</a></li></ul>
+<h2>関連ガイド</h2><ul class="related"><li><a href="index.html">相談先の選び方</a></li><li><a href="muryou.html">無料相談</a></li><li><a href="hiyou.html">費用相場</a></li><li><a href="zeikin.html">相続税</a></li><li><a href="houki.html">相続放棄</a></li><li><a href="yuigon.html">遺言書</a></li></ul><p class="notice">本ページは一般的な情報提供を目的とし、個別の法律・税務判断や専門家による助言に代わるものではありません。具体的な事情や適用要件、最新の制度については、弁護士・税理士など適切な専門家または公的窓口へご確認ください。</p></article></main>
+<script>
+(function(){
+  var BRACKETS=[[1000,0.10,0],[3000,0.15,50],[5000,0.20,200],[10000,0.30,700],[20000,0.40,1700],[30000,0.45,2700],[60000,0.50,4200],[Infinity,0.55,7200]];
+  function taxFor(man){ for(var i=0;i<BRACKETS.length;i++){ if(man<=BRACKETS[i][0]) return man*BRACKETS[i][1]-BRACKETS[i][2]; } return 0; }
+  function yen(n){ var v=Math.floor(n/100)*100; return v.toLocaleString('ja-JP')+'円'; }
+  function man2yen(man){ return man*10000; }
+  var PATTERNS={
+    spouse_children:{heirs:function(c){return 1+c;},shares:function(c){var s=[['配偶者',1/2,false]];for(var i=0;i<c;i++)s.push(['子',1/(2*c),false]);return s;},count:true},
+    children:{heirs:function(c){return c;},shares:function(c){var s=[];for(var i=0;i<c;i++)s.push(['子',1/c,false]);return s;},count:true},
+    spouse:{heirs:function(){return 1;},shares:function(){return [['配偶者',1,false]];},count:false},
+    spouse_parents:{heirs:function(c){return 1+c;},shares:function(c){var s=[['配偶者',2/3,false]];for(var i=0;i<c;i++)s.push(['親',1/(3*c),false]);return s;},count:true},
+    parents:{heirs:function(c){return c;},shares:function(c){var s=[];for(var i=0;i<c;i++)s.push(['親',1/c,false]);return s;},count:true},
+    spouse_siblings:{heirs:function(c){return 1+c;},shares:function(c){var s=[['配偶者',3/4,false]];for(var i=0;i<c;i++)s.push(['兄弟姉妹',1/(4*c),true]);return s;},count:true},
+    siblings:{heirs:function(c){return c;},shares:function(c){var s=[];for(var i=0;i<c;i++)s.push(['兄弟姉妹',1/c,true]);return s;},count:true}
+  };
+  var patternEl=document.getElementById('pattern'),countEl=document.getElementById('count'),countRow=document.getElementById('countRow');
+  function syncCount(){ countRow.style.display=PATTERNS[patternEl.value].count?'':'none'; }
+  patternEl.addEventListener('change',syncCount); syncCount();
+  document.getElementById('calcBtn').addEventListener('click',function(){
+    var totalMan=parseFloat(document.getElementById('total').value)||0;
+    var p=PATTERNS[patternEl.value], c=parseInt(countEl.value,10)||1;
+    var heirs=p.heirs(c), shares=p.shares(c);
+    var basicMan=3000+600*heirs;
+    var taxableMan=Math.max(0,totalMan-basicMan);
+    var out='';
+    out+='<div class="tablewrap"><table><tbody>';
+    out+='<tr><th scope="row">基礎控除</th><td>'+basicMan.toLocaleString('ja-JP')+'万円（法定相続人'+heirs+'人）</td></tr>';
+    out+='<tr><th scope="row">課税遺産総額</th><td>'+taxableMan.toLocaleString('ja-JP')+'万円</td></tr>';
+    if(taxableMan<=0){
+      out+='</tbody></table></div><p><strong>課税価格の合計額が基礎控除以下のため、原則として相続税の申告は不要な目安です。</strong>ただし、小規模宅地等の特例や配偶者の税額軽減を使う場合は申告が必要なことがあります。境界に近い場合は税理士に確認してください。</p>';
+      document.getElementById('result').innerHTML=out; return;
+    }
+    var totalTaxMan=0, perTax=[];
+    shares.forEach(function(s){ var t=taxFor(taxableMan*s[1]); perTax.push(t); totalTaxMan+=t; });
+    out+='<tr><th scope="row">相続税の総額</th><td>'+yen(man2yen(totalTaxMan))+'</td></tr>';
+    out+='</tbody></table></div>';
+    out+='<div class="tablewrap"><table><thead><tr><th scope="col">相続人</th><th scope="col">法定相続分</th><th scope="col">納付額の目安</th></tr></thead><tbody>';
+    var payableSum=0;
+    shares.forEach(function(s,i){
+      var allocated=totalTaxMan*s[1];
+      if(s[2]) allocated*=1.2;
+      var payable=(s[0]==='配偶者')?0:allocated;
+      payableSum+=payable;
+      var sharePct=Math.round(s[1]*1000)/10;
+      out+='<tr><td>'+s[0]+(shares.filter(function(x){return x[0]===s[0];}).length>1?(' '+(shares.slice(0,i+1).filter(function(x){return x[0]===s[0];}).length)+'人目'):'')+'</td><td>'+sharePct+'%</td><td>'+yen(man2yen(payable))+(s[0]==='配偶者'?'（税額軽減で0円）':'')+(s[2]?'（2割加算込み）':'')+'</td></tr>';
+    });
+    out+='</tbody></table></div>';
+    out+='<p><strong>納付額の合計目安：'+yen(man2yen(payableSum))+'</strong>（法定相続分どおりに取得した場合）。実際の税額は取得割合、特例、控除で変わります。申告期限は原則として死亡を知った日の翌日から10か月以内です。</p>';
+    document.getElementById('result').innerHTML=out;
+  });
+})();
+</script>
+<footer><div class="wrap"><a href="index.html">相続相談ナビ</a><a href="about.html">運営者情報</a><a href="policy.html">プライバシーポリシー</a><a href="https://kurashinavi.dpdns.org/">くらしナビ</a><small>© 2026 くらしナビ編集部</small></div></footer></body></html>
