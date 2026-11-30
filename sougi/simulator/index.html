@@ -473,7 +473,7 @@
       <p><strong>香典収入を初期控除していない理由</strong>：参列者からの香典は辞退の有無や地域慣習で大きく変わり、受け取った場合も半返し〜3分の1程度を目安とする香典返し費用が発生します。「香典で賄える」と前提にせず、まずは総支出ベースで手元資金を見通しておくと安心です。</p>
     </div>
 
-    <!-- PR枠（仕様書5-1-4：結果テーブル下部に1枠のみ） -->
+    <!-- 関連案内 -->
     <aside class="pr-box" aria-label="プロモーション案内">
       <div class="pr-box-head"><span class="pr-badge">【#PR】</span>試算条件をもとにした葬儀社の見積もり明細比較のご案内</div>
       <p>実際の総額は、利用する公営斎場・火葬場の空き状況やプランに含まれる安置日数・式場使用料の範囲によって変わります。同じ希望条件で複数社の見積もり明細を取り寄せ、落ち着いて比較検討するのが有効です。</p>
@@ -647,6 +647,15 @@
       <p>試算レンジをもとに葬儀社の明細を照合する手順は「<a href="../mitsumori/index.html">葬儀の見積もりの取り方と比較ポイント</a>」、申請により支給される葬祭費・埋葬料の詳細は「<a href="../hojo/index.html">葬儀の補助金・葬祭費・埋葬料ガイド</a>」で確認できます。また、生前の情報収集には「<a href="../jizen/index.html">葬儀の事前相談・生前準備ガイド</a>」もご活用ください。</p>
     </div>
   </section>
+      <section class="source-memo" aria-label="出典・参考情報">
+        <h2>出典・参考情報</h2>
+        <p>本シミュレーターの試算にあたって参照した主な公的出典は以下のとおりです。金額や制度の内容は変更される場合があるため、最新情報は各出典の公式案内および個別の見積書・窓口でご確認ください。</p>
+        <ul>
+          <li><a href="https://www.kyoukaikenpo.or.jp/faq/benefit/008/">全国健康保険協会（協会けんぽ）「ご本人・ご家族が亡くなったとき（埋葬料・埋葬費）」</a></li>
+          <li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/seikatsuhogo/seikatuhogo/index.html">厚生労働省「生活保護制度」</a></li>
+          <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4129.htm">国税庁 タックスアンサー「No.4129 相続財産から控除できる葬式費用」</a></li>
+        </ul>
+      </section>
 </main>
 
 <footer class="site-footer">
@@ -757,7 +766,7 @@
     rel_2day:  { label: "2日間読経",    min: 15, max: 50, desc: "通夜・告別式・火葬の読経と一般的な戒名・御車代・御膳料の目安（※上位戒名は別途上振れ）。" }
   };
 
-  // 形式変更時の推奨プリセット（仕様書 2-2-1）
+  // 形式変更時の推奨プリセット
   var FORMAT_PRESETS = {
     chokuso:     { scale: "scale_10", hospitality: "none",     religion: "rel_kasou" },
     ichinichiso: { scale: "scale_20", hospitality: "standard", religion: "rel_1day" },
@@ -765,7 +774,7 @@
     ippanso:     { scale: "scale_50", hospitality: "standard", religion: "rel_2day" }
   };
 
-  // 仕様書4 検証ケース5件
+  // 検証ケース5件
   var VERIFICATION_CASES = {
     "1": { format: "chokuso",     scale: "scale_10", hospitality: "none",     religion: "rel_none", cremation: "public",  benefit: "ben_5" },
     "2": { format: "ichinichiso", scale: "scale_20", hospitality: "light",    religion: "rel_1day", cremation: "public",  benefit: "ben_5" },
@@ -774,7 +783,7 @@
     "5": { format: "ippanso",     scale: "scale_50", hospitality: "standard", religion: "rel_2day", cremation: "public",  benefit: "ben_5" }
   };
 
-  // 形式に応じた関連解説カード情報（仕様書 5-1-4）
+  // 形式に応じた関連解説カード情報
   var FORMAT_CARD_INFO = {
     chokuso: {
       href: "../kasou/index.html",
@@ -909,7 +918,7 @@
     var r = calcFuneralCost(state);
     var m = r.meta;
 
-    // ソフトバリデーション表示（仕様書 2-2-2）
+    // ソフトバリデーション表示
     var warnChokuso = document.getElementById("warn-chokuso-scale");
     var isLargeChokuso = state.format === "chokuso" && (state.scale === "scale_30" || state.scale === "scale_50" || state.scale === "scale_80");
     warnChokuso.classList.toggle("show", isLargeChokuso);
@@ -1008,7 +1017,7 @@
     document.getElementById("dyn-format-desc").textContent = fInfo.desc;
   }
 
-  // イベント登録：①形式変更時は推奨プリセットを自動反映（仕様書 2-2-1）
+  // イベント登録：①形式変更時は推奨プリセットを自動反映
   document.querySelectorAll('input[name="format"]').forEach(function(el) {
     el.addEventListener("change", function() {
       state.format = el.value;
