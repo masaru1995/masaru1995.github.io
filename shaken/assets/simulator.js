@@ -7,12 +7,28 @@
 
   var WEIGHT_TAX_TABLE = {
     kei_fixed: { label: "軽自動車（定額）", under_13: 6600, over_13: 8200, over_18: 8800 },
-    le_0_5t:   { label: "普通車 〜0.5t（500kg以下）", under_13: 8200, over_13: 8200, over_18: 8200 },
+    le_0_5t:   { label: "普通車 〜0.5t（500kg以下）", under_13: 8200, over_13: 11400, over_18: 12600 },
     le_1_0t:   { label: "普通車 〜1.0t（501〜1,000kg）", under_13: 16400, over_13: 22800, over_18: 25200 },
     le_1_5t:   { label: "普通車 〜1.5t（1,001〜1,500kg）", under_13: 24600, over_13: 34200, over_18: 37800 },
     le_2_0t:   { label: "普通車 〜2.0t（1,501〜2,000kg）", under_13: 32800, over_13: 45600, over_18: 50400 },
     le_2_5t:   { label: "普通車 〜2.5t（2,001〜2,500kg）", under_13: 41000, over_13: 57000, over_18: 63000 }
   };
+
+  /* 自賠責保険料（本土・24か月/25か月契約、賦課金込み）
+     出典：損害保険料率算出機構「自動車損害賠償責任保険基準料率」
+     旧料率：2023年4月1日改定（2026年10月31日始期まで適用）
+     新料率：2026年4月30日届出（2026年11月1日始期から適用） */
+  var JIBAISEKI_RATES = {
+    old: {
+      label: "改定前の料率（2023年4月改定・2026年10月31日始期まで）",
+      ordinary24: 17650, ordinary25: 18160, kei24: 17540, kei25: 18040
+    },
+    new: {
+      label: "現行料率（2026年11月改定・2026年11月1日始期から）",
+      ordinary24: 18560, ordinary25: 19070, kei24: 18660, kei25: 19170
+    }
+  };
+  var JIBAISEKI_REVISION_START = "2026-11-01"; // この日以降に始期を迎える契約は新料率
 
   var TOTAL_RANGE_TABLE = {
     kei_fixed: { min: 60000,  max: 90000,  label: "6万〜9万円（目安）" },
@@ -50,12 +66,13 @@
     var baseWeightTax = taxRow.under_13;
     var weightTaxSurchargeDiff = weightTax - baseWeightTax;
 
-    var jibaisekiFee = category === "kei" ? 18660 : 18560;
-    var jibaiseki25m = category === "kei" ? 18040 : 18160;
+    var ratePeriod = params && JIBAISEKI_RATES[params.ratePeriod] ? params.ratePeriod : "new";
+    var rateRow = JIBAISEKI_RATES[ratePeriod];
+    var jibaisekiFee = category === "kei" ? rateRow.kei24 : rateRow.ordinary24;
+    var jibaiseki25m = category === "kei" ? rateRow.kei25 : rateRow.ordinary25;
     var inspectionFee = 1800;
     var legalFeeTotal = weightTax + jibaisekiFee + inspectionFee;
 
-    var ageSurchargeUnverified = (weightBand === "le_0_5t" && ageBand !== "under_13");
     var isAgedVehicle = (ageBand !== "under_13");
 
     var totalInfo = TOTAL_RANGE_TABLE[weightBand];
@@ -81,6 +98,8 @@
       weightTaxSurchargeDiff: weightTaxSurchargeDiff,
       jibaisekiFee: jibaisekiFee,
       jibaiseki25m: jibaiseki25m,
+      ratePeriod: ratePeriod,
+      rateLabel: rateRow.label,
       inspectionFee: inspectionFee,
       legalFeeTotal: legalFeeTotal,
       hasTotalEstimate: hasTotalEstimate,
@@ -91,9 +110,66 @@
       variableMax: variableMax,
       variableApproxText: variableApproxText,
       variableExactText: variableExactText,
-      ageSurchargeUnverified: ageSurchargeUnverified,
       isAgedVehicle: isAgedVehicle
     };
+  }
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  function parseDateInput(val) {
+    if (!val) return null;
+    var p = val.split("-");
+    if (p.length !== 3) return null;
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+
+  function parseMonthInput(val) {
+    if (!val) return null;
+    var p = val.split("-");
+    if (p.length < 2) return null;
+    var y = Number(p[0]), m = Number(p[1]);
+    if (!y || m < 1 || m > 12) return null;
+    return { year: y, month: m };
+  }
+
+  function addMonthsToFirst(y, m, add) {
+    var total = (y * 12 + (m - 1)) + add;
+    return new Date(Math.floor(total / 12), total % 12, 1);
+  }
+
+  /* 初度登録年月＋車検予定日から、重量税の経過年数区分を公式ルールで判定する。
+     登録自動車：初度登録年月から12年10か月以後（＝13年経過する月の前月1日以後）の交付等で「13年経過」、
+     17年10か月以後で「18年経過」（租税特別措置法第九十条の十一の二・三、国土交通省の考え方資料）。
+     検査対象軽自動車：初度検査年から13年（18年）を経過した年の11月以後の交付等で経過扱い
+     （租税特別措置法施行令第五十一条の三）。 */
+  function judgeAgeBand(category, regYM, inspDate) {
+    if (!regYM || !inspDate) return null;
+    var t13, t18;
+    if (category === "kei") {
+      t13 = new Date(regYM.year + 13, 10, 1);
+      t18 = new Date(regYM.year + 18, 10, 1);
+    } else {
+      t13 = addMonthsToFirst(regYM.year, regYM.month, 12 * 12 + 10);
+      t18 = addMonthsToFirst(regYM.year, regYM.month, 17 * 12 + 10);
+    }
+    var band = inspDate >= t18 ? "over_18" : (inspDate >= t13 ? "over_13" : "under_13");
+    var months = (inspDate.getFullYear() - regYM.year) * 12 + (inspDate.getMonth() + 1 - regYM.month);
+    if (months < 0) months = 0;
+    return {
+      band: band,
+      threshold13: t13,
+      threshold18: t18,
+      elapsedYears: Math.floor(months / 12),
+      elapsedMonths: months % 12
+    };
+  }
+
+  /* 車検予定日（≒自賠責の始期）から適用料率の前後を判定する */
+  function judgeRatePeriod(inspDate) {
+    if (!inspDate) return "new";
+    var rev = parseDateInput(JIBAISEKI_REVISION_START);
+    return inspDate >= rev ? "new" : "old";
   }
 
   function initSimulatorDOM() {
@@ -109,8 +185,11 @@
     var elConditionBadge = document.getElementById("res-condition-badge");
     var elLegalTotal = document.getElementById("res-legal-total");
     var elTotalEstimate = document.getElementById("res-total-estimate");
-    var elWarnUnverified = document.getElementById("res-warn-unverified");
     var elWarnAged = document.getElementById("res-warn-aged");
+    var elFirstReg = document.getElementById("sim-first-reg");
+    var elInspDate = document.getElementById("sim-insp-date");
+    var elDateJudge = document.getElementById("date-judge-result");
+    var dateState = { ratePeriod: "new", judgedAgeBand: null, judged: false };
 
     var elBarTax = document.getElementById("bar-tax");
     var elBarIns = document.getElementById("bar-ins");
@@ -204,7 +283,8 @@
       var res = calculateShakenCost({
         category: category,
         weightBand: weightBand,
-        ageBand: ageBand
+        ageBand: ageBand,
+        ratePeriod: dateState.ratePeriod
       });
 
       updateActivePreset(res.category, res.weightBand, res.ageBand);
@@ -213,7 +293,7 @@
         elConditionBadge.textContent = res.weightLabel + " ／ " + res.ageLabel;
       }
       if (elLegalTotal) {
-        elLegalTotal.textContent = formatYen(res.legalFeeTotal) + (res.ageSurchargeUnverified ? " ※" : "");
+        elLegalTotal.textContent = formatYen(res.legalFeeTotal);
       }
 
       if (elTotalEstimate) {
@@ -221,18 +301,9 @@
         elTotalEstimate.classList.toggle("is-unverified", !res.hasTotalEstimate);
       }
 
-      if (elWarnUnverified) {
-        if (res.ageSurchargeUnverified) {
-          elWarnUnverified.textContent = "【要確認】13年未満の額（8,200円）で表示しています。〜0.5t区分の13年経過・18年経過時の増額分は要出典確認のため、国土交通省の重量税額表または車検依頼先でご確認ください。";
-          elWarnUnverified.classList.add("show");
-        } else {
-          elWarnUnverified.classList.remove("show");
-        }
-      }
-
       if (elWarnAged) {
         if (res.isAgedVehicle) {
-          var diffPart = (!res.ageSurchargeUnverified && res.weightTaxSurchargeDiff > 0)
+          var diffPart = (res.weightTaxSurchargeDiff > 0)
             ? ("（重量税は13年未満比で +" + formatYen(res.weightTaxSurchargeDiff) + "）")
             : "";
           elWarnAged.textContent = "【経年車の注意点】経年車は重量税の重課" + diffPart + "に加え、消耗部品の交換整備により一般的な総額目安より上振れしやすいため、事前見積もりでの内訳確認が重要です。";
@@ -275,7 +346,7 @@
         elLegalSum.textContent = formatYen(res.legalFeeTotal);
       }
       if (elDetailTax) {
-        elDetailTax.textContent = formatYen(res.weightTax) + (res.ageSurchargeUnverified ? "（13年未満額を表示・要確認）" : "");
+        elDetailTax.textContent = formatYen(res.weightTax);
       }
       if (elDetailJibaiseki) {
         elDetailJibaiseki.textContent = formatYen(res.jibaisekiFee);
@@ -284,7 +355,7 @@
         elDetailInspection.textContent = formatYen(res.inspectionFee);
       }
       if (elJibaiseki25Note) {
-        elJibaiseki25Note.textContent = "※参考：25か月契約の場合は " + formatYen(res.jibaiseki25m) + "（エコカー減税対象車は重量税が減税・免税になる場合があります）";
+        elJibaiseki25Note.textContent = "※自賠責は「" + res.rateLabel + "」で計算しています。参考：25か月契約の場合は " + formatYen(res.jibaiseki25m) + "（エコカー減税対象車は重量税が減税・免税になる場合があります）";
       }
 
       if (elVariableAmt && elVariableExact) {
@@ -294,6 +365,52 @@
         } else {
           elVariableAmt.textContent = "個別見積もりで確認（要出典確認）";
           elVariableExact.textContent = "正本データにこの重量帯の定型総額レンジがないため、法定費用合計（" + formatYen(res.legalFeeTotal) + "）を基準に各事業者の個別見積書でご確認ください。";
+        }
+      }
+    }
+
+    function fmtDate(d) {
+      return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日";
+    }
+
+    function applyDateJudgment() {
+      var category = getSelectedRadio(categoryInputs, "ordinary");
+      var regYM = elFirstReg ? parseMonthInput(elFirstReg.value) : null;
+      var inspDate = elInspDate ? parseDateInput(elInspDate.value) : null;
+
+      dateState.judged = false;
+      dateState.judgedAgeBand = null;
+      dateState.ratePeriod = judgeRatePeriod(inspDate);
+
+      var lines = [];
+      if (inspDate) {
+        lines.push("【自賠責の料率判定】車検予定日 " + fmtDate(inspDate) + " を始期とみなすと、" +
+          (dateState.ratePeriod === "new"
+            ? "2026年11月1日始期からの現行料率（2026年11月改定）が適用されます。"
+            : "2026年10月31日始期までの改定前の料率（2023年4月改定）が適用されます。"));
+      }
+      if (regYM && inspDate) {
+        var j = judgeAgeBand(category, regYM, inspDate);
+        if (j) {
+          dateState.judged = true;
+          dateState.judgedAgeBand = j.band;
+          setRadioValue(ageInputs, j.band);
+          var ruleText = category === "kei"
+            ? ("軽自動車は初度検査年から13年（18年）を経過した年の11月1日から経過扱いになるため、13年経過の適用開始は " + fmtDate(j.threshold13) + "、18年経過は " + fmtDate(j.threshold18) + " です。")
+            : ("登録車は初度登録から12年10か月を過ぎた時点（13年経過する月の前月1日）から経過扱いになるため、13年経過の適用開始は " + fmtDate(j.threshold13) + "、18年経過は " + fmtDate(j.threshold18) + " です。");
+          lines.push("【経過年数の自動判定】初度登録から約" + j.elapsedYears + "年" + j.elapsedMonths + "か月 → 重量税は「" + AGE_LABELS[j.band] + "」区分を自動選択しました。" + ruleText);
+        }
+      } else if (regYM || inspDate) {
+        lines.push("【経過年数の自動判定】初度登録年月と車検予定日の両方を入力すると、13年経過・18年経過の区分を自動判定します。");
+      }
+
+      if (elDateJudge) {
+        if (lines.length) {
+          elDateJudge.innerHTML = lines.map(function (t) { return "<p style=\"margin:4px 0;\">" + t + "</p>"; }).join("");
+          elDateJudge.classList.add("show");
+        } else {
+          elDateJudge.innerHTML = "";
+          elDateJudge.classList.remove("show");
         }
       }
     }
@@ -319,7 +436,22 @@
     }
 
     for (var i = 0; i < categoryInputs.length; i++) {
-      categoryInputs[i].addEventListener("change", render);
+      categoryInputs[i].addEventListener("change", function () {
+        applyDateJudgment();
+        render();
+      });
+    }
+    if (elFirstReg) {
+      elFirstReg.addEventListener("change", function () {
+        applyDateJudgment();
+        render();
+      });
+    }
+    if (elInspDate) {
+      elInspDate.addEventListener("change", function () {
+        applyDateJudgment();
+        render();
+      });
     }
     if (weightSelect) {
       weightSelect.addEventListener("change", render);
@@ -345,13 +477,17 @@
       });
     }
 
+    applyDateJudgment();
     render();
   }
 
   var api = {
     WEIGHT_TAX_TABLE: WEIGHT_TAX_TABLE,
     TOTAL_RANGE_TABLE: TOTAL_RANGE_TABLE,
+    JIBAISEKI_RATES: JIBAISEKI_RATES,
     calculateShakenCost: calculateShakenCost,
+    judgeAgeBand: judgeAgeBand,
+    judgeRatePeriod: judgeRatePeriod,
     initSimulatorDOM: initSimulatorDOM
   };
 
