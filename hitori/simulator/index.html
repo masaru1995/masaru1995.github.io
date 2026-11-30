@@ -20,7 +20,7 @@
   "description": "家賃・地域・引越し時期・家具家電の準備方針から、一人暮らしの初期費用（賃貸契約費＋引越し費用＋家具家電費）の目安総額と内訳をレンジで試算するシミュレーターです。",
   "inLanguage": "ja",
   "datePublished": "2026-11-11",
-  "dateModified": "2026-11-16",
+  "dateModified": "2026-11-30",
   "author": {
     "@type": "Organization",
     "name": "ひとり暮らし初期費用ナビ編集部"
@@ -92,6 +92,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "敷金と礼金が0ヶ月の物件であっても、前家賃（や日割り家賃）、仲介手数料、賃貸保証会社の初回保証料、火災保険料、鍵交換費用などの契約諸費用が発生するためです。あわせて退去時クリーニング特約や短期解約違約金の有無も見積書で確認しましょう（詳細は敷金礼金なしの初期費用解説を参照）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "生活費の「家計調査の平均との比較」は何の統計ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "総務省統計局「家計調査報告〔家計収支編〕2024年（令和6年）平均結果の概要」に掲載された単身世帯の消費支出（1世帯当たり1か月平均169,547円）とその費目別内訳です。ただし「住居」の平均（23,373円）は持家世帯を含む全単身世帯の平均で、賃貸の家賃そのものの平均ではないため、家賃との比較は参考値としてご覧ください。"
       }
     }
   ]
@@ -293,6 +301,83 @@
     <div class="advice" id="advice-box"></div>
   </section>
 
+  <section class="card" aria-label="生活費と初月の総額">
+    <h2>月々の生活費も含めた「引っ越し初月の総額」</h2>
+    <p class="note-text">初期費用のほかに、入居した月は家賃・食費・光熱費などの生活費もかかります。ここでは上の試算結果に初月の生活費を足して、「引っ越し初月に必要な総額」まで一気に試算します。家賃・管理費は上の入力と連動しています。生活費の初期値は一般的な一人暮らしの目安として入れてある仮の金額です。ご自身の想定に合わせて変更してください。</p>
+    <div class="field">
+      <span class="lab">家賃＋管理費（月額・上の入力と連動）</span>
+      <p id="lv-rent-view" style="font-size:17px;font-weight:700;color:var(--ink-strong);">―</p>
+    </div>
+    <div class="field">
+      <label class="lab" for="lv-food">食費（月額・円）</label>
+      <input type="number" id="lv-food" min="0" max="300000" step="500" value="40000">
+    </div>
+    <div class="field">
+      <label class="lab" for="lv-util">光熱費（電気・ガス・水道、月額・円）</label>
+      <input type="number" id="lv-util" min="0" max="100000" step="500" value="11000">
+    </div>
+    <div class="field">
+      <label class="lab" for="lv-comm">通信費（スマホ・ネット回線、月額・円）</label>
+      <input type="number" id="lv-comm" min="0" max="100000" step="500" value="6000">
+    </div>
+    <div class="field">
+      <label class="lab" for="lv-trans">交通費（月額・円）</label>
+      <input type="number" id="lv-trans" min="0" max="100000" step="500" value="5000">
+    </div>
+    <div class="field">
+      <label class="lab" for="lv-daily">日用品・消耗品（月額・円）</label>
+      <input type="number" id="lv-daily" min="0" max="100000" step="500" value="5000">
+    </div>
+    <div class="field">
+      <label class="lab" for="lv-other">その他（娯楽・被服・医療・交際費など、月額・円）</label>
+      <input type="number" id="lv-other" min="0" max="300000" step="500" value="20000">
+    </div>
+    <div class="result-head" style="margin-top:20px;">
+      <p class="cap">月々の生活費 合計（家賃・管理費を含む）</p>
+      <p class="total" id="lv-monthly-total">―</p>
+      <p class="mid" id="lv-first-total"></p>
+    </div>
+    <p class="note-text">初月の総額＝初期費用（上の試算結果のレンジ）＋初月の生活費です。契約時に前家賃として初月分の家賃を支払う場合、実際の資金の動きは契約条件によって前後します。あくまで「初月に用意しておきたい総額」の目安としてご覧ください。</p>
+
+    <h3 style="margin-top:26px;">家計調査の平均と比べる（単身世帯）</h3>
+    <p class="note-text">総務省統計局「家計調査」2024年平均・単身世帯の消費支出（1世帯当たり1か月平均）と、あなたの入力を項目別に比べます。</p>
+    <table class="data-table" aria-label="家計調査平均との比較表">
+      <thead>
+        <tr><th>項目</th><th class="num-col">あなたの入力</th><th class="num-col">単身世帯の平均</th><th class="num-col">差</th></tr>
+      </thead>
+      <tbody id="lv-cmp-body"></tbody>
+    </table>
+    <ul class="note-text" style="margin-top:10px;line-height:1.8;">
+      <li>出典：総務省統計局「家計調査報告〔家計収支編〕2024年（令和6年）平均結果の概要」表Ⅱ－１－２（単身世帯の消費支出は月平均169,547円）。2026-11-30に公式PDFで確認。<a href="https://www.stat.go.jp/data/kakei/sokuhou/tsuki/pdf/fies_gaikyo2024.pdf" target="_blank" rel="noopener">公式PDF（stat.go.jp）</a></li>
+      <li>「住居」の平均23,373円は、持家世帯（設備修繕・維持費など）を含む全単身世帯の平均であり、賃貸の家賃そのものの平均ではありません。家賃との差は参考値としてご覧ください。</li>
+      <li>「光熱・水道」は水道・上下水道料を含みます。「交通・通信」は自動車等関係費を含むため、あなたの入力では通信費＋交通費の合計と比較しています。「家具・家事用品」は家具・家電本体も含む費目のため、日用品との比較は近似です。「その他」は教養娯楽（20,375円）・被服及び履物（5,175円）・保健医療（8,502円）・教育（9円）・その他の消費支出（24,592円）の合算58,653円と比較しています。</li>
+      <li>費目別の平均額は四捨五入の関係で、合計が消費支出総額（169,547円）と完全には一致しません（公式資料の注記どおり）。単身世帯の平均年齢は58.7歳で、年齢・地域・生活スタイルによって支出は大きく変わります。平均との差は多い・少ないの良し悪しではなく、予算配分の確認材料としてご活用ください。</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-label="家賃上限の逆算">
+    <h2>手取り月収から逆算する「無理のない家賃上限」</h2>
+    <p class="note-text">部屋探しの前に、手取り月収に対する家賃割合の目安から家賃上限を逆算できます。割合（25%／30%／33%）は家賃負担の目安として一般に紹介される水準で、貯蓄目標や他の固定費によって適正な割合は変わります。</p>
+    <div class="field">
+      <label class="lab" for="cap-income">手取り月収（円）</label>
+      <input type="number" id="cap-income" min="50000" max="1000000" step="5000" value="250000">
+    </div>
+    <div class="field">
+      <span class="lab">家賃割合の目安</span>
+      <div class="seg" id="cap-ratio-seg">
+        <button type="button" data-ratio="0.25">25%（ゆとり重視）</button>
+        <button type="button" data-ratio="0.30" class="active">30%（標準的な目安）</button>
+        <button type="button" data-ratio="0.33">33%（上限の目安）</button>
+      </div>
+    </div>
+    <div class="result-head" style="margin-top:20px;">
+      <p class="cap">無理のない家賃上限の目安</p>
+      <p class="total" id="cap-result">―</p>
+      <p class="mid" id="cap-compare"></p>
+    </div>
+    <p class="note-text">上限額は手取り月収×割合を1,000円未満切り捨てで表示しています。管理費・共益費を含めて割合内に収めると、より安全な予算になります。</p>
+  </section>
+
   <section class="card" aria-label="条件を変えたら">
     <h2>もし条件を変えたら？</h2>
     <div class="compare-grid" id="compare-grid"></div>
@@ -374,6 +459,10 @@
       <div class="faq-item">
         <h3>Q4. 「敷金・礼金なし」を選んでも賃貸契約費が0円にならないのはなぜですか？</h3>
         <p><strong>A.</strong> 敷金と礼金が0ヶ月の物件であっても、前家賃（や日割り家賃）、仲介手数料、賃貸保証会社の初回保証料、火災保険料、鍵交換費用などの契約諸費用が発生するためです。あわせて退去時クリーニング特約や短期解約違約金の有無も見積書で確認しましょう（詳細は<a href="../shikirei-nashi/index.html">敷金礼金なしの初期費用解説</a>を参照）。</p>
+      </div>
+      <div class="faq-item">
+        <h3>Q5. 生活費の「家計調査の平均との比較」は何の統計ですか？</h3>
+        <p><strong>A.</strong> 総務省統計局「家計調査報告〔家計収支編〕2024年（令和6年）平均結果の概要」に掲載された単身世帯の消費支出（1世帯当たり1か月平均169,547円）とその費目別内訳です。ただし「住居」の平均（23,373円）は持家世帯を含む全単身世帯の平均で、賃貸の家賃そのものの平均ではないため、家賃との比較は参考値としてご覧ください。</p>
       </div>
     </div>
     <div class="context-link-box">
@@ -569,6 +658,8 @@ const ATTR = {
 
   function render(){
     const r = currentCalc();
+    window.__simResult = r;
+    try{ document.dispatchEvent(new CustomEvent("sim:updated")); }catch(e){}
     $("total-range").textContent = "約" + Math.round(r.total[0]/10000) + "万〜" + Math.round(r.total[1]/10000) + "万円";
     $("total-mid").textContent = "中央目安：約" + Math.round((r.total[0]+r.total[1])/2/10000) + "万円";
     const mids = [ (r.contract[0]+r.contract[1])/2, (r.moving[0]+r.moving[1])/2, (r.furniture[0]+r.furniture[1])/2 ];
@@ -607,7 +698,6 @@ const ATTR = {
     $("mv-busy-note").className = "badge-note" + (state.mv.indexOf("busy") === 0 ? " show" : "");
     // 比較カード
     renderCompare(r);
-    // PR枠
     renderPR();
     // URLクエリ更新
     try{
@@ -760,6 +850,113 @@ const ATTR = {
   $("det-futai").addEventListener("change", function(){ state.det.futai = this.value; render(); });
 
   render();
+})();
+</script>
+<script>
+// === 生活費の通し計算・家計調査平均との比較・家賃上限の逆算 ===
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  function yen(y){ return Math.round(y).toLocaleString("ja-JP") + "円"; }
+  function manFmt(yenVal){ var v = yenVal/10000; return (Math.round(v*10)/10).toString().replace(/\.0$/,""); }
+  function num(id){ var el = $(id); if(!el) return 0; var v = parseInt(el.value, 10); return (isNaN(v) || v < 0) ? 0 : v; }
+  // 総務省統計局「家計調査報告〔家計収支編〕2024年（令和6年）平均結果の概要」表Ⅱ－１－２
+  // 単身世帯・1世帯当たり1か月平均（2026-11-30に公式PDFで確認）
+  var AVG = {
+    housing: 23373,      // 住居（持家世帯を含む全単身世帯の平均）
+    food: 48204,         // 食料
+    utilities: 12817,    // 光熱・水道
+    transportComm: 20564,// 交通・通信
+    daily: 5938,         // 家具・家事用品（日用品の近似比較用）
+    other: 20375 + 5175 + 8502 + 9 + 24592 // 教養娯楽＋被服及び履物＋保健医療＋教育＋その他の消費支出 = 58,653
+  };
+  var capRatio = 0.30;
+
+  function living(){
+    var rent = num("rent-num"), mgmt = num("mgmt-num");
+    var f = {
+      rent: rent, mgmt: mgmt, housing: rent + mgmt,
+      food: num("lv-food"), utilities: num("lv-util"),
+      comm: num("lv-comm"), transport: num("lv-trans"),
+      daily: num("lv-daily"), other: num("lv-other")
+    };
+    f.monthly = f.housing + f.food + f.utilities + f.comm + f.transport + f.daily + f.other;
+    return f;
+  }
+
+  function renderCmp(f){
+    var tbody = $("lv-cmp-body");
+    if(!tbody) return;
+    var rows = [
+      ["家賃＋管理費", f.housing, AVG.housing],
+      ["食費", f.food, AVG.food],
+      ["光熱費", f.utilities, AVG.utilities],
+      ["通信費＋交通費", f.comm + f.transport, AVG.transportComm],
+      ["日用品", f.daily, AVG.daily],
+      ["その他（娯楽・被服・医療など）", f.other, AVG.other]
+    ];
+    var avgTotal = 0, html = "";
+    rows.forEach(function(r){
+      avgTotal += r[2];
+      var d = r[1] - r[2];
+      var dTxt = d === 0 ? "±0円" : (d > 0 ? "+" + yen(d) : "−" + yen(-d));
+      html += "<tr><th>" + r[0] + "</th><td class=\"num-col\">" + yen(r[1]) + "</td><td class=\"num-col\">" + yen(r[2]) + "</td><td class=\"num-col\">" + dTxt + "</td></tr>";
+    });
+    var dT = f.monthly - avgTotal;
+    var dTTxt = dT === 0 ? "±0円" : (dT > 0 ? "+" + yen(dT) : "−" + yen(-dT));
+    html += "<tr class=\"total-row\"><th>合計</th><td class=\"num-col\">" + yen(f.monthly) + "</td><td class=\"num-col\">" + yen(avgTotal) + "</td><td class=\"num-col\">" + dTTxt + "</td></tr>";
+    tbody.innerHTML = html;
+  }
+
+  function renderLiving(){
+    var f = living();
+    var rv = $("lv-rent-view");
+    if(rv) rv.textContent = yen(f.housing) + "（家賃 " + yen(f.rent) + " ＋ 管理費 " + yen(f.mgmt) + "）";
+    if($("lv-monthly-total")) $("lv-monthly-total").textContent = yen(f.monthly);
+    var ft = $("lv-first-total");
+    var r = window.__simResult;
+    if(ft && r){
+      var lo = r.total[0] + f.monthly, hi = r.total[1] + f.monthly;
+      var mid = Math.round((r.total[0] + r.total[1]) / 2) + f.monthly;
+      ft.textContent = "初期費用と合わせた引っ越し初月の総額：約" + manFmt(lo) + "万〜" + manFmt(hi) + "万円（中央目安：約" + manFmt(mid) + "万円）";
+    }
+    renderCmp(f);
+  }
+
+  function renderCap(){
+    var income = num("cap-income");
+    var cap = Math.floor(income * capRatio / 1000) * 1000;
+    if($("cap-result")) $("cap-result").textContent = yen(cap);
+    var rent = num("rent-num");
+    var cc = $("cap-compare");
+    if(cc){
+      var d = cap - rent;
+      cc.textContent = d >= 0
+        ? "現在の家賃入力 " + yen(rent) + " は、この上限の目安以内です（差額 " + yen(d) + "）"
+        : "現在の家賃入力 " + yen(rent) + " は、この上限の目安を " + yen(-d) + " 超えています";
+    }
+  }
+
+  function renderAll(){ renderLiving(); renderCap(); }
+
+  ["lv-food","lv-util","lv-comm","lv-trans","lv-daily","lv-other"].forEach(function(id){
+    var el = $(id);
+    if(el) el.addEventListener("input", renderLiving);
+  });
+  var ci = $("cap-income");
+  if(ci) ci.addEventListener("input", renderCap);
+  var seg = $("cap-ratio-seg");
+  if(seg){
+    Array.prototype.forEach.call(seg.querySelectorAll("button"), function(b){
+      b.addEventListener("click", function(){
+        seg.querySelectorAll("button").forEach(function(x){ x.classList.remove("active"); });
+        b.classList.add("active");
+        capRatio = parseFloat(b.dataset.ratio) || 0.30;
+        renderCap();
+      });
+    });
+  }
+  document.addEventListener("sim:updated", renderAll);
+  renderAll();
 })();
 </script>
 <button type="button" class="back-to-top" id="back-to-top" aria-label="ページ上部へ戻る" data-design-added="true">
