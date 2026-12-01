@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人感センサーライトの選び方と設置｜電源タイプ別・屋外防犯の基本｜くらし防犯ナビ</title>
+<meta name="description" content="屋外用人感センサーライトの選び方を、電源タイプ（コンセント式・ソーラー式・電池式・配線工事式）別に整理。明るさ（ルーメン）、センサーの検知範囲、点灯時間、防水性能の見方と、玄関・駐車場・庭への設置場所・高さ・角度、近隣への配慮、防犯カメラとの組み合わせまで解説します。">
+<style>
+:root {
+--primary: #1e40af;
+--primary-dark: #1e3a8a;
+--primary-light: #dbeafe;
+--bg-body: #f8fafc;
+--bg-card: #ffffff;
+--text-main: #1e293b;
+--text-muted: #475569;
+--border: #e2e8f0;
+--accent: #0d9488;
+--warn-bg: #fff7ed;
+--warn-border: #fdba74;
+}
+* { box-sizing: border-box;}
+body {
+margin: 0; padding: 0;
+font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+line-height: 1.75; color: var(--text-main); background-color: var(--bg-body);
+-webkit-text-size-adjust: 100%;
+}
+a { color: var(--primary-dark); text-decoration: underline;}
+a:hover { color: var(--primary); text-decoration: none;}
+header { background-color: var(--bg-card); border-bottom: 1px solid var(--border); padding: 16px 0;}
+.container { width: 100%; max-width: 900px; margin: 0 auto; padding: 0 16px;}
+.site-title { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--primary-dark);}
+.site-title a { text-decoration: none; color: inherit;}
+.header-nav { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.9rem;}
+.header-nav a { text-decoration: none; color: var(--text-muted); font-weight: 500; padding: 4px 0;}
+.header-nav a:hover { color: var(--primary-dark); text-decoration: underline;}
+.breadcrumb { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;}
+.breadcrumb a { color: var(--text-muted);}
+main {
+background-color: var(--bg-card); margin: 20px auto; padding: 24px 20px;
+border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+@media (min-width: 640px) { main { padding: 36px 40px; margin: 28px auto;}}
+h1 { font-size: 1.5rem; line-height: 1.4; margin-top: 0; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 3px solid var(--primary); color: #0f172a;}
+@media (min-width: 640px) { h1 { font-size: 1.85rem;}}
+h2 { font-size: 1.3rem; line-height: 1.4; margin-top: 40px; margin-bottom: 16px; padding: 10px 14px; background-color: var(--primary-light); border-left: 5px solid var(--primary); border-radius: 0 4px 4px 0; color: #0f172a;}
+h3 { font-size: 1.1rem; line-height: 1.45; margin-top: 28px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--primary-dark);}
+p { margin-top: 0; margin-bottom: 16px;}
+ul, ol { margin-top: 0; margin-bottom: 18px; padding-left: 22px;}
+li { margin-bottom: 8px;}
+.ad-notice { font-size: 0.85rem; color: var(--text-muted); background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; margin-bottom: 20px;}
+.toc { background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 16px 20px; margin: 24px 0;}
+.toc-title { font-weight: 700; margin-bottom: 10px; font-size: 1rem; color: #0f172a;}
+.toc ul { margin-bottom: 0;}
+.two-col { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 20px 0;}
+@media (min-width: 640px) {.two-col { grid-template-columns: 1fr 1fr;}}
+.box-merit { background-color: #f0fdfa; border: 1px solid #99f6e4; border-radius: 6px; padding: 16px;}
+.box-merit h3 { margin-top: 0; color: var(--accent); border-bottom-color: #99f6e4;}
+.box-demerit { background-color: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 6px; padding: 16px;}
+.box-demerit h3 { margin-top: 0; color: #c2410c; border-bottom-color: var(--warn-border);}
+.note-box { background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 16px 18px; margin: 18px 0; font-size: 0.95rem;}
+.note-box-title { font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; display: block;}
+.table-wrap { width: 100%; overflow-x: auto; margin: 20px 0; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 6px;}
+table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 0.94rem; background-color: #ffffff;}
+th, td { padding: 12px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); text-align: left; vertical-align: top;}
+th:last-child, td:last-child { border-right: none;}
+tr:last-child td { border-bottom: none;}
+th { background-color: #f1f5f9; font-weight: 700; color: #0f172a;}
+.btn-link { display: inline-block; background-color: var(--primary); color: #ffffff!important; text-decoration: none!important; padding: 10px 18px; border-radius: 5px; font-weight: 700; font-size: 0.92rem; margin-top: 6px; margin-right: 8px;}
+.btn-link:hover { background-color: var(--primary-dark);}
+.btn-outline { display: inline-block; background-color: #ffffff; color: var(--primary-dark)!important; border: 1px solid var(--primary); text-decoration: none!important; padding: 9px 16px; border-radius: 5px; font-weight: 700; font-size: 0.92rem; margin-top: 6px; margin-right: 8px;}
+.btn-outline:hover { background-color: var(--primary-light);}
+.operator-notice { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-muted);}
+footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color: var(--text-muted);}
+</style>
+<link rel="canonical" href="https://kurashinavi.dpdns.org/bouhan/sensor-light.html">
+<meta property="og:title" content="人感センサーライトの選び方と設置｜電源タイプ別・屋外防犯の基本｜くらし防犯ナビ">
+<meta property="og:description" content="屋外用人感センサーライトの選び方を、電源タイプ（コンセント式・ソーラー式・電池式・配線工事式）別に整理。明るさ（ルーメン）、センサーの検知範囲、点灯時間、防水性能の見方と、玄関・駐車場・庭への設置場所・高さ・角度、近隣への配慮、防犯カメラとの組み合わせまで解説します。">
+<meta property="og:url" content="https://kurashinavi.dpdns.org/bouhan/sensor-light.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="くらしナビ">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "人感センサーライトの選び方と設置｜電源タイプ別・屋外防犯の基本｜くらし防犯ナビ", "description": "屋外用人感センサーライトの選び方を、電源タイプ（コンセント式・ソーラー式・電池式・配線工事式）別に整理。明るさ（ルーメン）、センサーの検知範囲、点灯時間、防水性能の見方と、玄関・駐車場・庭への設置場所・高さ・角度、近隣への配慮、防犯カメラとの組み合わせまで解説します。", "url": "https://kurashinavi.dpdns.org/bouhan/sensor-light.html", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "author": {"@type": "Organization", "name": "くらしナビ編集部"}, "publisher": {"@type": "Organization", "name": "くらしナビ"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしナビ", "item": "https://kurashinavi.dpdns.org/"}, {"@type": "ListItem", "position": 2, "name": "くらし防犯ナビ", "item": "https://kurashinavi.dpdns.org/bouhan/"}, {"@type": "ListItem", "position": 3, "name": "人感センサーライトの選び方と設置｜電源タイプ別・屋外防犯の基本｜くらし防犯ナビ", "item": "https://kurashinavi.dpdns.org/bouhan/sensor-light.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ソーラー式のセンサーライトは日陰でも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "日当たりの悪い場所では充電量が不足し、点灯回数や点灯時間が減りやすくなります。ソーラーパネルと本体が分離できるタイプなら、パネルだけを日当たりの良い場所に設置できる場合があります。それが難しい場所では、電池式やコンセント式を検討してください。"}}, {"@type": "Question", "name": "賃貸住宅でもセンサーライトは設置できますか？", "acceptedAnswer": {"@type": "Answer", "text": "クランプ式や粘着式、置き型の電池式など、穴あけ不要のタイプなら設置できる場合が多いです。ただし、外壁や共用部分への固定は管理会社・大家の許可が必要な場合があります。取り付け方法を事前に確認してください。"}}, {"@type": "Question", "name": "センサーライトだけで防犯対策になりますか？", "acceptedAnswer": {"@type": "Answer", "text": "ライトは「目立たせる・気づかせる」ための対策で、侵入を物理的に防ぐものではなく、映像の記録も残りません。施錠の習慣や窓・玄関の補助錠など、ほかの対策と組み合わせることが前提です。記録を残したい場合は防犯カメラとの併用を検討してください。"}}, {"@type": "Question", "name": "夜中に何度も点灯してしまうのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "人感センサーは人体の熱の変化に反応するため、道路を通る車や人、風で揺れる植木、エアコンの室外機の排気などでも反応することがあります。検知範囲を狭める設定やセンサー部のマスキング、設置する向きの見直しで改善する場合があります。"}}, {"@type": "Question", "name": "配線工事式のライトは自分で取り付けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "壁の中の配線に直接つなぐ工事は、電気工事士の資格が必要です（電気工事士法）。コンセントに差すだけのタイプや電池式・ソーラー式は工事不要ですが、直結式を取り付ける場合は販売店や電気工事業者に依頼してください。"}}]}</script>
+</head>
+<body>
+
+<header>
+<div class="container">
+<p class="site-title"><a href="index.html">くらし防犯ナビ</a></p>
+<nav class="header-nav" aria-label="メインナビゲーション">
+<a href="index.html">トップページ</a>
+<a href="subsidy-camera.html">防犯カメラの補助金</a>
+<a href="subsidy-delivery-box.html">宅配ボックスの補助金・使い方</a>
+<a href="window-film.html">防犯フィルムの効果と貼り方</a>
+<a href="living-alone.html">一人暮らしの防犯対策</a>
+<a href="goods.html">窓・玄関の防犯グッズ</a>
+<a href="sensor-light.html">人感センサーライトの選び方</a>
+</nav>
+</div>
+</header>
+
+<main class="container">
+<nav class="breadcrumb" aria-label="パンくずリスト">
+<a href="index.html">トップページ</a> &gt; 人感センサーライトの選び方と設置
+</nav>
+
+<h1>人感センサーライトの選び方と設置｜電源タイプで選ぶ屋外防犯の基本</h1>
+<p class="updated-date" style="font-size:0.85em;color:#64748b;margin:0.5em 0;">最終更新日：2026年12月1日</p>
+
+<p class="ad-notice">当サイトはアフィリエイト広告を利用しています。ページ内の表記のあるリンクは広告リンクで、リンク先での購入等により運営者が報酬を受け取る場合があります。</p>
+
+<p>人感センサーライトは、夜間に人が近づくと自動で点灯し、周囲に「気づかせる」「目立たせる」ための防犯グッズです。警察庁「住まいる防犯110番」でも、住まいの防犯対策の一つとしてセンサーライトの活用が紹介されています。ただし、製品選びで最初に決めるべきなのは明るさではなく「電源タイプ」です。設置場所に電源を取れるかどうかで、選べる製品も使い勝手も大きく変わります。このページでは、電源タイプ別の違い、仕様（明るさ・検知範囲・点灯時間・防水性能）の見方、設置場所と近隣への配慮を整理します。</p>
+<div class="note-box"><span class="note-box-title">結論：選び方は「電源タイプ→防水→検知範囲・明るさ」の順</span>屋外コンセントが近く、安定して明るく照らしたいならコンセント式。電源はないが日当たりの良い場所ならソーラー式。賃貸や補助的な設置なら電池式。既存の屋外照明と交換して常夜灯的に使うなら配線工事式（工事は電気工事士への依頼が必要）。タイプを決めたら、雨のかかり方に合う防水性能（IP表記）と、照らしたい範囲に合う検知範囲・明るさを確認します。</div>
+
+<div class="toc">
+<p class="toc-title">本ページの内容</p>
+<ul>
+<li><a href="#power">1. 電源タイプ別の違いと向いている場所</a></li>
+<li><a href="#spec">2. 仕様の見方（明るさ・検知範囲・点灯時間・防水）</a></li>
+<li><a href="#place">3. 設置場所の決め方</a></li>
+<li><a href="#manners">4. 近隣への配慮と誤作動対策</a></li>
+<li><a href="#camera">5. 防犯カメラとの組み合わせ</a></li>
+<li><a href="#faq">よくある質問</a></li>
+</ul>
+</div>
+
+<h2 id="power">1. 電源タイプ別の違いと向いている場所</h2>
+<p>人感センサーライトの電源は、大きく4タイプに分かれます。設置場所の電源環境と、電池交換などの手間を許容できるかで選びます。</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>電源タイプ</th><th>特徴</th><th>向いている場所</th><th>注意点</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>コンセント式（AC100V）</strong></td><td>屋外コンセントから給電。明るさと安定性が高く、電池切れの心配がない</td><td>玄関、駐車場、カーポートなど、近くに屋外コンセントがある場所</td><td>電源コードの取り回しが必要。コンセントがない場所には使えない</td></tr>
+<tr><td><strong>ソーラー式</strong></td><td>日中に太陽光で充電し、夜間に点灯。配線も電池交換も不要</td><td>日当たりの良い庭、駐車場、勝手口</td><td>日照条件に左右される。日陰や冬場は充電不足で点灯回数・時間が減りやすい</td></tr>
+<tr><td><strong>電池式（乾電池・充電池）</strong></td><td>取り付けの自由度が高く、穴あけ不要のクランプ式などもある</td><td>賃貸住宅、電源のない場所、補助的に明かりを足したい場所</td><td>電池交換や充電の手間がかかる。明るさは控えめな製品が多い</td></tr>
+<tr><td><strong>配線工事式（直結式）</strong></td><td>壁内の配線に直接つなぐ。既存の屋外照明と交換する形が中心で、すっきり設置できる</td><td>既存の玄関灯・庭園灯をセンサー付きに替えたい戸建て</td><td>配線工事は電気工事士の資格が必要（電気工事士法）。自分で工事はできない</td></tr>
+</tbody>
+</table>
+</div>
+<p>ソーラー式を選ぶ場合は、パネルとライト本体が分離できるタイプかどうかも確認ポイントです。分離できるタイプなら、ライトは日陰の照らしたい場所に、パネルだけを日当たりの良い場所に設置できます。</p>
+<div class="affiliate-slot" style="margin:24px 0;padding:14px 16px;border:1px solid #d8d8d8;border-radius:8px;background:#fafafa;"><p style="margin:0;font-size:0.9em;"><span style="color:#888;"></span> <a href="https://hb.afl.rakuten.co.jp/hgc/11e7c15e.43b4d992.11e7c15f.7b1e602a/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E4%25BA%25BA%25E6%2584%259F%25E3%2582%25BB%25E3%2583%25B3%25E3%2582%25B5%25E3%2583%25BC%25E3%2583%25A9%25E3%2582%25A4%25E3%2583%2588%2F&link_type=text&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9" target="_blank" rel="sponsored noopener">楽天市場で人感センサーライトを探す</a></p></div>
+
+<h2 id="spec">2. 仕様の見方（明るさ・検知範囲・点灯時間・防水）</h2>
+<p>タイプが決まったら、製品仕様の4つの項目を確認します。ここで挙げる項目と表記の意味は、メーカー各社が公開する製品仕様で共通して使われているものです。具体的な数値は製品ごとに異なるため、購入時は各製品の公式仕様で確認してください。</p>
+<h3>明るさ（ルーメン）</h3>
+<p>ルーメン（lm）は光源から出る光の総量を表す単位で、数字が大きいほど明るくなります。照らす範囲が狭い玄関先や足元には小さめの数値、駐車場や庭など広い範囲には大きめの数値が向きます。メーカーの屋外用製品では、数百ルーメンから数千ルーメンまで幅広い製品があります。なお、明るければ良いわけではなく、必要以上の明るさは近隣への配慮の面でも注意が必要です（後述の「近隣への配慮」を参照）。</p>
+<h3>センサーの検知範囲（距離と角度）</h3>
+<p>人感センサーの多くは焦電型赤外線センサーで、人体から出る熱（赤外線）の変化を検知して点灯します。仕様では「検知距離○m」「検知角度○°」と表記され、屋外用では検知距離が最遠で8〜12m程度、角度が120〜140°程度の製品が見られます。ただし、検知範囲は取り付け高さによって変わるため、仕様の数値は「取り付け高さ2m前後」など前提条件とセットで確認してください。また、センサーに向かってまっすぐ近づく動きは検知しにくい場合があるため、人の動線を横切る向きに設置すると検知しやすいとされています。</p>
+<h3>点灯時間と明暗センサー</h3>
+<p>点灯時間は、検知後にライトが点灯し続ける時間です。多くの製品では約5秒〜約5分の範囲で調整できます。短すぎると作業中に消えて不便で、長すぎると電池式・ソーラー式では電池の消耗が早くなります。あわせて、周囲が暗いときだけ点灯する「明暗（照度）センサー」の有無も確認してください。この機能があれば、昼間に無駄に点灯しません。</p>
+<h3>防水性能（IP表記）</h3>
+<p>屋外用では防水・防じん性能が「IP○○」という等級で表記されます。たとえばIP44は「防まつ形（水の飛まつに対して保護）」、IP65は「防じん形・防噴流形」を示す等級として知られています。軒下など雨が直接かかりにくい場所ならIP44程度、雨が直接当たる場所ではより高い等級を目安に選んでください。等級の数字だけで判断せず、「屋外用」と明記された製品を選ぶことが前提です。</p>
+
+<h2 id="place">3. 設置場所の決め方</h2>
+<p>設置場所は「侵入者が通る動線」と「家族の生活動線」の両方を照らせる位置が基本です。警察庁は、敷地内の見通しを良くし、侵入の足場になる物を置かないこともあわせて呼びかけています。</p>
+<ul>
+<li><strong>玄関</strong>：来訪者と家族の出入りを照らす位置に。ドアの開閉範囲と人の動線を横切る向きにセンサーを向けると検知しやすくなります</li>
+<li><strong>駐車場・カーポート</strong>：車の周囲を照らす位置に。ただし検知範囲を道路側まで広げすぎると、通行する車や人に反応して頻繁に点灯します</li>
+<li><strong>庭・裏手・勝手口</strong>：死角になりやすい場所を優先。室外機や物置など、2階への足場になる物の近くも確認してください</li>
+<li><strong>ベランダ</strong>：戸建てや低層住宅では侵入経路になり得ます。窓の対策（補助錠など）とあわせて検討してください</li>
+</ul>
+<h3>高さと角度の注意</h3>
+<p>取り付け高さは、メーカーの仕様で前提とされる高さ（2m前後が多い）から大きく外すと、検知範囲が想定とずれる場合があります。高すぎると足元の検知が遅れ、低すぎると照らせる範囲が狭くなります。角度は、照らしたい範囲の中心に光が届き、かつ隣家の窓や道路を通る人の目に直接入らないよう、下向きを基本に調整してください。本固定の前に仮止めして、夜間に実際に歩いて検知と明るさを確認すると失敗が減ります。</p>
+
+<h2 id="manners">4. 近隣への配慮と誤作動対策</h2>
+<p>環境省の「光害対策ガイドライン」では、屋外照明について「必要な範囲のみ照射すること」「必要な時にのみ点灯すること」「必要以上の明るさにしないこと」などが原則として示されています。照射範囲外に漏れる光（漏れ光）や、隣の住居内に入る光（侵入光）は、近隣の安眠やプライバシーを妨げる場合があります。センサーライトは必要なときだけ点灯する仕組みのため、この原則と相性が良い一方、角度と検知範囲の設定が不適切だと、かえって頻繁な点灯で迷惑になることもあります。</p>
+<ul>
+<li>ライトの向きは下向きを基本にし、隣家の窓や道路に直接向けない</li>
+<li>検知範囲は自宅の敷地内に収まるよう、感度・範囲の調整やセンサー部のマスキングを使う</li>
+<li>誤作動が多い場合は、風で揺れる植木、エアコンの室外機の排気、ペットの動線が検知範囲に入っていないか確認する</li>
+<li>設置後は夜間に自宅の外から見え方を確認し、気になる場合は角度と明るさを見直す</li>
+</ul>
+
+<h2 id="camera">5. 防犯カメラとの組み合わせ</h2>
+<p>センサーライトと防犯カメラは役割が異なります。ライトは「点灯して目立たせ、気づかせる」対策で、映像は残りません。カメラは「記録する」対策で、設置自体にも抑止の意味があります。両方を組み合わせると、近づいた時点で点灯して目立たせ、同時に記録も残せます。カメラの機種によっては、ライトと連動するタイプや、ライト付きカメラもあります。</p>
+<p>防犯カメラは自治体の補助金の対象になる場合があります。検討する場合は、購入前に<a href="subsidy-camera.html">防犯カメラの補助金ガイド</a>で制度の確認方法をチェックしてください。また、窓や玄関まわりを含めたグッズ全体の優先順位は<a href="goods.html">窓・玄関の防犯グッズガイド</a>にまとめています。</p>
+
+<h2 id="faq">よくある質問</h2>
+<h3>ソーラー式のセンサーライトは日陰でも使えますか？</h3>
+<p>日当たりの悪い場所では充電量が不足し、点灯回数や点灯時間が減りやすくなります。ソーラーパネルと本体が分離できるタイプなら、パネルだけを日当たりの良い場所に設置できる場合があります。それが難しい場所では、電池式やコンセント式を検討してください。</p>
+<h3>賃貸住宅でもセンサーライトは設置できますか？</h3>
+<p>クランプ式や粘着式、置き型の電池式など、穴あけ不要のタイプなら設置できる場合が多いです。ただし、外壁や共用部分への固定は管理会社・大家の許可が必要な場合があります。取り付け方法を事前に確認してください。</p>
+<h3>センサーライトだけで防犯対策になりますか？</h3>
+<p>ライトは「目立たせる・気づかせる」ための対策で、侵入を物理的に防ぐものではなく、映像の記録も残りません。施錠の習慣や窓・玄関の補助錠など、ほかの対策と組み合わせることが前提です。記録を残したい場合は防犯カメラとの併用を検討してください。場所別の対策は<a href="goods.html">窓・玄関の防犯グッズガイド</a>をご覧ください。</p>
+<h3>夜中に何度も点灯してしまうのはなぜですか？</h3>
+<p>人感センサーは人体の熱の変化に反応するため、道路を通る車や人、風で揺れる植木、エアコンの室外機の排気などでも反応することがあります。検知範囲を狭める設定やセンサー部のマスキング、設置する向きの見直しで改善する場合があります。</p>
+<h3>配線工事式のライトは自分で取り付けられますか？</h3>
+<p>壁の中の配線に直接つなぐ工事は、電気工事士の資格が必要です（電気工事士法）。コンセントに差すだけのタイプや電池式・ソーラー式は工事不要ですが、直結式を取り付ける場合は販売店や電気工事業者に依頼してください。</p>
+
+<h2>出典・参考資料</h2>
+<ul>
+<li><a href="https://www.npa.go.jp/safetylife/seianki26/theme_b/b_e_1_main.html">警察庁「住まいる防犯110番」（住まいの防犯対策）</a></li>
+<li><a href="https://www.npa.go.jp/safetylife/seianki26/theme_a/a_d_1_main.html">警察庁「住まいる防犯110番」（侵入窃盗の侵入手口）</a></li>
+<li><a href="https://www.env.go.jp/content/900400088.pdf">環境省「光害対策ガイドライン」</a></li>
+<li>仕様項目（検知方式・検知範囲・点灯時間・防水等級など）の表記の意味は、ムサシをはじめとするメーカー各社が公開する製品仕様に基づきます。具体的な数値は製品ごとに異なるため、各製品の公式仕様でご確認ください。</li>
+</ul>
+
+<div class="operator-notice">
+<p>運営：くらしナビ編集部（所在地は日本国内、詳細は非公開）</p>
+</div>
+</main>
+
+<footer class="container">
+<p>&copy; くらし防犯ナビ</p>
+<nav class="kurashinavi-network" aria-label="くらしナビの他のガイド" style="margin:1.5em 0;padding:1em;border-top:1px solid #cbd5e1;font-size:0.9em;line-height:1.9;"><strong>くらしナビの他のガイド：</strong> <a href="https://kurashinavi.dpdns.org/hitori/">一人暮らしの初期費用</a> ｜ <a href="https://kurashinavi.dpdns.org/bousai/">防災・備蓄</a> ｜ <a href="https://kurashinavi.dpdns.org/sougi/">葬儀の費用と手続き</a> ｜ <a href="https://kurashinavi.dpdns.org/furusato/">ふるさと納税</a> ｜ <a href="https://kurashinavi.dpdns.org/shaken/">車検の費用</a> ｜ <a href="https://kurashinavi.dpdns.org/mattress/">マットレスの選び方</a> ｜ <a href="https://kurashinavi.dpdns.org/kashitsuki/">加湿器の選び方</a></nav>
+</footer>
+
+</body>
+</html>
