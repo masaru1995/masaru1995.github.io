@@ -1,0 +1,5214 @@
+    <!DOCTYPE html>
+    <html lang="ja">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="theme-color" content="#07151e">
+      <meta name="description" content="マッチキャストは、AI企業と日本のYouTube・TikTok・Xクリエイターを結ぶスポンサー案件仲介サービスです。初期費用ゼロ、仲介手数料20%。">
+    
+      <title>MATCHCAST｜AI企業とクリエイターをつなぐ</title>
+    
+      <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307151e'/%3E%3Cpath d='M32 8 49 25 32 56 15 25Z M15 25H49 M32 8V56 M23 25 32 56 41 25' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
+    
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+    
+      <style>
+        /* =========================================
+           01. DESIGN TOKENS
+        ========================================= */
+    
+        :root {
+          --black: #020609;
+          --deep: #06121b;
+          --navy: #0b2333;
+          --ice: #b4deeb;
+          --white: #f5f9fa;
+          --muted: rgba(232, 244, 249, .65);
+          --subtle: rgba(232, 244, 249, .38);
+          --line: rgba(216, 237, 247, .15);
+          --line-bright: rgba(216, 237, 247, .32);
+          --serif: "Playfair Display", Georgia, serif;
+          --jp-serif: "Noto Serif JP", "Yu Mincho", serif;
+          --sans: "Inter", "Noto Sans JP", sans-serif;
+          --ease: cubic-bezier(.22, 1, .36, 1);
+          --page-width: 1180px;
+          --section-padding: 145px;
+        }
+    
+        *,
+        *::before,
+        *::after {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+        }
+    
+        html {
+          scroll-behavior: smooth;
+          scroll-padding-top: 90px;
+        }
+    
+        body {
+          width: 100%;
+          min-height: 100svh;
+          background: var(--black);
+          color: var(--white);
+          font-family: var(--sans);
+          font-size: 14px;
+          line-height: 1.9;
+          overflow-x: hidden;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+        }
+    
+        ::selection {
+          background: #b9e0ef;
+          color: #07151e;
+        }
+    
+        button,
+        input,
+        textarea,
+        select {
+          font: inherit;
+        }
+    
+        button,
+        a {
+          -webkit-tap-highlight-color: transparent;
+        }
+    
+        button {
+          color: inherit;
+        }
+    
+        button,
+        select {
+          cursor: pointer;
+        }
+    
+        a {
+          color: inherit;
+          text-decoration: none;
+        }
+    
+        svg {
+          display: block;
+          flex-shrink: 0;
+        }
+    
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible,
+        select:focus-visible,
+        summary:focus-visible {
+          outline: 2px solid var(--ice);
+          outline-offset: 5px;
+        }
+    
+        section {
+          position: relative;
+        }
+    
+        .container {
+          width: min(var(--page-width), calc(100% - 96px));
+          margin-inline: auto;
+        }
+    
+        .sr-only {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          padding: 0;
+          margin: -1px;
+          overflow: hidden;
+          clip: rect(0, 0, 0, 0);
+          white-space: nowrap;
+          border: 0;
+        }
+    
+        .skip-link {
+          position: fixed;
+          top: 12px;
+          left: 12px;
+          z-index: 200;
+          padding: 12px 20px;
+          background: var(--white);
+          color: var(--black);
+          transform: translateY(-150%);
+        }
+    
+        .skip-link:focus {
+          transform: translateY(0);
+        }
+    
+        /* =========================================
+           02. SCROLL PROGRESS
+        ========================================= */
+    
+        .scroll-progress {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 1px;
+          background: rgba(255,255,255,.04);
+          z-index: 100;
+          pointer-events: none;
+        }
+    
+        .scroll-progress span {
+          display: block;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(
+            90deg,
+            #426e85,
+            #c5ebf6,
+            #ffffff
+          );
+          transform: scaleX(0);
+          transform-origin: left center;
+          box-shadow: 0 0 12px #b4deeb;
+        }
+    
+        /* =========================================
+           03. FLOATING GLASS NAVIGATION
+    
+           Glacier original:
+           top 26px
+           buttons 58 x 30px
+           gap 6px
+           backdrop blur 22px
+        ========================================= */
+    
+        .nav-shell {
+          position: fixed;
+          top: 26px;
+          left: 0;
+          right: 0;
+          display: flex;
+          justify-content: center;
+          padding: 0 20px;
+          z-index: 50;
+          pointer-events: none;
+          animation: nav-enter .6s ease-out both;
+        }
+    
+        .glass-dock {
+          position: relative;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 5px 10px;
+          border: 1px solid rgba(255,255,255,.14);
+          border-radius: 999px;
+          background: rgba(255,255,255,.07);
+          backdrop-filter: blur(22px);
+          -webkit-backdrop-filter: blur(22px);
+          box-shadow:
+            0 12px 44px rgba(0,0,0,.4),
+            inset 0 1px 0 rgba(255,255,255,.16);
+          pointer-events: auto;
+        }
+    
+        .dock-highlight {
+          position: absolute;
+          top: 5px;
+          left: 10px;
+          width: 58px;
+          height: 30px;
+          border-radius: 999px;
+          border: 1px solid rgba(255,255,255,.07);
+          background: rgba(0,0,0,.34);
+          box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+          transform: translateX(0);
+          transition: transform .45s cubic-bezier(.22,1.35,.36,1);
+          pointer-events: none;
+        }
+    
+        .dock-item {
+          position: relative;
+          z-index: 1;
+          width: 58px;
+          height: 30px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          border: none;
+          border-radius: 999px;
+          background: transparent;
+          color: rgba(255,255,255,.62);
+          transition: color .2s ease;
+        }
+    
+        .dock-item svg {
+          width: 18px;
+          height: 18px;
+        }
+    
+        .dock-item.is-active {
+          color: #fff;
+        }
+    
+        .dock-item:hover {
+          color: rgba(255,255,255,.95);
+        }
+    
+        .dock-tooltip {
+          position: absolute;
+          top: 48px;
+          left: 50%;
+          white-space: nowrap;
+          transform: translate(-50%, -5px);
+          font-size: 10px;
+          letter-spacing: .1em;
+          color: var(--muted);
+          padding: 5px 12px;
+          border: 1px solid var(--line);
+          border-radius: 6px;
+          background: rgba(4,14,21,.92);
+          opacity: 0;
+          visibility: hidden;
+          transition: .2s ease;
+          pointer-events: none;
+        }
+    
+        .dock-item:hover .dock-tooltip,
+        .dock-item:focus-visible .dock-tooltip {
+          opacity: 1;
+          visibility: visible;
+          transform: translate(-50%, 0);
+        }
+    
+        @keyframes nav-enter {
+          from {
+            opacity: 0;
+            transform: translateY(-14px);
+          }
+    
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+    
+        /* =========================================
+           04. GLACIER CINEMATIC BACKGROUND
+    
+           CSS-only replacement for hero.mp4
+        ========================================= */
+    
+        .hero {
+          position: relative;
+          width: 100%;
+          height: 100vh;
+          height: 100svh;
+          min-height: 660px;
+          isolation: isolate;
+          overflow: hidden;
+          background: #081923;
+        }
+    
+        .hero-scene {
+          position: absolute;
+          inset: -12%;
+          z-index: -5;
+          overflow: hidden;
+          background:
+            radial-gradient(
+              ellipse at 48% 17%,
+              rgba(144,193,208,.65) 0%,
+              rgba(66,119,142,.34) 26%,
+              transparent 58%
+            ),
+            radial-gradient(
+              ellipse at 85% 62%,
+              #254d61 0%,
+              transparent 54%
+            ),
+            radial-gradient(
+              ellipse at 4% 50%,
+              #3d687a 0%,
+              #102b3c 36%,
+              transparent 64%
+            ),
+            linear-gradient(
+              150deg,
+              #09141d 0%,
+              #214657 43%,
+              #0c2737 69%,
+              #020b12 100%
+            );
+          will-change: transform;
+        }
+    
+        .aurora {
+          position: absolute;
+          inset: -20%;
+          background:
+            conic-gradient(
+              from 210deg at 46% 28%,
+              transparent 0deg,
+              rgba(164,219,226,.20) 35deg,
+              rgba(74,152,175,.04) 70deg,
+              transparent 125deg,
+              rgba(148,198,214,.15) 210deg,
+              transparent 280deg
+            );
+          filter: blur(55px);
+          mix-blend-mode: screen;
+          animation: aurora-drift 22s ease-in-out infinite alternate;
+        }
+    
+        .ice-mass {
+          position: absolute;
+          pointer-events: none;
+          opacity: .8;
+        }
+    
+        .ice-mass-left {
+          left: -8%;
+          bottom: -17%;
+          width: 76%;
+          height: 88%;
+          clip-path: polygon(
+            0 14%,
+            15% 9%,
+            27% 20%,
+            43% 17%,
+            53% 30%,
+            65% 42%,
+            73% 56%,
+            91% 67%,
+            100% 100%,
+            0 100%
+          );
+          background:
+            repeating-linear-gradient(
+              124deg,
+              transparent 0px,
+              transparent 64px,
+              rgba(210,242,250,.09) 65px,
+              transparent 68px,
+              transparent 136px
+            ),
+            linear-gradient(
+              126deg,
+              rgba(190,223,232,.26) 0%,
+              rgba(66,114,137,.4) 27%,
+              #16384a 52%,
+              #071923 82%
+            );
+          filter: blur(1.5px);
+          animation: glacier-left 28s ease-in-out infinite alternate;
+        }
+    
+        .ice-mass-right {
+          right: -12%;
+          bottom: -14%;
+          width: 71%;
+          height: 83%;
+          clip-path: polygon(
+            100% 2%,
+            84% 8%,
+            71% 2%,
+            61% 15%,
+            54% 35%,
+            37% 43%,
+            28% 60%,
+            11% 74%,
+            0 100%,
+            100% 100%
+          );
+          background:
+            repeating-linear-gradient(
+              66deg,
+              transparent 0px,
+              transparent 78px,
+              rgba(207,240,249,.12) 79px,
+              transparent 82px,
+              transparent 160px
+            ),
+            linear-gradient(
+              236deg,
+              rgba(190,221,232,.4),
+              #3f697b 21%,
+              #183849 48%,
+              #04121d 83%
+            );
+          filter: blur(2px);
+          animation: glacier-right 25s ease-in-out infinite alternate;
+        }
+    
+        .ice-ridge {
+          position: absolute;
+          left: -5%;
+          right: -5%;
+          bottom: -6%;
+          height: 34%;
+          clip-path: polygon(
+            0 50%,
+            7% 38%,
+            13% 47%,
+            24% 26%,
+            32% 48%,
+            41% 43%,
+            49% 57%,
+            58% 30%,
+            67% 39%,
+            75% 11%,
+            83% 25%,
+            92% 16%,
+            100% 0,
+            100% 100%,
+            0 100%
+          );
+          background:
+            linear-gradient(
+              176deg,
+              rgba(98,148,171,.42),
+              #0a2230 34%,
+              #020a10 95%
+            );
+          filter: blur(1px);
+          opacity: .9;
+        }
+    
+        .light-shaft {
+          position: absolute;
+          top: -30%;
+          left: 38%;
+          width: 31%;
+          height: 130%;
+          background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(192,229,241,.1),
+            rgba(221,246,250,.18),
+            transparent
+          );
+          filter: blur(45px);
+          transform: rotate(-22deg);
+          transform-origin: top center;
+          mix-blend-mode: screen;
+          animation: light-sway 19s ease-in-out infinite alternate;
+        }
+    
+        .mist {
+          position: absolute;
+          inset: -30%;
+          background:
+            radial-gradient(
+              ellipse at 25% 70%,
+              rgba(173,214,226,.17),
+              transparent 36%
+            ),
+            radial-gradient(
+              ellipse at 75% 48%,
+              rgba(173,214,226,.15),
+              transparent 35%
+            );
+          filter: blur(35px);
+          animation: mist-drift 32s ease-in-out infinite alternate;
+          pointer-events: none;
+        }
+    
+        .hero-particles {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+        }
+    
+        .particle {
+          position: absolute;
+          width: var(--size);
+          height: var(--size);
+          left: var(--x);
+          top: var(--y);
+          border-radius: 50%;
+          background: rgba(225,246,255,.85);
+          box-shadow: 0 0 8px rgba(183,233,250,.55);
+          opacity: 0;
+          animation: particle-float var(--duration) linear infinite;
+          animation-delay: var(--delay);
+        }
+    
+        .hero-overlay-base,
+        .hero-overlay-vertical,
+        .hero-overlay-horizontal,
+        .hero-overlay-glow,
+        .hero-vignette {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+        }
+    
+        .hero-overlay-base {
+          z-index: -4;
+          background: rgba(0,0,0,.20);
+        }
+    
+        .hero-overlay-vertical {
+          z-index: -3;
+          background: linear-gradient(
+            to bottom,
+            rgba(0,0,0,.26) 0%,
+            transparent 22%,
+            transparent 60%,
+            rgba(0,0,0,.38) 100%
+          );
+        }
+    
+        .hero-overlay-horizontal {
+          z-index: -2;
+          background: linear-gradient(
+            to right,
+            rgba(0,0,0,.15) 0%,
+            transparent 18%,
+            transparent 82%,
+            rgba(0,0,0,.15) 100%
+          );
+        }
+    
+        .hero-overlay-glow {
+          z-index: -1;
+          top: -14%;
+          left: 50%;
+          right: auto;
+          width: 1000px;
+          height: 720px;
+          transform: translateX(-50%);
+          background: radial-gradient(
+            ellipse at 50% 30%,
+            rgba(14,116,144,.05) 0%,
+            transparent 68%
+          );
+        }
+    
+        .hero-vignette {
+          z-index: -1;
+          background: radial-gradient(
+            ellipse at center,
+            transparent 35%,
+            rgba(0,5,10,.24) 100%
+          );
+        }
+    
+        .grain {
+          position: absolute;
+          inset: 0;
+          z-index: 2;
+          opacity: .045;
+          pointer-events: none;
+          background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.93' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.8' filter='url(%23n)'/%3E%3C/svg%3E");
+          background-repeat: repeat;
+          background-size: 180px 180px;
+        }
+    
+        @keyframes aurora-drift {
+          from {
+            transform: translate(-3%, -2%) rotate(-7deg) scale(1);
+            opacity: .6;
+          }
+    
+          to {
+            transform: translate(6%, 5%) rotate(9deg) scale(1.12);
+            opacity: 1;
+          }
+        }
+    
+        @keyframes glacier-left {
+          from {
+            transform: translateX(-1%) scale(1);
+          }
+    
+          to {
+            transform: translateX(2%) scale(1.04);
+          }
+        }
+    
+        @keyframes glacier-right {
+          from {
+            transform: translateX(2%) scale(1);
+          }
+    
+          to {
+            transform: translateX(-2%) scale(1.03);
+          }
+        }
+    
+        @keyframes mist-drift {
+          from {
+            transform: translate(-8%, 3%) scale(1);
+          }
+    
+          to {
+            transform: translate(8%, -5%) scale(1.15);
+          }
+        }
+    
+        @keyframes light-sway {
+          from {
+            transform: translateX(-8%) rotate(-22deg);
+            opacity: .6;
+          }
+    
+          to {
+            transform: translateX(12%) rotate(-15deg);
+            opacity: 1;
+          }
+        }
+    
+        @keyframes particle-float {
+          0% {
+            transform: translate(0, 30px);
+            opacity: 0;
+          }
+    
+          20% {
+            opacity: .5;
+          }
+    
+          80% {
+            opacity: .25;
+          }
+    
+          100% {
+            transform: translate(70px, -130px);
+            opacity: 0;
+          }
+        }
+    
+        /* =========================================
+           05. HERO LOCKUP
+        ========================================= */
+    
+        .hero-center {
+          position: relative;
+          z-index: 10;
+          width: 100%;
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          padding: 0 24px;
+          will-change: transform, opacity;
+        }
+    
+        .hero-brand {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 10px;
+          margin-bottom: 26px;
+          animation: hero-enter .7s .1s ease-out both;
+          --enter-y: 12px;
+        }
+    
+        .brand-lockup {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+        }
+    
+        .brand-gem {
+          width: 20px;
+          height: 20px;
+          color: #fff;
+        }
+    
+        .brand-wordmark {
+          font-family: "Inter", sans-serif;
+          font-size: 15px;
+          font-weight: 500;
+          letter-spacing: .28em;
+          padding-left: .28em;
+          text-transform: uppercase;
+          line-height: 1.4;
+          color: #fff;
+        }
+    
+        .brand-caption {
+          font-size: 10px;
+          font-weight: 500;
+          letter-spacing: .34em;
+          padding-left: .34em;
+          text-transform: uppercase;
+          color: rgba(255,255,255,.65);
+        }
+    
+        .hero-title {
+          margin: 0;
+          color: #fff;
+          font-family: var(--serif);
+          text-transform: uppercase;
+          text-shadow: 0 2px 40px rgba(0,0,0,.4);
+          animation: hero-enter .85s .24s ease-out both;
+          --enter-y: 24px;
+        }
+    
+        .hero-title span {
+          display: block;
+        }
+    
+        .hero-title .title-light {
+          font-size: clamp(3.3rem, 8.6vw, 6.4rem);
+          font-weight: 400;
+          line-height: 1;
+          letter-spacing: .02em;
+        }
+    
+        .hero-title .title-bold {
+          font-size: clamp(3rem, 8.2vw, 6.2rem);
+          font-weight: 700;
+          line-height: .98;
+          letter-spacing: .01em;
+        }
+    
+        .hero-subtitle {
+          margin: 24px 0 0;
+          max-width: 500px;
+          font-family: var(--serif), var(--jp-serif);
+          font-size: 18px;
+          font-weight: 400;
+          font-style: italic;
+          line-height: 1.7;
+          letter-spacing: .06em;
+          color: rgba(255,255,255,.85);
+          text-shadow: 0 1px 20px rgba(0,0,0,.45);
+          animation: hero-enter .8s .42s ease-out both;
+          --enter-y: 18px;
+        }
+    
+        .hero-subtitle span {
+          display: block;
+        }
+    
+        .oval-button {
+          position: relative;
+          display: inline-flex;
+          justify-content: center;
+          align-items: center;
+          gap: 12px;
+          min-height: 63px;
+          padding: 20px 58px;
+          border-radius: 50%;
+          border: 1px solid rgba(255,255,255,.6);
+          background: transparent;
+          color: #fff;
+          font-family: var(--sans);
+          font-size: 12px;
+          font-weight: 500;
+          letter-spacing: .22em;
+          line-height: 1.4;
+          text-transform: uppercase;
+          text-decoration: none;
+          white-space: nowrap;
+          transition:
+            background-color .3s ease,
+            border-color .3s ease,
+            transform .3s var(--ease),
+            box-shadow .3s ease;
+        }
+    
+        .oval-button:hover {
+          background-color: rgba(255,255,255,.12);
+          border-color: rgba(255,255,255,.95);
+          box-shadow: 0 0 35px rgba(176,224,242,.08);
+        }
+    
+        .oval-button:active {
+          transform: scale(.97);
+        }
+    
+        .hero-cta {
+          margin-top: 38px;
+          animation: hero-enter .8s .58s ease-out both;
+          --enter-y: 18px;
+        }
+    
+        .hero-footer {
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          z-index: 15;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0 40px 26px;
+          animation: simple-fade .8s .8s ease-out both;
+        }
+    
+        .hero-footer-left,
+        .hero-footer-right {
+          display: flex;
+          align-items: center;
+          gap: 20px;
+        }
+    
+        .hero-footer-right {
+          gap: 18px;
+        }
+    
+        .footer-label {
+          color: rgba(255,255,255,.6);
+          font-family: var(--sans);
+          font-size: 10.5px;
+          font-weight: 500;
+          letter-spacing: .16em;
+          text-transform: uppercase;
+          line-height: 1.5;
+          transition: color .2s ease;
+        }
+    
+        a.footer-label:hover {
+          color: #fff;
+        }
+    
+        .platform-icons {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+        }
+    
+        .platform-icons a {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          color: rgba(255,255,255,.7);
+          transition: color .2s ease;
+        }
+    
+        .platform-icons a:hover {
+          color: #fff;
+        }
+    
+        .platform-icons svg {
+          width: 15px;
+          height: 15px;
+        }
+    
+        .scroll-label {
+          position: absolute;
+          left: 50%;
+          transform: translateX(-50%);
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          white-space: nowrap;
+        }
+    
+        .scroll-label strong {
+          color: rgba(255,255,255,.9);
+          font-weight: 600;
+        }
+    
+        .equalizer {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 3px;
+          width: 16px;
+          height: 16px;
+          opacity: .7;
+        }
+    
+        .equalizer i {
+          display: block;
+          width: 1.5px;
+          height: 12px;
+          border-radius: 2px;
+          background: #fff;
+          transform-origin: center;
+          animation: equalizer-motion 2s ease-in-out infinite;
+        }
+    
+        .equalizer i:nth-child(1) {
+          height: 7px;
+          animation-delay: -.6s;
+        }
+    
+        .equalizer i:nth-child(2) {
+          height: 14px;
+          animation-delay: -.2s;
+        }
+    
+        .equalizer i:nth-child(3) {
+          height: 9px;
+          animation-delay: -.9s;
+        }
+    
+        .equalizer i:nth-child(4) {
+          height: 5px;
+          animation-delay: -.4s;
+        }
+    
+        @keyframes equalizer-motion {
+          0%, 100% {
+            transform: scaleY(.65);
+          }
+    
+          50% {
+            transform: scaleY(1);
+          }
+        }
+    
+        @keyframes hero-enter {
+          from {
+            opacity: 0;
+            transform: translateY(var(--enter-y, 18px));
+          }
+    
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+    
+        @keyframes simple-fade {
+          from {
+            opacity: 0;
+          }
+    
+          to {
+            opacity: 1;
+          }
+        }
+    
+        /* =========================================
+           06. SHARED SECTION DESIGN
+        ========================================= */
+    
+        .content-section {
+          position: relative;
+          padding: var(--section-padding) 0;
+          overflow: hidden;
+        }
+    
+        .section-index {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 13px;
+          color: var(--muted);
+          font-family: "Inter", sans-serif;
+          font-size: 10px;
+          font-weight: 500;
+          letter-spacing: .3em;
+          line-height: 1.5;
+          text-transform: uppercase;
+        }
+    
+        .section-index::before,
+        .section-index::after {
+          content: "";
+          width: 28px;
+          height: 1px;
+          background: var(--line-bright);
+        }
+    
+        .section-heading {
+          margin: 23px 0 0;
+          text-align: center;
+          font-family: var(--serif);
+          font-weight: 400;
+          font-size: clamp(42px, 6.3vw, 82px);
+          line-height: 1.1;
+          letter-spacing: -.025em;
+        }
+    
+        .section-heading em {
+          font-weight: 400;
+          color: var(--ice);
+        }
+    
+        .section-jp {
+          margin-top: 20px;
+          color: rgba(241,248,250,.88);
+          font-family: var(--jp-serif);
+          font-size: clamp(17px, 2vw, 22px);
+          font-weight: 400;
+          line-height: 1.8;
+          text-align: center;
+          letter-spacing: .12em;
+        }
+    
+        .section-description {
+          max-width: 680px;
+          margin: 24px auto 0;
+          text-align: center;
+          font-size: 14px;
+          line-height: 2.2;
+          color: var(--muted);
+          letter-spacing: .03em;
+        }
+    
+        .micro-label {
+          color: var(--muted);
+          font-size: 10px;
+          font-weight: 500;
+          letter-spacing: .22em;
+          text-transform: uppercase;
+        }
+    
+        .section-separator {
+          width: min(var(--page-width), calc(100% - 96px));
+          height: 1px;
+          margin-inline: auto;
+          background: linear-gradient(
+            90deg,
+            transparent,
+            var(--line-bright) 50%,
+            transparent
+          );
+        }
+    
+        .text-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 12px;
+          padding: 5px 0;
+          font-size: 12px;
+          letter-spacing: .1em;
+          border-bottom: 1px solid var(--line-bright);
+          transition: color .3s, border-color .3s;
+        }
+    
+        .text-link:hover {
+          color: var(--ice);
+          border-color: var(--ice);
+        }
+    
+        .text-link svg {
+          width: 14px;
+          height: 14px;
+          transition: transform .3s var(--ease);
+        }
+    
+        .text-link:hover svg {
+          transform: translateX(4px);
+        }
+    
+        /* =========================================
+           07. SCROLL REVEAL
+        ========================================= */
+    
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+    
+        html.js .reveal {
+          opacity: 0;
+          transform: translateY(34px);
+          transition:
+            opacity 1s var(--ease),
+            transform 1s var(--ease);
+          transition-delay: var(--reveal-delay, 0ms);
+        }
+    
+        html.js .reveal.is-visible {
+          opacity: 1;
+          transform: translateY(0);
+        }
+    
+        html.js .reveal-left {
+          transform: translateX(-35px);
+        }
+    
+        html.js .reveal-right {
+          transform: translateX(35px);
+        }
+    
+        html.js .reveal-left.is-visible,
+        html.js .reveal-right.is-visible {
+          transform: translateX(0);
+        }
+    
+        /* =========================================
+           08. ABOUT / SERVICE
+        ========================================= */
+    
+        .about {
+          background:
+            radial-gradient(
+              ellipse at 50% 45%,
+              rgba(48,103,125,.14),
+              transparent 57%
+            ),
+            linear-gradient(
+              180deg,
+              #020b12,
+              #07131c 58%,
+              #050e16
+            );
+        }
+    
+        .about::before {
+          content: "";
+          position: absolute;
+          left: 50%;
+          top: 0;
+          width: 1px;
+          height: 65px;
+          background: linear-gradient(
+            transparent,
+            rgba(194,233,244,.4)
+          );
+        }
+    
+        .connection {
+          position: relative;
+          display: grid;
+          grid-template-columns: 1fr 160px 1fr;
+          align-items: stretch;
+          max-width: 1020px;
+          margin: 80px auto 0;
+        }
+    
+        .connection-side {
+          position: relative;
+          min-height: 345px;
+          padding: 42px 38px 40px;
+          border: 1px solid var(--line);
+          background:
+            linear-gradient(
+              145deg,
+              rgba(255,255,255,.045),
+              rgba(255,255,255,.008)
+            );
+          overflow: hidden;
+          transition:
+            border-color .4s,
+            background-color .4s;
+        }
+    
+        .connection-side:hover {
+          border-color: var(--line-bright);
+          background-color: rgba(170,219,235,.025);
+        }
+    
+        .connection-side::before {
+          content: "";
+          position: absolute;
+          width: 145px;
+          height: 145px;
+          right: -50px;
+          top: -50px;
+          border-radius: 50%;
+          background: rgba(163,216,234,.1);
+          filter: blur(50px);
+          pointer-events: none;
+        }
+    
+        .side-icon {
+          width: 38px;
+          height: 38px;
+          margin-bottom: 28px;
+          color: var(--ice);
+          opacity: .88;
+        }
+    
+        .connection-side h3 {
+          margin: 10px 0 18px;
+          font-family: var(--jp-serif);
+          font-size: 25px;
+          font-weight: 400;
+          letter-spacing: .04em;
+          line-height: 1.5;
+        }
+    
+        .connection-side p {
+          color: var(--muted);
+          font-size: 13px;
+          line-height: 2.1;
+        }
+    
+        .connection-side .text-link {
+          margin-top: 27px;
+        }
+    
+        .connection-bridge {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          position: relative;
+        }
+    
+        .bridge-line {
+          position: absolute;
+          top: 50%;
+          left: 0;
+          right: 0;
+          height: 1px;
+          background: linear-gradient(
+            90deg,
+            rgba(171,222,239,.1),
+            rgba(171,222,239,.6),
+            rgba(171,222,239,.1)
+          );
+        }
+    
+        .bridge-gem {
+          position: relative;
+          z-index: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 62px;
+          height: 62px;
+          border: 1px solid var(--line-bright);
+          border-radius: 50%;
+          background: #0c1b25;
+          box-shadow:
+            0 0 35px rgba(129,201,230,.1),
+            inset 0 0 25px rgba(129,201,230,.04);
+        }
+    
+        .bridge-gem svg {
+          width: 28px;
+          height: 28px;
+        }
+    
+        .bridge-caption {
+          position: absolute;
+          top: calc(50% + 44px);
+          color: var(--muted);
+          font-size: 9px;
+          letter-spacing: .18em;
+        }
+    
+        .platform-strip {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 17px;
+          margin-top: 45px;
+          flex-wrap: wrap;
+        }
+    
+        .platform-strip .micro-label {
+          margin-right: 12px;
+        }
+    
+        .platform-tag {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          border: 1px solid var(--line);
+          border-radius: 999px;
+          padding: 9px 18px;
+          color: rgba(255,255,255,.8);
+          font-size: 12px;
+          letter-spacing: .03em;
+        }
+    
+        .platform-tag svg {
+          width: 16px;
+          height: 16px;
+        }
+    
+        .launch-notice {
+          margin: 44px auto 0;
+          max-width: 760px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 12px;
+          padding: 20px 24px;
+          border-top: 1px solid var(--line);
+          border-bottom: 1px solid var(--line);
+          text-align: center;
+          color: rgba(233,246,251,.8);
+          font-size: 12px;
+          letter-spacing: .05em;
+        }
+    
+        .notice-light {
+          flex: 0 0 6px;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #c1e9f7;
+          box-shadow: 0 0 12px rgba(193,233,247,.5);
+        }
+    
+        /* =========================================
+           09. WORKFLOW
+        ========================================= */
+    
+        .workflow {
+          background:
+            radial-gradient(
+              ellipse at 90% 30%,
+              rgba(51,107,132,.08),
+              transparent 50%
+            ),
+            #050e16;
+        }
+    
+        .workflow-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          margin-top: 80px;
+          border-top: 1px solid var(--line-bright);
+          border-bottom: 1px solid var(--line);
+        }
+    
+        .workflow-step {
+          position: relative;
+          padding: 34px 27px 38px;
+          border-right: 1px solid var(--line);
+          overflow: hidden;
+          transition: background-color .35s ease;
+        }
+    
+        .workflow-step:last-child {
+          border-right: none;
+        }
+    
+        .workflow-step:hover {
+          background: rgba(180,222,235,.035);
+        }
+    
+        .step-number {
+          color: rgba(204,233,244,.5);
+          font-family: var(--serif);
+          font-size: 48px;
+          line-height: 1;
+          font-weight: 400;
+        }
+    
+        .step-dot {
+          position: absolute;
+          top: -3px;
+          left: 27px;
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: var(--ice);
+          box-shadow: 0 0 10px rgba(180,222,235,.35);
+        }
+    
+        .step-icon {
+          width: 28px;
+          height: 28px;
+          margin-top: 35px;
+          color: var(--ice);
+          opacity: .75;
+        }
+    
+        .workflow-step h3 {
+          margin-top: 22px;
+          font-family: var(--jp-serif);
+          font-weight: 400;
+          font-size: 22px;
+          letter-spacing: .06em;
+        }
+    
+        .workflow-step p {
+          margin-top: 15px;
+          font-size: 13px;
+          color: var(--muted);
+          line-height: 2.1;
+        }
+    
+        .workflow-note {
+          text-align: center;
+          margin-top: 28px;
+          font-size: 11px;
+          letter-spacing: .04em;
+          color: var(--subtle);
+        }
+    
+        /* =========================================
+           10. PRICING
+        ========================================= */
+    
+        .pricing {
+          isolation: isolate;
+          background:
+            radial-gradient(
+              ellipse at 50% 50%,
+              rgba(57,117,141,.18),
+              transparent 62%
+            ),
+            linear-gradient(
+              160deg,
+              #081824,
+              #050e16 70%
+            );
+        }
+    
+        .pricing-glow {
+          position: absolute;
+          top: 15%;
+          left: 50%;
+          width: 950px;
+          height: 650px;
+          transform: translateX(-50%);
+          z-index: -1;
+          background: radial-gradient(
+            ellipse,
+            rgba(123,192,214,.06),
+            transparent 68%
+          );
+          pointer-events: none;
+        }
+    
+        .pricing-card {
+          position: relative;
+          display: grid;
+          grid-template-columns: .9fr 1.1fr;
+          max-width: 900px;
+          margin: 70px auto 0;
+          border: 1px solid var(--line-bright);
+          background: rgba(216,239,249,.018);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          box-shadow: 0 30px 100px rgba(0,0,0,.15);
+        }
+    
+        .price-main {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 55px 30px;
+          text-align: center;
+          border-right: 1px solid var(--line);
+          overflow: hidden;
+        }
+    
+        .price-main::before {
+          content: "";
+          position: absolute;
+          width: 340px;
+          height: 340px;
+          border: 1px solid rgba(184,227,241,.08);
+          border-radius: 50%;
+          pointer-events: none;
+        }
+    
+        .price-main::after {
+          content: "";
+          position: absolute;
+          width: 280px;
+          height: 280px;
+          border: 1px solid rgba(184,227,241,.06);
+          border-radius: 50%;
+          pointer-events: none;
+        }
+    
+        .price-main > * {
+          position: relative;
+          z-index: 1;
+        }
+    
+        .price-number {
+          margin: 14px 0 17px;
+          color: var(--white);
+          font-family: var(--serif);
+          font-size: clamp(90px, 11vw, 150px);
+          font-weight: 400;
+          line-height: .95;
+          letter-spacing: -.07em;
+          text-shadow: 0 0 70px rgba(190,229,244,.1);
+        }
+    
+        .price-number span {
+          font-size: .43em;
+          letter-spacing: -.04em;
+          margin-left: 6px;
+        }
+    
+        .price-unit {
+          font-family: var(--jp-serif);
+          font-size: 16px;
+          letter-spacing: .1em;
+          color: var(--muted);
+        }
+    
+        .price-details {
+          padding: 42px;
+        }
+    
+        .price-row {
+          display: flex;
+          align-items: flex-start;
+          gap: 16px;
+          padding: 21px 0;
+          border-bottom: 1px solid var(--line);
+        }
+    
+        .price-row:first-child {
+          padding-top: 0;
+        }
+    
+        .price-row:last-of-type {
+          border-bottom: 0;
+        }
+    
+        .price-check {
+          width: 18px;
+          height: 18px;
+          margin-top: 5px;
+          color: var(--ice);
+        }
+    
+        .price-row h3 {
+          font-size: 15px;
+          font-weight: 500;
+          letter-spacing: .05em;
+        }
+    
+        .price-row p {
+          margin-top: 6px;
+          color: var(--muted);
+          font-size: 12px;
+          line-height: 1.9;
+        }
+    
+        .price-caption {
+          margin-top: 25px;
+          color: var(--subtle);
+          text-align: center;
+          font-size: 11px;
+          line-height: 2;
+        }
+    
+        .payment-diagram {
+          display: grid;
+          grid-template-columns: 1fr 1fr 1fr;
+          max-width: 900px;
+          margin: 48px auto 0;
+          text-align: center;
+          align-items: center;
+        }
+    
+        .payment-party {
+          padding: 20px 12px;
+          border-top: 1px solid var(--line);
+          border-bottom: 1px solid var(--line);
+        }
+    
+        .payment-party strong {
+          display: block;
+          font-family: var(--jp-serif);
+          font-size: 19px;
+          font-weight: 400;
+          letter-spacing: .08em;
+        }
+    
+        .payment-party span {
+          display: block;
+          margin-top: 5px;
+          color: var(--subtle);
+          font-size: 10px;
+          letter-spacing: .18em;
+        }
+    
+        .payment-arrow {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 12px;
+          padding-inline: 16px;
+        }
+    
+        .payment-arrow span {
+          color: var(--ice);
+          font-size: 11px;
+          letter-spacing: .05em;
+        }
+    
+        .payment-arrow svg {
+          width: 100%;
+          height: 14px;
+          color: rgba(193,227,241,.5);
+        }
+    
+        .pricing-cta {
+          display: flex;
+          justify-content: center;
+          margin-top: 48px;
+        }
+    
+        /* =========================================
+           11. FAQ
+        ========================================= */
+    
+        .faq {
+          background: #050e16;
+        }
+    
+        .faq-list {
+          max-width: 850px;
+          margin: 60px auto 0;
+          border-top: 1px solid var(--line-bright);
+        }
+    
+        .faq-item {
+          border-bottom: 1px solid var(--line);
+        }
+    
+        .faq-item summary {
+          display: flex;
+          align-items: center;
+          gap: 24px;
+          padding: 28px 5px;
+          list-style: none;
+          cursor: pointer;
+          user-select: none;
+        }
+    
+        .faq-item summary::-webkit-details-marker {
+          display: none;
+        }
+    
+        .faq-q {
+          font-family: var(--serif);
+          color: var(--ice);
+          font-size: 24px;
+          font-style: italic;
+          line-height: 1;
+          flex: 0 0 25px;
+        }
+    
+        .faq-question {
+          flex: 1;
+          color: rgba(245,249,250,.93);
+          font-size: 15px;
+          font-weight: 500;
+          letter-spacing: .04em;
+          line-height: 1.8;
+          transition: color .25s;
+        }
+    
+        .faq-item summary:hover .faq-question {
+          color: var(--ice);
+        }
+    
+        .faq-toggle {
+          position: relative;
+          flex: 0 0 26px;
+          width: 26px;
+          height: 26px;
+          border: 1px solid var(--line);
+          border-radius: 50%;
+          transition: background-color .3s ease;
+        }
+    
+        .faq-toggle::before,
+        .faq-toggle::after {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          content: "";
+          width: 8px;
+          height: 1px;
+          background: rgba(255,255,255,.85);
+          transform: translate(-50%, -50%);
+          transition: transform .35s var(--ease);
+        }
+    
+        .faq-toggle::after {
+          transform: translate(-50%, -50%) rotate(90deg);
+        }
+    
+        .faq-item[open] .faq-toggle {
+          background: rgba(255,255,255,.08);
+        }
+    
+        .faq-item[open] .faq-toggle::after {
+          transform: translate(-50%, -50%) rotate(0);
+        }
+    
+        .faq-answer {
+          padding: 0 50px 28px 54px;
+          color: var(--muted);
+          font-size: 13px;
+          line-height: 2.2;
+          letter-spacing: .025em;
+        }
+    
+        .faq-item[open] .faq-answer {
+          animation: answer-enter .4s var(--ease) both;
+        }
+    
+        @keyframes answer-enter {
+          from {
+            opacity: 0;
+            transform: translateY(-5px);
+          }
+    
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+    
+        /* =========================================
+           12. CONTACT CTA
+        ========================================= */
+    
+        .contact {
+          isolation: isolate;
+          padding: 155px 0 130px;
+          overflow: hidden;
+          background: #0a1e2c;
+        }
+    
+        .contact-scene {
+          position: absolute;
+          inset: -12%;
+          z-index: -3;
+          background:
+            radial-gradient(
+              ellipse at 50% 0%,
+              rgba(178,221,236,.32),
+              transparent 46%
+            ),
+            radial-gradient(
+              ellipse at 10% 80%,
+              #2c5265,
+              transparent 46%
+            ),
+            radial-gradient(
+              ellipse at 94% 30%,
+              #254657,
+              transparent 50%
+            ),
+            linear-gradient(
+              155deg,
+              #0c2331,
+              #081721 60%,
+              #030b12
+            );
+          will-change: transform;
+        }
+    
+        .contact-scene::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: conic-gradient(
+            from 230deg at 50% 30%,
+            transparent 0deg,
+            rgba(177,222,236,.17) 30deg,
+            transparent 60deg,
+            rgba(122,184,205,.1) 200deg,
+            transparent 260deg
+          );
+          filter: blur(35px);
+          animation: aurora-drift 25s ease-in-out infinite alternate;
+        }
+    
+        .contact::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: -2;
+          background: linear-gradient(
+            180deg,
+            rgba(5,14,22,.85),
+            transparent 35%,
+            rgba(2,9,14,.5)
+          );
+          pointer-events: none;
+        }
+    
+        .contact-intro {
+          max-width: 820px;
+          margin-inline: auto;
+          text-align: center;
+        }
+    
+        .contact-title {
+          margin-top: 26px;
+          font-family: var(--serif);
+          font-size: clamp(48px, 8vw, 100px);
+          font-weight: 400;
+          line-height: 1.02;
+          letter-spacing: -.035em;
+        }
+    
+        .contact-title span {
+          display: block;
+          font-style: italic;
+          color: rgba(211,238,248,.95);
+        }
+    
+        .contact-subtitle {
+          margin-top: 27px;
+          font-family: var(--jp-serif);
+          font-size: clamp(17px, 2.4vw, 25px);
+          font-weight: 400;
+          letter-spacing: .09em;
+          line-height: 1.8;
+        }
+    
+        .contact-message {
+          max-width: 610px;
+          margin: 23px auto 0;
+          color: var(--muted);
+          font-size: 13px;
+          line-height: 2.2;
+        }
+    
+        .contact-actions {
+          display: flex;
+          justify-content: center;
+          flex-wrap: wrap;
+          gap: 16px;
+          margin-top: 36px;
+        }
+    
+        .contact-actions .oval-button {
+          padding: 20px 37px;
+          min-width: 228px;
+          letter-spacing: .12em;
+        }
+    
+        /* =========================================
+           13. INQUIRY FORM
+        ========================================= */
+    
+        .contact-form-panel {
+          max-width: 760px;
+          margin: 65px auto 0;
+          padding: 45px;
+          border: 1px solid var(--line-bright);
+          background: rgba(3,13,20,.45);
+          backdrop-filter: blur(18px);
+          -webkit-backdrop-filter: blur(18px);
+          box-shadow: 0 24px 80px rgba(0,0,0,.14);
+        }
+    
+        .form-heading {
+          margin-bottom: 28px;
+          text-align: center;
+        }
+    
+        .form-heading h3 {
+          margin-top: 9px;
+          font-family: var(--jp-serif);
+          font-size: 23px;
+          font-weight: 400;
+          letter-spacing: .08em;
+        }
+    
+        .form-heading p {
+          margin-top: 12px;
+          color: var(--muted);
+          font-size: 12px;
+        }
+    
+        .form-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 23px 20px;
+        }
+    
+        .form-field {
+          min-width: 0;
+        }
+    
+        .form-field.full {
+          grid-column: 1 / -1;
+        }
+    
+        .form-label {
+          display: block;
+          margin-bottom: 9px;
+          font-size: 12px;
+          font-weight: 500;
+          letter-spacing: .05em;
+          color: rgba(245,249,250,.85);
+        }
+    
+        .required-mark {
+          display: inline-block;
+          margin-left: 8px;
+          font-size: 10px;
+          font-weight: 400;
+          color: var(--ice);
+        }
+    
+        .form-control {
+          display: block;
+          width: 100%;
+          min-height: 48px;
+          padding: 13px 14px;
+          border-radius: 0;
+          border: 1px solid var(--line);
+          outline: none;
+          color: var(--white);
+          background: rgba(255,255,255,.025);
+          font-size: 13px;
+          letter-spacing: .02em;
+          transition:
+            border-color .25s,
+            background-color .25s;
+        }
+    
+        .form-control:hover {
+          border-color: var(--line-bright);
+        }
+    
+        .form-control:focus {
+          outline: none;
+          border-color: rgba(191,232,247,.7);
+          background: rgba(255,255,255,.05);
+        }
+    
+        .form-control::placeholder {
+          color: rgba(229,242,249,.3);
+        }
+    
+        select.form-control {
+          color-scheme: dark;
+        }
+    
+        select.form-control option {
+          background: #0b1c28;
+          color: var(--white);
+        }
+    
+        textarea.form-control {
+          min-height: 142px;
+          resize: vertical;
+          line-height: 1.9;
+        }
+    
+        .form-hint {
+          display: block;
+          margin-top: 7px;
+          color: var(--subtle);
+          font-size: 10px;
+          line-height: 1.8;
+        }
+    
+        .form-check {
+          display: flex;
+          justify-content: center;
+          align-items: flex-start;
+          gap: 10px;
+          margin-top: 25px;
+          font-size: 12px;
+          color: var(--muted);
+        }
+    
+        .form-check input {
+          margin-top: 5px;
+          width: 14px;
+          height: 14px;
+          flex-shrink: 0;
+          accent-color: #a9d8eb;
+        }
+    
+        .form-check a {
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+    
+        .form-submit {
+          display: flex;
+          justify-content: center;
+          margin-top: 29px;
+        }
+    
+        .form-submit button {
+          min-width: 235px;
+        }
+    
+        .form-status {
+          margin-top: 20px;
+          text-align: center;
+          font-size: 12px;
+          color: var(--ice);
+          line-height: 1.8;
+        }
+    
+        .form-status:empty {
+          display: none;
+        }
+    
+        .form-preview {
+          margin-top: 22px;
+        }
+    
+        .form-preview[hidden] {
+          display: none;
+        }
+    
+        .form-preview textarea {
+          min-height: 220px;
+        }
+    
+        .preview-actions {
+          display: flex;
+          justify-content: flex-end;
+          margin-top: 12px;
+        }
+    
+        .small-button {
+          padding: 9px 17px;
+          border: 1px solid var(--line-bright);
+          background: transparent;
+          color: var(--white);
+          font-size: 11px;
+          letter-spacing: .05em;
+          transition: background-color .2s;
+        }
+    
+        .small-button:hover {
+          background: rgba(255,255,255,.08);
+        }
+    
+        .form-disclaimer {
+          margin-top: 18px;
+          text-align: center;
+          color: var(--subtle);
+          font-size: 11px;
+          line-height: 1.9;
+        }
+    
+        /* =========================================
+           14. FINAL FOOTER
+        ========================================= */
+    
+        .site-footer {
+          padding: 65px 0 30px;
+          background: #02080d;
+          border-top: 1px solid var(--line);
+        }
+    
+        .footer-main {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          gap: 40px;
+        }
+    
+        .footer-brand-block {
+          max-width: 370px;
+        }
+    
+        .footer-brand-block .brand-lockup {
+          justify-content: flex-start;
+        }
+    
+        .footer-brand-block p {
+          margin-top: 20px;
+          font-size: 12px;
+          color: var(--muted);
+          line-height: 2;
+        }
+    
+        .footer-nav {
+          display: flex;
+          gap: 26px;
+          flex-wrap: wrap;
+          justify-content: flex-end;
+          padding-top: 5px;
+          color: var(--muted);
+          font-size: 12px;
+        }
+    
+        .footer-nav a {
+          transition: color .25s;
+        }
+    
+        .footer-nav a:hover {
+          color: #fff;
+        }
+    
+        .footer-bottom {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 16px;
+          margin-top: 42px;
+          padding-top: 23px;
+          border-top: 1px solid var(--line);
+        }
+    
+        .copyright {
+          color: var(--subtle);
+          font-size: 10px;
+          letter-spacing: .08em;
+        }
+    
+        .footer-legal {
+          display: flex;
+          align-items: center;
+          gap: 24px;
+        }
+    
+        .footer-legal a {
+          font-size: 10px;
+          color: var(--subtle);
+          transition: color .2s;
+        }
+    
+        .footer-legal a:hover {
+          color: #fff;
+        }
+    
+        .back-top {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          font-size: 10px;
+          letter-spacing: .15em;
+          color: var(--muted);
+        }
+    
+        .back-top-icon {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 32px;
+          height: 32px;
+          border: 1px solid var(--line);
+          border-radius: 50%;
+          transition: background-color .3s;
+        }
+    
+        .back-top:hover .back-top-icon {
+          background: rgba(255,255,255,.08);
+        }
+    
+        /* =========================================
+           15. LEGAL DIALOG
+        ========================================= */
+    
+        .legal-dialog {
+          position: fixed;
+          inset: 0;
+          width: min(680px, calc(100% - 32px));
+          max-height: calc(100svh - 60px);
+          margin: auto;
+          padding: 40px;
+          color: var(--white);
+          border: 1px solid var(--line-bright);
+          background: #0a1822;
+          box-shadow: 0 25px 90px rgba(0,0,0,.6);
+          overflow-y: auto;
+        }
+    
+        .legal-dialog::backdrop {
+          background: rgba(0,5,9,.8);
+          backdrop-filter: blur(10px);
+        }
+    
+        .legal-dialog[open] {
+          animation: dialog-enter .35s var(--ease) both;
+        }
+    
+        .legal-dialog h2 {
+          margin-top: 5px;
+          padding-right: 28px;
+          font-family: var(--jp-serif);
+          font-size: 25px;
+          font-weight: 400;
+          line-height: 1.6;
+        }
+    
+        .legal-dialog h3 {
+          margin-top: 25px;
+          font-size: 14px;
+          font-weight: 500;
+        }
+    
+        .legal-dialog p {
+          margin-top: 10px;
+          font-size: 13px;
+          color: var(--muted);
+          line-height: 2;
+        }
+    
+        .dialog-close {
+          position: absolute;
+          top: 19px;
+          right: 19px;
+          width: 32px;
+          height: 32px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          border: 1px solid var(--line);
+          border-radius: 50%;
+          background: transparent;
+        }
+    
+        .dialog-close:hover {
+          background: rgba(255,255,255,.08);
+        }
+    
+        @keyframes dialog-enter {
+          from {
+            opacity: 0;
+            transform: translateY(15px);
+          }
+    
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+    
+        /* =========================================
+           16. TABLET
+        ========================================= */
+    
+        @media (max-width: 1000px) {
+          :root {
+            --section-padding: 115px;
+          }
+    
+          .container {
+            width: calc(100% - 64px);
+          }
+    
+          .connection {
+            grid-template-columns: 1fr 100px 1fr;
+          }
+    
+          .connection-side {
+            padding: 32px 27px;
+          }
+    
+          .workflow-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+    
+          .workflow-step:nth-child(2) {
+            border-right: 0;
+          }
+    
+          .workflow-step:nth-child(-n+2) {
+            border-bottom: 1px solid var(--line);
+          }
+    
+          .hero-footer {
+            padding-inline: 25px;
+          }
+    
+          .hero-footer-left {
+            gap: 13px;
+          }
+    
+          .hero-footer-right {
+            gap: 11px;
+          }
+    
+          .platform-icons {
+            gap: 10px;
+          }
+    
+          .footer-label {
+            font-size: 9px;
+            letter-spacing: .1em;
+          }
+        }
+    
+        /* =========================================
+           17. MOBILE
+        ========================================= */
+    
+        @media (max-width: 680px) {
+          :root {
+            --section-padding: 90px;
+          }
+    
+          .container {
+            width: calc(100% - 40px);
+          }
+    
+          .section-separator {
+            width: calc(100% - 40px);
+          }
+    
+          .nav-shell {
+            top: 20px;
+          }
+    
+          .glass-dock {
+            gap: 4px;
+            padding-inline: 8px;
+          }
+    
+          .dock-item,
+          .dock-highlight {
+            width: 52px;
+          }
+    
+          .dock-highlight {
+            left: 8px;
+          }
+    
+          .dock-tooltip {
+            display: none;
+          }
+    
+          .hero {
+            min-height: 610px;
+          }
+    
+          .hero-center {
+            padding: 0 16px 25px;
+          }
+    
+          .hero-brand {
+            margin-bottom: 25px;
+          }
+    
+          .brand-wordmark {
+            font-size: 13px;
+          }
+    
+          .brand-caption {
+            font-size: 9px;
+          }
+    
+          .hero-title {
+            width: 100%;
+          }
+    
+          .hero-title .title-light {
+            font-size: clamp(42px, 11.5vw, 70px);
+            line-height: 1.05;
+          }
+    
+          .hero-title .title-bold {
+            font-size: clamp(39px, 10.5vw, 65px);
+          }
+    
+          .hero-subtitle {
+            max-width: 340px;
+            margin-top: 23px;
+            font-size: 13px;
+            line-height: 1.95;
+          }
+    
+          .hero-cta {
+            margin-top: 32px;
+          }
+    
+          .oval-button {
+            min-height: 58px;
+            padding: 18px 42px;
+            font-size: 11px;
+          }
+    
+          .hero-footer {
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 18px 20px;
+            min-height: 50px;
+          }
+    
+          .hero-footer-left,
+          .hero-footer-right {
+            gap: 10px;
+          }
+    
+          .hero-footer-left .footer-label,
+          .hero-footer-right .footer-label {
+            display: none;
+          }
+    
+          .platform-icons {
+            gap: 12px;
+          }
+    
+          .platform-icons svg {
+            width: 14px;
+            height: 14px;
+          }
+    
+          .scroll-label {
+            font-size: 8px;
+            letter-spacing: .12em;
+          }
+    
+          .hero-scene {
+            inset: -10% -35%;
+          }
+    
+          .ice-mass-left,
+          .ice-mass-right {
+            opacity: .7;
+          }
+    
+          .section-index {
+            font-size: 9px;
+            letter-spacing: .24em;
+          }
+    
+          .section-heading {
+            margin-top: 20px;
+            font-size: clamp(40px, 10vw, 62px);
+          }
+    
+          .section-jp {
+            font-size: 17px;
+            margin-top: 17px;
+          }
+    
+          .section-description {
+            font-size: 13px;
+            line-height: 2.15;
+          }
+    
+          .about::before {
+            height: 35px;
+          }
+    
+          .connection {
+            grid-template-columns: 1fr;
+            margin-top: 48px;
+          }
+    
+          .connection-side {
+            min-height: auto;
+            padding: 32px 26px;
+          }
+    
+          .connection-side h3 {
+            font-size: 23px;
+          }
+    
+          .connection-bridge {
+            min-height: 110px;
+          }
+    
+          .bridge-line {
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            right: auto;
+            height: 100%;
+            width: 1px;
+            background: linear-gradient(
+              180deg,
+              rgba(171,222,239,.1),
+              rgba(171,222,239,.6),
+              rgba(171,222,239,.1)
+            );
+          }
+    
+          .bridge-gem {
+            width: 52px;
+            height: 52px;
+          }
+    
+          .bridge-caption {
+            top: 50%;
+            left: calc(50% + 39px);
+            transform: translateY(-50%);
+            font-size: 8px;
+          }
+    
+          .platform-strip {
+            gap: 10px;
+            margin-top: 32px;
+          }
+    
+          .platform-strip .micro-label {
+            flex-basis: 100%;
+            margin-right: 0;
+            text-align: center;
+            margin-bottom: 8px;
+          }
+    
+          .platform-tag {
+            padding: 7px 12px;
+            font-size: 11px;
+          }
+    
+          .platform-tag svg {
+            width: 14px;
+            height: 14px;
+          }
+    
+          .launch-notice {
+            margin-top: 33px;
+            padding: 17px 10px;
+            font-size: 11px;
+          }
+    
+          .workflow-grid {
+            margin-top: 45px;
+          }
+    
+          .workflow-step {
+            padding: 27px 18px 30px;
+          }
+    
+          .step-dot {
+            left: 18px;
+          }
+    
+          .step-number {
+            font-size: 39px;
+          }
+    
+          .step-icon {
+            width: 24px;
+            height: 24px;
+            margin-top: 26px;
+          }
+    
+          .workflow-step h3 {
+            font-size: 18px;
+            margin-top: 18px;
+            letter-spacing: .02em;
+          }
+    
+          .workflow-step p {
+            font-size: 11px;
+            line-height: 2;
+          }
+    
+          .pricing-card {
+            grid-template-columns: 1fr;
+            margin-top: 45px;
+          }
+    
+          .price-main {
+            min-height: 310px;
+            padding: 40px 25px;
+            border-right: 0;
+            border-bottom: 1px solid var(--line);
+          }
+    
+          .price-number {
+            font-size: 116px;
+          }
+    
+          .price-details {
+            padding: 28px;
+          }
+    
+          .price-row h3 {
+            font-size: 14px;
+          }
+    
+          .price-row p {
+            font-size: 12px;
+          }
+    
+          .payment-diagram {
+            margin-top: 35px;
+          }
+    
+          .payment-party {
+            padding: 16px 4px;
+          }
+    
+          .payment-party strong {
+            font-size: 15px;
+          }
+    
+          .payment-party span {
+            font-size: 8px;
+            letter-spacing: .09em;
+          }
+    
+          .payment-arrow {
+            gap: 8px;
+            padding-inline: 8px;
+          }
+    
+          .payment-arrow span {
+            font-size: 9px;
+          }
+    
+          .pricing-cta {
+            margin-top: 35px;
+          }
+    
+          .faq-list {
+            margin-top: 40px;
+          }
+    
+          .faq-item summary {
+            gap: 13px;
+            padding: 23px 0;
+          }
+    
+          .faq-q {
+            font-size: 22px;
+            flex-basis: 22px;
+          }
+    
+          .faq-question {
+            font-size: 13px;
+          }
+    
+          .faq-toggle {
+            width: 23px;
+            height: 23px;
+            flex-basis: 23px;
+          }
+    
+          .faq-answer {
+            padding: 0 22px 23px 35px;
+            font-size: 12px;
+            line-height: 2;
+          }
+    
+          .contact {
+            padding: 100px 0 85px;
+          }
+    
+          .contact-title {
+            font-size: clamp(46px, 12vw, 72px);
+          }
+    
+          .contact-message {
+            font-size: 12px;
+          }
+    
+          .contact-actions {
+            gap: 13px;
+            flex-direction: column;
+            align-items: center;
+          }
+    
+          .contact-actions .oval-button {
+            min-width: 245px;
+            padding: 20px 30px;
+          }
+    
+          .contact-form-panel {
+            margin-top: 42px;
+            padding: 28px 20px;
+          }
+    
+          .form-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+          }
+    
+          .form-field.full {
+            grid-column: auto;
+          }
+    
+          .form-heading h3 {
+            font-size: 21px;
+          }
+    
+          .form-check {
+            font-size: 11px;
+          }
+    
+          .form-submit button {
+            min-width: 200px;
+            padding-inline: 26px;
+          }
+    
+          .form-disclaimer {
+            font-size: 10px;
+          }
+    
+          .site-footer {
+            padding: 45px 0 25px;
+          }
+    
+          .footer-main {
+            flex-direction: column;
+            gap: 30px;
+          }
+    
+          .footer-nav {
+            justify-content: flex-start;
+            gap: 15px 22px;
+          }
+    
+          .footer-bottom {
+            margin-top: 30px;
+          }
+    
+          .copyright {
+            flex-basis: 100%;
+          }
+    
+          .footer-legal {
+            gap: 15px;
+          }
+    
+          .footer-legal a {
+            font-size: 9px;
+          }
+    
+          .back-top {
+            font-size: 9px;
+          }
+    
+          .legal-dialog {
+            padding: 30px 23px;
+          }
+    
+          .legal-dialog h2 {
+            font-size: 21px;
+          }
+        }
+    
+        @media (max-width: 360px) {
+          .hero-title .title-light {
+            font-size: 39px;
+          }
+    
+          .hero-title .title-bold {
+            font-size: 36px;
+          }
+    
+          .hero-subtitle {
+            font-size: 12px;
+          }
+    
+          .workflow-step {
+            padding-inline: 13px;
+          }
+    
+          .workflow-step h3 {
+            font-size: 16px;
+          }
+    
+          .contact-form-panel {
+            padding-inline: 16px;
+          }
+        }
+    
+        /* =========================================
+           18. REDUCED MOTION / ACCESSIBILITY
+        ========================================= */
+    
+        @media (prefers-reduced-motion: reduce) {
+          html {
+            scroll-behavior: auto;
+          }
+    
+          *,
+          *::before,
+          *::after {
+            animation-duration: .01ms !important;
+            animation-delay: 0ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: .01ms !important;
+            transition-delay: 0ms !important;
+          }
+    
+          html.js .reveal {
+            opacity: 1 !important;
+            transform: none !important;
+          }
+    
+          .hero-scene,
+          .hero-center,
+          .contact-scene {
+            transform: none !important;
+            opacity: 1 !important;
+          }
+    
+          .hero-particles {
+            display: none;
+          }
+        }
+      </style>
+    </head>
+    
+    <body>
+    
+      <a class="skip-link" href="#about">
+        サービス概要へ移動
+      </a>
+    
+      <!-- Reusable inline SVG symbols -->
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="0"
+        height="0"
+        aria-hidden="true"
+        style="position:absolute; overflow:hidden;"
+      >
+        <defs>
+    
+          <symbol id="icon-gem" viewBox="0 0 24 24">
+            <path
+              d="M12 2L20 9L12 22L4 9Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.3"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M4 9H20M12 2V22M8 9L12 22L16 9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width=".7"
+              opacity=".55"
+            />
+          </symbol>
+    
+          <symbol id="icon-home" viewBox="0 0 24 24">
+            <path
+              d="M11.3 4.6L4.7 10.1c-.44.37-.7.92-.7 1.5V19a1.6 1.6 0 001.6 1.6H9v-4.4a3 3 0 016 0v4.4h3.4A1.6 1.6 0 0020 19v-7.4c0-.58-.26-1.13-.7-1.5L12.7 4.6a1.1 1.1 0 00-1.4 0Z"
+              fill="currentColor"
+            />
+          </symbol>
+    
+          <symbol id="icon-check-circle" viewBox="0 0 24 24">
+            <circle
+              cx="12"
+              cy="12"
+              r="8.4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+            <path
+              d="M8.5 12.2L11 14.7L15.6 9.7"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </symbol>
+    
+          <symbol id="icon-calendar" viewBox="0 0 24 24">
+            <rect
+              x="4"
+              y="5.5"
+              width="16"
+              height="15"
+              rx="2.6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+            <path
+              d="M4 9.6H20M8.5 3.6V6.4M15.5 3.6V6.4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <g fill="currentColor">
+              <circle cx="8.4" cy="13" r=".9"/>
+              <circle cx="12" cy="13" r=".9"/>
+              <circle cx="15.6" cy="13" r=".9"/>
+              <circle cx="8.4" cy="16.6" r=".9"/>
+              <circle cx="12" cy="16.6" r=".9"/>
+              <circle cx="15.6" cy="16.6" r=".9"/>
+            </g>
+          </symbol>
+    
+          <symbol id="icon-target" viewBox="0 0 24 24">
+            <circle
+              cx="11"
+              cy="13"
+              r="7.4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+            <circle
+              cx="11"
+              cy="13"
+              r="3.3"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+            <path
+              d="M11 13L19 5M15.5 5H19V8.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </symbol>
+    
+          <symbol id="icon-youtube" viewBox="0 0 24 24">
+            <path
+              fill="currentColor"
+              d="M21.6 7.2a2.9 2.9 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.9 2.9 0 0 0-2 2C2 9 2 12 2 12s0 3 .4 4.8a2.9 2.9 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.9 2.9 0 0 0 2-2c.4-1.8.4-4.8.4-4.8s0-3-.4-4.8ZM10 15.4V8.6l6 3.4-6 3.4Z"
+            />
+          </symbol>
+    
+          <symbol id="icon-tiktok" viewBox="0 0 24 24">
+            <path
+              d="M14 3h3c.4 3 2.1 4.8 5 5.1v3.1c-2 0-3.6-.7-5-1.8V17a5.5 5.5 0 1 1-5.5-5.5h1v3.2a2.4 2.4 0 1 0 1.5 2.3V3Z"
+              fill="currentColor"
+            />
+          </symbol>
+    
+          <symbol id="icon-x" viewBox="0 0 24 24">
+            <path
+              d="M4 4l6.8 8.2L4.3 20H6l5.6-6.3L16.5 20H20l-7.1-8.6L19.4 4h-1.7l-5.1 5.8L7.6 4Z"
+              fill="currentColor"
+            />
+          </symbol>
+    
+          <symbol id="icon-arrow" viewBox="0 0 24 24">
+            <path
+              d="M4 12H20M14 6L20 12L14 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </symbol>
+    
+          <symbol id="icon-arrow-up" viewBox="0 0 24 24">
+            <path
+              d="M12 20V4M6 10L12 4L18 10"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </symbol>
+    
+          <symbol id="icon-company" viewBox="0 0 48 48">
+            <g
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M24 4L42 14V34L24 44L6 34V14Z"/>
+              <path d="M6 14L24 24L42 14M24 24V44"/>
+              <path d="M15 9L33 19V29"/>
+              <path d="M15 29L20 32M28 32L34 28"/>
+            </g>
+          </symbol>
+    
+          <symbol id="icon-creator" viewBox="0 0 48 48">
+            <g
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="24" cy="24" r="18"/>
+              <circle cx="24" cy="24" r="12"/>
+              <path d="M21 17L31 24L21 31Z"/>
+              <path d="M24 3V6M24 42V45M3 24H6M42 24H45"/>
+            </g>
+          </symbol>
+    
+          <symbol id="icon-message" viewBox="0 0 24 24">
+            <path
+              d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-6 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M7 9h10M7 13h6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-linecap="round"
+            />
+          </symbol>
+    
+          <symbol id="icon-match" viewBox="0 0 24 24">
+            <g
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-linejoin="round"
+            >
+              <path d="M8 3L15 10L8 17L1 10Z"/>
+              <path d="M16 7L23 14L16 21L9 14Z"/>
+            </g>
+          </symbol>
+    
+          <symbol id="icon-video" viewBox="0 0 24 24">
+            <rect
+              x="3"
+              y="4"
+              width="18"
+              height="16"
+              rx="2"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+            />
+            <path
+              d="M10 8L16 12L10 16Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-linejoin="round"
+            />
+          </symbol>
+    
+          <symbol id="icon-report" viewBox="0 0 24 24">
+            <g
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 3H15L20 8V21H5Z"/>
+              <path d="M15 3V8H20M8 17V13M12 17V10M16 17V12"/>
+            </g>
+          </symbol>
+    
+          <symbol id="icon-check" viewBox="0 0 24 24">
+            <circle
+              cx="12"
+              cy="12"
+              r="10"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+            />
+            <path
+              d="M7 12L10.5 15.5L17 9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </symbol>
+    
+        </defs>
+      </svg>
+    
+      <!-- Scroll progress indicator -->
+      <div class="scroll-progress" aria-hidden="true">
+        <span id="progress-bar"></span>
+      </div>
+    
+      <!-- ========================================
+           FLOATING GLASS ICON DOCK
+      ========================================= -->
+    
+      <div class="nav-shell">
+        <nav class="glass-dock" aria-label="メインナビゲーション">
+    
+          <span
+            class="dock-highlight"
+            id="dock-highlight"
+            aria-hidden="true"
+          ></span>
+    
+          <a
+            class="dock-item is-active"
+            href="#home"
+            data-section="home"
+            aria-label="トップ"
+            aria-current="location"
+          >
+            <svg aria-hidden="true">
+              <use href="#icon-home"/>
+            </svg>
+            <span class="dock-tooltip">トップ</span>
+          </a>
+    
+          <a
+            class="dock-item"
+            href="#about"
+            data-section="about"
+            aria-label="サービス概要"
+          >
+            <svg aria-hidden="true">
+              <use href="#icon-check-circle"/>
+            </svg>
+            <span class="dock-tooltip">サービス概要</span>
+          </a>
+    
+          <a
+            class="dock-item"
+            href="#workflow"
+            data-section="workflow"
+            aria-label="利用の流れ"
+          >
+            <svg aria-hidden="true">
+              <use href="#icon-calendar"/>
+            </svg>
+            <span class="dock-tooltip">利用の流れ</span>
+          </a>
+    
+          <a
+            class="dock-item"
+            href="#contact"
+            data-section="contact"
+            aria-label="お問い合わせ"
+          >
+            <svg aria-hidden="true">
+              <use href="#icon-target"/>
+            </svg>
+            <span class="dock-tooltip">お問い合わせ</span>
+          </a>
+    
+        </nav>
+      </div>
+    
+      <main>
+    
+        <!-- ======================================
+             HERO
+        ======================================= -->
+    
+        <section class="hero" id="home" aria-labelledby="hero-title">
+    
+          <div
+            class="hero-scene"
+            id="hero-scene"
+            aria-hidden="true"
+          >
+            <div class="aurora"></div>
+            <div class="light-shaft"></div>
+            <div class="ice-mass ice-mass-left"></div>
+            <div class="ice-mass ice-mass-right"></div>
+            <div class="ice-ridge"></div>
+            <div class="mist"></div>
+            <div class="hero-particles" id="hero-particles"></div>
+          </div>
+    
+          <div class="hero-overlay-base" aria-hidden="true"></div>
+          <div class="hero-overlay-vertical" aria-hidden="true"></div>
+          <div class="hero-overlay-horizontal" aria-hidden="true"></div>
+          <div class="hero-overlay-glow" aria-hidden="true"></div>
+          <div class="hero-vignette" aria-hidden="true"></div>
+          <div class="grain" aria-hidden="true"></div>
+    
+          <div class="hero-center" id="hero-center">
+    
+            <div class="hero-brand">
+    
+              <div class="brand-lockup">
+                <svg class="brand-gem" aria-hidden="true">
+                  <use href="#icon-gem"/>
+                </svg>
+                <span class="brand-wordmark">MATCHCAST</span>
+              </div>
+    
+              <span class="brand-caption">
+                Creator Agency
+              </span>
+    
+            </div>
+    
+            <h1 class="hero-title" id="hero-title">
+              <span class="title-light">IDEAS</span>
+              <span class="title-bold">IN MOTION</span>
+            </h1>
+    
+            <p class="hero-subtitle">
+              <span>テクノロジーと、表現する人をつなぐ。</span>
+              <span>AI企業と日本のクリエイターのための仲介サービス。</span>
+            </p>
+    
+            <a class="oval-button hero-cta" href="#about">
+              サービスを見る
+            </a>
+    
+          </div>
+    
+          <div class="hero-footer">
+    
+            <div class="hero-footer-left">
+    
+              <div class="platform-icons" aria-label="対応プラットフォーム">
+    
+                <a href="#platforms" aria-label="YouTubeへの対応">
+                  <svg aria-hidden="true">
+                    <use href="#icon-youtube"/>
+                  </svg>
+                </a>
+    
+                <a href="#platforms" aria-label="TikTokへの対応">
+                  <svg aria-hidden="true">
+                    <use href="#icon-tiktok"/>
+                  </svg>
+                </a>
+    
+                <a href="#platforms" aria-label="Xへの対応">
+                  <svg aria-hidden="true">
+                    <use href="#icon-x"/>
+                  </svg>
+                </a>
+    
+              </div>
+    
+              <a class="footer-label" href="#privacy" data-dialog="privacy">
+                プライバシー
+              </a>
+    
+            </div>
+    
+            <a class="footer-label scroll-label" href="#about">
+              <strong>SCROLL</strong>
+              <span>TO NAVIGATE</span>
+            </a>
+    
+            <div class="hero-footer-right">
+    
+              <a class="footer-label" href="#terms" data-dialog="terms">
+                利用条件
+              </a>
+    
+              <div class="equalizer" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+              </div>
+    
+            </div>
+    
+          </div>
+    
+        </section>
+    
+        <!-- ======================================
+             ABOUT / SERVICE
+        ======================================= -->
+    
+        <section
+          class="content-section about"
+          id="about"
+          aria-labelledby="about-heading"
+        >
+    
+          <div class="container">
+    
+            <div class="reveal">
+    
+              <div class="section-index">
+                The Connection
+              </div>
+    
+              <h2 class="section-heading" id="about-heading">
+                Made to <em>Connect.</em>
+              </h2>
+    
+              <p class="section-jp">
+                出会うべき企業と、クリエイターを。
+              </p>
+    
+              <p class="section-description">
+                マッチキャストは、AIサービスを展開する企業と、
+                日本のYouTube・TikTok・Xクリエイターを結ぶ
+                スポンサー案件仲介エージェンシーです。
+                企業のプロモーション目的とクリエイターの発信スタイルを踏まえ、
+                双方にとって納得できるコラボレーションを目指します。
+              </p>
+    
+            </div>
+    
+            <div class="connection">
+    
+              <article
+                class="connection-side reveal reveal-left"
+                style="--reveal-delay:100ms"
+              >
+    
+                <svg class="side-icon" aria-hidden="true">
+                  <use href="#icon-company"/>
+                </svg>
+    
+                <div class="micro-label">
+                  For AI Companies
+                </div>
+    
+                <h3>AI企業の方へ</h3>
+    
+                <p>
+                  AIツールやサービスの魅力を、日本のユーザーへ。
+                  発信ジャンルや視聴者層、予算に応じたクリエイター候補の提案から、
+                  スポンサー案件の条件調整までサポートします。
+                </p>
+    
+                <a
+                  class="text-link"
+                  href="#contact-form"
+                  data-inquiry-type="company"
+                >
+                  プロモーションを相談する
+                  <svg aria-hidden="true">
+                    <use href="#icon-arrow"/>
+                  </svg>
+                </a>
+    
+              </article>
+    
+              <div
+                class="connection-bridge reveal"
+                style="--reveal-delay:200ms"
+                aria-hidden="true"
+              >
+    
+                <div class="bridge-line"></div>
+    
+                <div class="bridge-gem">
+                  <svg>
+                    <use href="#icon-gem"/>
+                  </svg>
+                </div>
+    
+                <span class="bridge-caption">
+                  MATCHCAST
+                </span>
+    
+              </div>
+    
+              <article
+                class="connection-side reveal reveal-right"
+                style="--reveal-delay:300ms"
+              >
+    
+                <svg class="side-icon" aria-hidden="true">
+                  <use href="#icon-creator"/>
+                </svg>
+    
+                <div class="micro-label">
+                  For Creators
+                </div>
+    
+                <h3>クリエイターの方へ</h3>
+    
+                <p>
+                  あなたの発信力を、新しいスポンサー案件へ。
+                  活動ジャンルや制作スタイルに合う企業との接点をつくり、
+                  報酬や制作条件の調整をサポートします。
+                </p>
+    
+                <a
+                  class="text-link"
+                  href="#contact-form"
+                  data-inquiry-type="creator"
+                >
+                  提携について相談する
+                  <svg aria-hidden="true">
+                    <use href="#icon-arrow"/>
+                  </svg>
+                </a>
+    
+              </article>
+    
+            </div>
+    
+            <div
+              class="platform-strip reveal"
+              id="platforms"
+              style="--reveal-delay:100ms"
+            >
+    
+              <span class="micro-label">
+                Platforms
+              </span>
+    
+              <span class="platform-tag">
+                <svg aria-hidden="true">
+                  <use href="#icon-youtube"/>
+                </svg>
+                YouTube
+              </span>
+    
+              <span class="platform-tag">
+                <svg aria-hidden="true">
+                  <use href="#icon-tiktok"/>
+                </svg>
+                TikTok
+              </span>
+    
+              <span class="platform-tag">
+                <svg aria-hidden="true">
+                  <use href="#icon-x"/>
+                </svg>
+                X
+              </span>
+    
+            </div>
+    
+            <div
+              class="launch-notice reveal"
+              style="--reveal-delay:150ms"
+            >
+              <span class="notice-light" aria-hidden="true"></span>
+              <span>
+                現在、提携クリエイターと案件企業を募集中です。
+              </span>
+            </div>
+    
+          </div>
+    
+        </section>
+    
+        <div class="section-separator" aria-hidden="true"></div>
+    
+        <!-- ======================================
+             WORKFLOW
+        ======================================= -->
+    
+        <section
+          class="content-section workflow"
+          id="workflow"
+          aria-labelledby="workflow-heading"
+        >
+    
+          <div class="container">
+    
+            <div class="reveal">
+    
+              <div class="section-index">
+                The Process
+              </div>
+    
+              <h2 class="section-heading" id="workflow-heading">
+                From Idea <em>to Impact.</em>
+              </h2>
+    
+              <p class="section-jp">
+                相談から公開まで、シンプルに。
+              </p>
+    
+              <p class="section-description">
+                案件の目的や予算の確認から、クリエイターとの条件調整、
+                コンテンツの公開、実施後の報告まで。
+                必要なコミュニケーションを整理します。
+              </p>
+    
+            </div>
+    
+            <div class="workflow-grid">
+    
+              <article
+                class="workflow-step reveal"
+                style="--reveal-delay:0ms"
+              >
+    
+                <span class="step-dot" aria-hidden="true"></span>
+                <div class="step-number" aria-hidden="true">01</div>
+    
+                <svg class="step-icon" aria-hidden="true">
+                  <use href="#icon-message"/>
+                </svg>
+    
+                <h3>ご相談</h3>
+    
+                <p>
+                  紹介したいAIサービス、プロモーションの目的、
+                  希望予算や公開時期をお聞きします。
+                </p>
+    
+              </article>
+    
+              <article
+                class="workflow-step reveal"
+                style="--reveal-delay:100ms"
+              >
+    
+                <span class="step-dot" aria-hidden="true"></span>
+                <div class="step-number" aria-hidden="true">02</div>
+    
+                <svg class="step-icon" aria-hidden="true">
+                  <use href="#icon-match"/>
+                </svg>
+    
+                <h3>クリエイター提案</h3>
+    
+                <p>
+                  案件との相性を踏まえて候補を探し、
+                  発信内容、報酬、制作条件などを調整します。
+                </p>
+    
+              </article>
+    
+              <article
+                class="workflow-step reveal"
+                style="--reveal-delay:200ms"
+              >
+    
+                <span class="step-dot" aria-hidden="true"></span>
+                <div class="step-number" aria-hidden="true">03</div>
+    
+                <svg class="step-icon" aria-hidden="true">
+                  <use href="#icon-video"/>
+                </svg>
+    
+                <h3>制作・公開</h3>
+    
+                <p>
+                  合意した内容に沿ってコンテンツを制作し、
+                  必要な確認を経て、各プラットフォームで公開します。
+                </p>
+    
+              </article>
+    
+              <article
+                class="workflow-step reveal"
+                style="--reveal-delay:300ms"
+              >
+    
+                <span class="step-dot" aria-hidden="true"></span>
+                <div class="step-number" aria-hidden="true">04</div>
+    
+                <svg class="step-icon" aria-hidden="true">
+                  <use href="#icon-report"/>
+                </svg>
+    
+                <h3>実施報告</h3>
+    
+                <p>
+                  公開されたコンテンツのURLや、
+                  取得可能な再生数などの情報を共有します。
+                  報告範囲は事前に取り決めます。
+                </p>
+    
+              </article>
+    
+            </div>
+    
+            <p class="workflow-note reveal">
+              ※ 案件の成立、公開時期、成果を保証するものではありません。
+            </p>
+    
+          </div>
+    
+        </section>
+    
+        <div class="section-separator" aria-hidden="true"></div>
+    
+        <!-- ======================================
+             PRICING
+        ======================================= -->
+    
+        <section
+          class="content-section pricing"
+          id="pricing"
+          aria-labelledby="pricing-heading"
+        >
+    
+          <div class="pricing-glow" aria-hidden="true"></div>
+    
+          <div class="container">
+    
+            <div class="reveal">
+    
+              <div class="section-index">
+                Transparent Pricing
+              </div>
+    
+              <h2 class="section-heading" id="pricing-heading">
+                Simply <em>Transparent.</em>
+              </h2>
+    
+              <p class="section-jp">
+                わかりやすい料金。明確な取引。
+              </p>
+    
+              <p class="section-description">
+                初期費用は不要です。
+                仲介手数料は案件金額に応じて設定し、
+                クリエイター報酬は企業から直接お支払いいただきます。
+              </p>
+    
+            </div>
+    
+            <div class="pricing-card reveal">
+    
+              <div class="price-main">
+    
+                <span class="micro-label">
+                  Agency Fee
+                </span>
+    
+                <div class="price-number">
+                  20<span>%</span>
+                </div>
+    
+                <p class="price-unit">
+                  案件金額に対する仲介手数料
+                </p>
+    
+              </div>
+    
+              <div class="price-details">
+    
+                <div class="price-row">
+    
+                  <svg class="price-check" aria-hidden="true">
+                    <use href="#icon-check"/>
+                  </svg>
+    
+                  <div>
+                    <h3>初期費用 0円</h3>
+                    <p>
+                      ご相談を始める際の初期費用はかかりません。
+                    </p>
+                  </div>
+    
+                </div>
+    
+                <div class="price-row">
+    
+                  <svg class="price-check" aria-hidden="true">
+                    <use href="#icon-check"/>
+                  </svg>
+    
+                  <div>
+                    <h3>仲介手数料は案件金額の20%</h3>
+                    <p>
+                      手数料の算定対象、負担者、請求時期などは、
+                      案件成立前に明確にします。
+                    </p>
+                  </div>
+    
+                </div>
+    
+                <div class="price-row">
+    
+                  <svg class="price-check" aria-hidden="true">
+                    <use href="#icon-check"/>
+                  </svg>
+    
+                  <div>
+                    <h3>企業からクリエイターへ直接支払い</h3>
+                    <p>
+                      マッチキャストはクリエイター報酬をお預かりしません。
+                      仲介手数料とクリエイター報酬は区別して取り扱います。
+                    </p>
+                  </div>
+    
+                </div>
+    
+                <div class="price-row">
+    
+                  <svg class="price-check" aria-hidden="true">
+                    <use href="#icon-check"/>
+                  </svg>
+    
+                  <div>
+                    <h3>案件ごとに条件を確認</h3>
+                    <p>
+                      制作内容、報酬、納期、利用範囲などを事前に確認し、
+                      双方の合意に基づいて進行します。
+                    </p>
+                  </div>
+    
+                </div>
+    
+              </div>
+    
+            </div>
+    
+            <p class="price-caption reveal">
+              税の取り扱い、手数料の請求条件、
+              追加制作などの費用は個別のお取り決めによります。
+            </p>
+    
+            <div class="payment-diagram reveal">
+    
+              <div class="payment-party">
+                <strong>案件企業</strong>
+                <span>AI COMPANY</span>
+              </div>
+    
+              <div class="payment-arrow">
+    
+                <span>報酬の直接支払い</span>
+    
+                <svg
+                  viewBox="0 0 180 14"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M0 7H178M171 1L179 7L171 13"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+    
+              </div>
+    
+              <div class="payment-party">
+                <strong>クリエイター</strong>
+                <span>CREATOR</span>
+              </div>
+    
+            </div>
+    
+            <p class="price-caption reveal">
+              マッチキャストによる報酬の預り金はありません。
+            </p>
+    
+            <div class="pricing-cta reveal">
+              <a class="oval-button" href="#contact">
+                料金・案件について相談
+              </a>
+            </div>
+    
+          </div>
+    
+        </section>
+    
+        <div class="section-separator" aria-hidden="true"></div>
+    
+        <!-- ======================================
+             FAQ
+        ======================================= -->
+    
+        <section
+          class="content-section faq"
+          id="faq"
+          aria-labelledby="faq-heading"
+        >
+    
+          <div class="container">
+    
+            <div class="reveal">
+    
+              <div class="section-index">
+                Questions & Answers
+              </div>
+    
+              <h2 class="section-heading" id="faq-heading">
+                Good to <em>Know.</em>
+              </h2>
+    
+              <p class="section-jp">
+                よくあるご質問
+              </p>
+    
+            </div>
+    
+            <div class="faq-list">
+    
+              <details class="faq-item reveal">
+    
+                <summary>
+                  <span class="faq-q" aria-hidden="true">Q.</span>
+                  <span class="faq-question">
+                    どのようなAIサービスの案件に対応していますか？
+                  </span>
+                  <span class="faq-toggle" aria-hidden="true"></span>
+                </summary>
+    
+                <div class="faq-answer">
+                  生成AI、画像・動画生成ツール、業務効率化AI、
+                  AIを活用したSaaSなどを想定しています。
+                  サービスの内容や広告表現、各プラットフォームの規約などを確認したうえで、
+                  仲介の可否をご相談させていただきます。
+                </div>
+    
+              </details>
+    
+              <details class="faq-item reveal">
+    
+                <summary>
+                  <span class="faq-q" aria-hidden="true">Q.</span>
+                  <span class="faq-question">
+                    相談するだけでも費用はかかりますか？
+                  </span>
+                  <span class="faq-toggle" aria-hidden="true"></span>
+                </summary>
+    
+                <div class="faq-answer">
+                  初期費用はかかりません。
+                  仲介手数料は案件金額の20%です。
+                  手数料の算定対象や発生条件などは、
+                  案件成立前にご案内します。
+                </div>
+    
+              </details>
+    
+              <details class="faq-item reveal">
+    
+                <summary>
+                  <span class="faq-q" aria-hidden="true">Q.</span>
+                  <span class="faq-question">
+                    フォロワーが少なくてもクリエイターとして応募できますか？
+                  </span>
+                  <span class="faq-toggle" aria-hidden="true"></span>
+                </summary>
+    
+                <div class="faq-answer">
+                  ご相談いただけます。
+                  フォロワー数だけでなく、発信ジャンル、コンテンツの内容、
+                  視聴者との関係性、案件との相性などを踏まえて検討します。
+                  提携や案件の紹介を保証するものではありません。
+                </div>
+    
+              </details>
+    
+              <details class="faq-item reveal">
+    
+                <summary>
+                  <span class="faq-q" aria-hidden="true">Q.</span>
+                  <span class="faq-question">
+                    クリエイター報酬はどのように支払われますか？
+                  </span>
+                  <span class="faq-toggle" aria-hidden="true"></span>
+                </summary>
+    
+                <div class="faq-answer">
+                  企業からクリエイターへ直接お支払いいただきます。
+                  マッチキャストがクリエイター報酬を預かることはありません。
+                  支払期日や方法は案件ごとの契約で取り決めていただきます。
+                </div>
+    
+              </details>
+    
+              <details class="faq-item reveal">
+    
+                <summary>
+                  <span class="faq-q" aria-hidden="true">Q.</span>
+                  <span class="faq-question">
+                    投稿内容や広告表記はどのように決めますか？
+                  </span>
+                  <span class="faq-toggle" aria-hidden="true"></span>
+                </summary>
+    
+                <div class="faq-answer">
+                  企業の要望とクリエイターの発信スタイルを踏まえて調整します。
+                  広告であることが明確に伝わるPR表記や、
+                  各プラットフォームの広告関連機能の利用など、
+                  関係法令・規約に沿った制作を前提とします。
+                </div>
+    
+              </details>
+    
+              <details class="faq-item reveal">
+    
+                <summary>
+                  <span class="faq-q" aria-hidden="true">Q.</span>
+                  <span class="faq-question">
+                    企業とクリエイターの契約はどうなりますか？
+                  </span>
+                  <span class="faq-toggle" aria-hidden="true"></span>
+                </summary>
+    
+                <div class="faq-answer">
+                  制作内容、報酬、納期、修正範囲、
+                  コンテンツの二次利用などについて事前に条件を確認します。
+                  具体的な契約方法や仲介手数料の条件は、
+                  案件ごとに書面などで取り決めます。
+                </div>
+    
+              </details>
+    
+              <details class="faq-item reveal">
+    
+                <summary>
+                  <span class="faq-q" aria-hidden="true">Q.</span>
+                  <span class="faq-question">
+                    現在、クリエイターや案件企業を募集していますか？
+                  </span>
+                  <span class="faq-toggle" aria-hidden="true"></span>
+                </summary>
+    
+                <div class="faq-answer">
+                  はい。マッチキャストはサービスを立ち上げた段階です。
+                  現在、提携クリエイターと案件企業を募集中です。
+                  プロモーションを検討しているAI企業の方も、
+                  スポンサー案件に関心があるクリエイターの方もご相談ください。
+                </div>
+    
+              </details>
+    
+            </div>
+    
+          </div>
+    
+        </section>
+    
+        <!-- ======================================
+             CONTACT / FINAL CTA
+        ======================================= -->
+    
+        <section
+          class="contact"
+          id="contact"
+          aria-labelledby="contact-heading"
+        >
+    
+          <div
+            class="contact-scene"
+            id="contact-scene"
+            aria-hidden="true"
+          ></div>
+    
+          <div class="grain" aria-hidden="true"></div>
+    
+          <div class="container">
+    
+            <div class="contact-intro reveal">
+    
+              <div class="section-index">
+                The Next Chapter
+              </div>
+    
+              <h2 class="contact-title" id="contact-heading">
+                Something
+                <span>Starts Here.</span>
+              </h2>
+    
+              <p class="contact-subtitle">
+                新しいコラボレーションを、ここから。
+              </p>
+    
+              <p class="contact-message">
+                AIサービスを日本へ届けたい企業の方。
+                自分の発信力をスポンサー案件につなげたいクリエイターの方。
+                マッチキャストは、その最初の接点をつくります。
+              </p>
+    
+              <div class="contact-actions">
+    
+                <a
+                  class="oval-button"
+                  href="#contact-form"
+                  data-inquiry-type="company"
+                >
+                  AI企業の方はこちら
+                </a>
+    
+                <a
+                  class="oval-button"
+                  href="#contact-form"
+                  data-inquiry-type="creator"
+                >
+                  クリエイターの方はこちら
+                </a>
+    
+              </div>
+    
+            </div>
+    
+            <!-- Contact form -->
+    
+            <div class="contact-form-panel reveal" id="contact-form">
+    
+              <div class="form-heading">
+    
+                <span class="micro-label">
+                  Get in Touch
+                </span>
+    
+                <h3>お問い合わせ</h3>
+    
+                <p>
+                  ご相談内容を以下の項目にご入力ください。
+                </p>
+    
+              </div>
+    
+              <form id="inquiry-form">
+    
+                <div class="form-grid">
+    
+                  <div class="form-field full">
+    
+                    <label class="form-label" for="inquiry-type">
+                      ご相談区分
+                      <span class="required-mark">必須</span>
+                    </label>
+    
+                    <select
+                      class="form-control"
+                      id="inquiry-type"
+                      name="inquiry_type"
+                      required
+                    >
+                      <option value="">選択してください</option>
+                      <option value="company">
+                        AI企業・スポンサー案件のご相談
+                      </option>
+                      <option value="creator">
+                        クリエイター・提携のご相談
+                      </option>
+                      <option value="other">
+                        その他のお問い合わせ
+                      </option>
+                    </select>
+    
+                  </div>
+    
+                  <div class="form-field">
+    
+                    <label class="form-label" for="inquiry-name">
+                      お名前
+                      <span class="required-mark">必須</span>
+                    </label>
+    
+                    <input
+                      class="form-control"
+                      type="text"
+                      id="inquiry-name"
+                      name="name"
+                      autocomplete="name"
+                      placeholder="お名前"
+                      maxlength="100"
+                      required
+                    >
+    
+                  </div>
+    
+                  <div class="form-field">
+    
+                    <label class="form-label" for="inquiry-organization">
+                      企業名・活動名
+                    </label>
+    
+                    <input
+                      class="form-control"
+                      type="text"
+                      id="inquiry-organization"
+                      name="organization"
+                      autocomplete="organization"
+                      placeholder="企業名またはクリエイター名"
+                      maxlength="150"
+                    >
+    
+                  </div>
+    
+                  <div class="form-field full">
+    
+                    <label class="form-label" for="inquiry-email">
+                      メールアドレス
+                      <span class="required-mark">必須</span>
+                    </label>
+    
+                    <input
+                      class="form-control"
+                      type="email"
+                      id="inquiry-email"
+                      name="email"
+                      autocomplete="email"
+                      placeholder="example@example.com"
+                      maxlength="254"
+                      required
+                    >
+    
+                  </div>
+    
+                  <div class="form-field full">
+    
+                    <label class="form-label" for="inquiry-url" id="url-label">
+                      Webサイト・SNSアカウントURL
+                    </label>
+    
+                    <input
+                      class="form-control"
+                      type="url"
+                      id="inquiry-url"
+                      name="website"
+                      autocomplete="url"
+                      placeholder="https://"
+                      maxlength="2000"
+                    >
+    
+                    <small class="form-hint" id="url-hint">
+                      サービスや活動内容がわかるURLをご入力ください。
+                    </small>
+    
+                  </div>
+    
+                  <div class="form-field full">
+    
+                    <label class="form-label" for="inquiry-message">
+                      ご相談内容
+                      <span class="required-mark">必須</span>
+                    </label>
+    
+                    <textarea
+                      class="form-control"
+                      id="inquiry-message"
+                      name="message"
+                      placeholder="サービスの概要、活動ジャンル、希望する案件やご予算などをお聞かせください。"
+                      maxlength="4000"
+                      required
+                    ></textarea>
+    
+                  </div>
+    
+                </div>
+    
+                <label class="form-check">
+    
+                  <input
+                    type="checkbox"
+                    id="inquiry-consent"
+                    name="consent"
+                    required
+                  >
+    
+                  <span>
+                    <a href="#privacy" data-dialog="privacy">
+                      個人情報の取り扱い
+                    </a>
+                    を確認しました。
+                  </span>
+    
+                </label>
+    
+                <div class="form-submit">
+    
+                  <button type="submit" class="oval-button">
+                    相談内容を作成する
+                    <svg
+                      width="15"
+                      height="15"
+                      aria-hidden="true"
+                    >
+                      <use href="#icon-arrow"/>
+                    </svg>
+                  </button>
+    
+                </div>
+    
+                <p
+                  class="form-status"
+                  id="form-status"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+    
+                <div class="form-preview" id="form-preview" hidden>
+    
+                  <label class="form-label" for="inquiry-preview">
+                    作成されたお問い合わせ内容
+                  </label>
+    
+                  <textarea
+                    class="form-control"
+                    id="inquiry-preview"
+                    readonly
+                  ></textarea>
+    
+                  <div class="preview-actions">
+                    <button
+                      type="button"
+                      class="small-button"
+                      id="copy-inquiry"
+                    >
+                      内容をコピー
+                    </button>
+                  </div>
+    
+                </div>
+    
+                <p class="form-disclaimer">
+                  現在、このフォームは相談内容の作成用です。
+                  外部への送信やサーバーへの保存は行いません。
+                  送信受付機能は準備中です。
+                </p>
+    
+              </form>
+    
+              <noscript>
+                <p class="form-disclaimer">
+                  相談内容の作成機能を利用するには、
+                  JavaScriptを有効にしてください。
+                </p>
+              </noscript>
+    
+            </div>
+    
+          </div>
+    
+        </section>
+    
+      </main>
+    
+      <!-- ========================================
+           SITE FOOTER
+      ========================================= -->
+    
+      <footer class="site-footer">
+    
+        <div class="container">
+    
+          <div class="footer-main">
+    
+            <div class="footer-brand-block">
+    
+              <a class="brand-lockup" href="#home" aria-label="トップへ戻る">
+    
+                <svg class="brand-gem" aria-hidden="true">
+                  <use href="#icon-gem"/>
+                </svg>
+    
+                <span class="brand-wordmark">
+                  MATCHCAST
+                </span>
+    
+              </a>
+    
+              <p>
+                AI企業と日本のクリエイターをつなぐ、
+                スポンサー案件仲介エージェンシー。
+              </p>
+    
+            </div>
+    
+            <nav class="footer-nav" aria-label="フッターナビゲーション">
+    
+              <a href="#about">サービス概要</a>
+              <a href="#workflow">利用の流れ</a>
+              <a href="#pricing">料金</a>
+              <a href="#faq">よくある質問</a>
+              <a href="#contact">お問い合わせ</a>
+    
+            </nav>
+    
+          </div>
+    
+          <div class="footer-bottom">
+    
+            <p class="copyright">
+              &copy; MATCHCAST. All rights reserved.
+            </p>
+    
+            <div class="footer-legal">
+    
+              <a href="#privacy" data-dialog="privacy">
+                個人情報の取り扱い
+              </a>
+    
+              <a href="#terms" data-dialog="terms">
+                利用条件
+              </a>
+    
+            </div>
+    
+            <a class="back-top" href="#home">
+    
+              <span>BACK TO TOP</span>
+    
+              <span class="back-top-icon">
+                <svg
+                  width="14"
+                  height="14"
+                  aria-hidden="true"
+                >
+                  <use href="#icon-arrow-up"/>
+                </svg>
+              </span>
+    
+            </a>
+    
+          </div>
+    
+        </div>
+    
+      </footer>
+    
+      <!-- ========================================
+           PRIVACY DIALOG
+    
+           Describes the behavior of this static page.
+           Replace with the official policy before
+           enabling actual inquiry submissions.
+      ========================================= -->
+    
+      <dialog
+        class="legal-dialog"
+        id="privacy"
+        aria-labelledby="privacy-title"
+      >
+    
+        <button
+          type="button"
+          class="dialog-close"
+          data-close-dialog
+          aria-label="閉じる"
+        >
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              d="M6 6L18 18M18 6L6 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+    
+        <div class="micro-label">
+          Privacy
+        </div>
+    
+        <h2 id="privacy-title">
+          個人情報の取り扱いについて
+        </h2>
+    
+        <p>
+          本ページの現在のフォーム機能に関するご案内です。
+          正式な問い合わせ受付を開始する際には、
+          運営者情報を含むプライバシーポリシーを整備します。
+        </p>
+    
+        <h3>フォームへの入力情報</h3>
+    
+        <p>
+          フォームに入力した情報は、ブラウザ上で相談文を作成するために使用します。
+          現在のフォームにはサーバーへの送信機能はありません。
+          本ページのJavaScriptは入力内容を外部へ送信したり、
+          ローカルストレージに保存したりしません。
+        </p>
+    
+        <h3>コピー機能について</h3>
+    
+        <p>
+          ご自身でコピー操作を行った場合に限り、
+          作成した相談文が端末のクリップボードに保存されます。
+          コピー後の情報管理にはご注意ください。
+        </p>
+    
+        <h3>外部フォントの読み込み</h3>
+    
+        <p>
+          本ページはGoogle Fontsを利用しています。
+          フォントの読み込みに伴い、Googleのサーバーへ通信が発生する場合があります。
+          問い合わせフォームへの入力内容をGoogle Fontsへ送信することはありません。
+        </p>
+    
+        <h3>正式な受付開始について</h3>
+    
+        <p>
+          問い合わせ受付機能の公開前に、
+          個人情報の利用目的、管理方法、問い合わせ窓口などを明示します。
+        </p>
+    
+      </dialog>
+    
+      <!-- ========================================
+           TERMS DIALOG
+    
+           Preliminary service information.
+           Not a complete contractual agreement.
+      ========================================= -->
+    
+      <dialog
+        class="legal-dialog"
+        id="terms"
+        aria-labelledby="terms-title"
+      >
+    
+        <button
+          type="button"
+          class="dialog-close"
+          data-close-dialog
+          aria-label="閉じる"
+        >
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              d="M6 6L18 18M18 6L6 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+    
+        <div class="micro-label">
+          Service Terms
+        </div>
+    
+        <h2 id="terms-title">
+          サービスの利用条件について
+        </h2>
+    
+        <p>
+          以下はサービス立ち上げ段階の基本方針です。
+          正式な契約条件は個別のお取り決めによります。
+        </p>
+    
+        <h3>サービスの内容</h3>
+    
+        <p>
+          マッチキャストは、AI企業とクリエイターのスポンサー案件に関する
+          マッチング、条件調整、進行支援を行う仲介サービスです。
+        </p>
+    
+        <h3>料金と支払い</h3>
+    
+        <p>
+          初期費用は不要です。
+          仲介手数料は案件金額の20%とし、
+          算定対象や発生条件、支払期日などは事前に取り決めます。
+          クリエイター報酬は企業からクリエイターへ直接支払う方式とします。
+        </p>
+    
+        <h3>案件の成立と成果</h3>
+    
+        <p>
+          ご相談によって案件の成立、契約、売上、再生数、
+          その他の広告成果が保証されるものではありません。
+        </p>
+    
+        <h3>広告表記とコンテンツ</h3>
+    
+        <p>
+          関係法令および各プラットフォームの規約を遵守し、
+          広告であることが明確に伝わる表示を行うものとします。
+          著作権や二次利用の範囲については、案件ごとに条件を確認します。
+        </p>
+    
+        <h3>正式な利用条件</h3>
+    
+        <p>
+          本案内は正式な仲介契約や利用規約に代わるものではありません。
+          実際の案件開始前に必要な契約条件をご確認いただきます。
+        </p>
+    
+      </dialog>
+    
+      <script>
+        (() => {
+          "use strict";
+    
+          /* =====================================
+             01. INITIALIZATION
+          ===================================== */
+    
+          document.documentElement.classList.add("js");
+    
+          const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+          );
+    
+          const hero = document.getElementById("home");
+          const heroScene = document.getElementById("hero-scene");
+          const heroCenter = document.getElementById("hero-center");
+          const contactScene = document.getElementById("contact-scene");
+          const contactSection = document.getElementById("contact");
+    
+          const progressBar = document.getElementById("progress-bar");
+    
+          const dockItems = Array.from(
+            document.querySelectorAll(".dock-item")
+          );
+    
+          const dockHighlight = document.getElementById(
+            "dock-highlight"
+          );
+    
+          const dock = document.querySelector(".glass-dock");
+    
+          let activeDockIndex = 0;
+          let scrollScheduled = false;
+    
+          /* =====================================
+             02. PARTICLES
+          ===================================== */
+    
+          function createParticles() {
+            const container = document.getElementById("hero-particles");
+    
+            if (!container) return;
+    
+            container.replaceChildren();
+    
+            if (reduceMotion.matches) return;
+    
+            const count = window.innerWidth < 680 ? 18 : 36;
+            const fragment = document.createDocumentFragment();
+    
+            for (let i = 0; i < count; i++) {
+              const particle = document.createElement("span");
+    
+              particle.className = "particle";
+    
+              particle.style.setProperty(
+                "--x",
+                `${Math.random() * 100}%`
+              );
+    
+              particle.style.setProperty(
+                "--y",
+                `${Math.random() * 100}%`
+              );
+    
+              particle.style.setProperty(
+                "--size",
+                `${Math.random() * 1.8 + .5}px`
+              );
+    
+              particle.style.setProperty(
+                "--duration",
+                `${Math.random() * 20 + 14}s`
+              );
+    
+              particle.style.setProperty(
+                "--delay",
+                `${-Math.random() * 30}s`
+              );
+    
+              fragment.appendChild(particle);
+            }
+    
+            container.appendChild(fragment);
+          }
+    
+          createParticles();
+    
+          /* =====================================
+             03. INTERSECTION OBSERVER
+    
+             Reveal elements when they enter
+             the visible viewport.
+          ===================================== */
+    
+          const revealElements = document.querySelectorAll(".reveal");
+    
+          if ("IntersectionObserver" in window && !reduceMotion.matches) {
+            const revealObserver = new IntersectionObserver(
+              (entries, observer) => {
+                entries.forEach(entry => {
+                  if (!entry.isIntersecting) return;
+    
+                  entry.target.classList.add("is-visible");
+                  observer.unobserve(entry.target);
+                });
+              },
+              {
+                root: null,
+                threshold: .08,
+                rootMargin: "0px 0px -20px 0px"
+              }
+            );
+    
+            revealElements.forEach(element => {
+              revealObserver.observe(element);
+            });
+          } else {
+            revealElements.forEach(element => {
+              element.classList.add("is-visible");
+            });
+          }
+    
+          /* =====================================
+             04. NAVIGATION ACTIVE HIGHLIGHT
+          ===================================== */
+    
+          function setActiveDock(index) {
+            if (!dockItems[index]) return;
+    
+            activeDockIndex = index;
+    
+            dockItems.forEach((item, itemIndex) => {
+              const isActive = index === itemIndex;
+    
+              item.classList.toggle("is-active", isActive);
+    
+              if (isActive) {
+                item.setAttribute("aria-current", "location");
+              } else {
+                item.removeAttribute("aria-current");
+              }
+            });
+    
+            updateDockPosition();
+          }
+    
+          function updateDockPosition() {
+            const item = dockItems[activeDockIndex];
+    
+            if (!item || !dock || !dockHighlight) return;
+    
+            const firstItemRect = dockItems[0].getBoundingClientRect();
+            const activeItemRect = item.getBoundingClientRect();
+    
+            const offset = activeItemRect.left - firstItemRect.left;
+    
+            dockHighlight.style.width = `${activeItemRect.width}px`;
+    
+            dockHighlight.style.transform =
+              `translateX(${offset}px)`;
+          }
+    
+          dockItems.forEach((item, index) => {
+            item.addEventListener("click", () => {
+              setActiveDock(index);
+            });
+          });
+    
+          /* =====================================
+             05. SCROLL SPY
+    
+             The four original dock icons remain.
+             Pricing and FAQ belong to the
+             workflow navigation group.
+          ===================================== */
+    
+          function updateScrollSpy() {
+            const marker = Math.min(
+              window.innerHeight * .35,
+              280
+            );
+    
+            const sections = [
+              { id: "home", dockIndex: 0 },
+              { id: "about", dockIndex: 1 },
+              { id: "workflow", dockIndex: 2 },
+              { id: "pricing", dockIndex: 2 },
+              { id: "faq", dockIndex: 2 },
+              { id: "contact", dockIndex: 3 }
+            ];
+    
+            let currentIndex = 0;
+    
+            sections.forEach(section => {
+              const element = document.getElementById(section.id);
+    
+              if (
+                element &&
+                element.getBoundingClientRect().top <= marker
+              ) {
+                currentIndex = section.dockIndex;
+              }
+            });
+    
+            if (currentIndex !== activeDockIndex) {
+              setActiveDock(currentIndex);
+            }
+          }
+    
+          /* =====================================
+             06. PARALLAX / SCROLL PROGRESS
+    
+             Uses requestAnimationFrame to limit
+             rendering work during scroll.
+          ===================================== */
+    
+          function renderScroll() {
+            const scrollY = Math.max(
+              0,
+              window.scrollY || window.pageYOffset || 0
+            );
+    
+            const totalHeight = Math.max(
+              1,
+              document.documentElement.scrollHeight -
+              window.innerHeight
+            );
+    
+            const progress = Math.min(
+              1,
+              scrollY / totalHeight
+            );
+    
+            progressBar.style.transform =
+              `scaleX(${progress})`;
+    
+            if (!reduceMotion.matches) {
+              const heroHeight = hero.offsetHeight;
+    
+              if (scrollY <= heroHeight * 1.2) {
+                const progressHero = Math.min(
+                  1,
+                  scrollY / heroHeight
+                );
+    
+                heroScene.style.transform = `
+                  translate3d(0, ${scrollY * .24}px, 0)
+                  scale(${1 + progressHero * .07})
+                `;
+    
+                heroCenter.style.transform =
+                  `translate3d(0, ${scrollY * .10}px, 0)`;
+    
+                heroCenter.style.opacity = String(
+                  Math.max(0, 1 - progressHero * 1.15)
+                );
+              }
+    
+              const contactRect =
+                contactSection.getBoundingClientRect();
+    
+              if (
+                contactRect.top < window.innerHeight &&
+                contactRect.bottom > 0
+              ) {
+                const distance =
+                  contactRect.top -
+                  window.innerHeight * .35;
+    
+                const offset = Math.max(
+                  -90,
+                  Math.min(90, distance * -.09)
+                );
+    
+                contactScene.style.transform =
+                  `translate3d(0, ${offset}px, 0) scale(1.04)`;
+              }
+            } else {
+              heroScene.style.transform = "";
+              heroCenter.style.transform = "";
+              heroCenter.style.opacity = "";
+              contactScene.style.transform = "";
+            }
+    
+            updateScrollSpy();
+    
+            scrollScheduled = false;
+          }
+    
+          function requestScrollRender() {
+            if (scrollScheduled) return;
+    
+            scrollScheduled = true;
+    
+            window.requestAnimationFrame(renderScroll);
+          }
+    
+          window.addEventListener(
+            "scroll",
+            requestScrollRender,
+            { passive: true }
+          );
+    
+          window.addEventListener(
+            "resize",
+            () => {
+              updateDockPosition();
+              requestScrollRender();
+            },
+            { passive: true }
+          );
+    
+          /* =====================================
+             07. REDUCED MOTION CHANGE
+          ===================================== */
+    
+          function handleMotionChange() {
+            createParticles();
+    
+            if (reduceMotion.matches) {
+              revealElements.forEach(element => {
+                element.classList.add("is-visible");
+              });
+            }
+    
+            requestScrollRender();
+          }
+    
+          if (typeof reduceMotion.addEventListener === "function") {
+            reduceMotion.addEventListener(
+              "change",
+              handleMotionChange
+            );
+          } else if (typeof reduceMotion.addListener === "function") {
+            reduceMotion.addListener(handleMotionChange);
+          }
+    
+          /* =====================================
+             08. FAQ ACCORDION
+    
+             Only one question is expanded at
+             a time. Native details preserves
+             keyboard access and accessibility.
+          ===================================== */
+    
+          const faqItems = Array.from(
+            document.querySelectorAll(".faq-item")
+          );
+    
+          faqItems.forEach(item => {
+            item.addEventListener("toggle", () => {
+              if (!item.open) return;
+    
+              faqItems.forEach(other => {
+                if (other !== item && other.open) {
+                  other.open = false;
+                }
+              });
+    
+              requestScrollRender();
+            });
+          });
+    
+          /* =====================================
+             09. CONTACT FORM PERSONALIZATION
+          ===================================== */
+    
+          const inquiryType = document.getElementById(
+            "inquiry-type"
+          );
+    
+          const inquiryMessage = document.getElementById(
+            "inquiry-message"
+          );
+    
+          const urlLabel = document.getElementById("url-label");
+          const urlHint = document.getElementById("url-hint");
+    
+          const inquiryLinks = document.querySelectorAll(
+            "[data-inquiry-type]"
+          );
+    
+          function updateInquiryFields() {
+            const type = inquiryType.value;
+    
+            if (type === "company") {
+              urlLabel.textContent =
+                "AIサービス・企業サイトのURL";
+    
+              urlHint.textContent =
+                "プロモーションを希望するサービスのURLをご入力ください。";
+    
+              inquiryMessage.placeholder =
+                "サービス名、プロモーション目的、希望するクリエイター像、ご予算、希望公開時期など";
+            } else if (type === "creator") {
+              urlLabel.textContent =
+                "YouTube・TikTok・XのアカウントURL";
+    
+              urlHint.textContent =
+                "主に活動しているアカウントのURLをご入力ください。";
+    
+              inquiryMessage.placeholder =
+                "活動ジャンル、得意なコンテンツ形式、希望するスポンサー案件、その他のご希望など";
+            } else {
+              urlLabel.textContent =
+                "Webサイト・SNSアカウントURL";
+    
+              urlHint.textContent =
+                "サービスや活動内容がわかるURLをご入力ください。";
+    
+              inquiryMessage.placeholder =
+                "ご相談内容をお聞かせください。";
+            }
+          }
+    
+          inquiryType.addEventListener(
+            "change",
+            updateInquiryFields
+          );
+    
+          inquiryLinks.forEach(link => {
+            link.addEventListener("click", () => {
+              inquiryType.value = link.dataset.inquiryType;
+    
+              updateInquiryFields();
+            });
+          });
+    
+          /* =====================================
+             10. INQUIRY PREVIEW
+    
+             No backend endpoint is configured.
+             This form generates local text only.
+    
+             Before production:
+             - Configure a real submission endpoint.
+             - Add server-side validation.
+             - Add anti-spam/rate limiting.
+             - Publish official privacy information.
+             - Remove preview-only disclaimer only
+               after actual submission is implemented.
+          ===================================== */
+    
+          const inquiryForm = document.getElementById(
+            "inquiry-form"
+          );
+    
+          const formStatus = document.getElementById(
+            "form-status"
+          );
+    
+          const formPreview = document.getElementById(
+            "form-preview"
+          );
+    
+          const previewTextarea = document.getElementById(
+            "inquiry-preview"
+          );
+    
+          const copyInquiry = document.getElementById(
+            "copy-inquiry"
+          );
+    
+          const inquiryTypeNames = {
+            company: "AI企業・スポンサー案件のご相談",
+            creator: "クリエイター・提携のご相談",
+            other: "その他のお問い合わせ"
+          };
+    
+          function cleanText(value) {
+            return String(value || "").trim();
+          }
+    
+          inquiryForm.addEventListener("submit", event => {
+            event.preventDefault();
+    
+            if (!inquiryForm.reportValidity()) {
+              return;
+            }
+    
+            const data = new FormData(inquiryForm);
+    
+            const type = cleanText(data.get("inquiry_type"));
+            const name = cleanText(data.get("name"));
+            const organization = cleanText(data.get("organization"));
+            const email = cleanText(data.get("email"));
+            const website = cleanText(data.get("website"));
+            const message = cleanText(data.get("message"));
+    
+            if (!name || !email || !message) {
+              formStatus.textContent =
+                "必須項目をご入力ください。";
+    
+              return;
+            }
+    
+            if (!Object.hasOwn(inquiryTypeNames, type)) {
+              formStatus.textContent =
+                "ご相談区分を選択してください。";
+    
+              return;
+            }
+    
+            const inquiryText = [
+              "【MATCHCAST お問い合わせ】",
+              "",
+              "■ ご相談区分",
+              inquiryTypeNames[type],
+              "",
+              "■ お名前",
+              name,
+              "",
+              "■ 企業名・活動名",
+              organization || "未入力",
+              "",
+              "■ メールアドレス",
+              email,
+              "",
+              "■ Webサイト・SNSアカウントURL",
+              website || "未入力",
+              "",
+              "■ ご相談内容",
+              message
+            ].join("\n");
+    
+            previewTextarea.value = inquiryText;
+            formPreview.hidden = false;
+    
+            formStatus.textContent =
+              "相談内容を作成しました。まだ外部へ送信されていません。";
+    
+            formPreview.scrollIntoView({
+              behavior: reduceMotion.matches ? "auto" : "smooth",
+              block: "nearest"
+            });
+    
+            requestScrollRender();
+          });
+    
+          copyInquiry.addEventListener("click", async () => {
+            const content = previewTextarea.value;
+    
+            if (!content) return;
+    
+            try {
+              if (
+                !navigator.clipboard ||
+                !navigator.clipboard.writeText
+              ) {
+                throw new Error("Clipboard API unavailable");
+              }
+    
+              await navigator.clipboard.writeText(content);
+    
+              formStatus.textContent =
+                "相談内容をコピーしました。外部への送信は行っていません。";
+            } catch (error) {
+              previewTextarea.focus();
+              previewTextarea.select();
+    
+              try {
+                const success = document.execCommand("copy");
+    
+                if (!success) {
+                  throw new Error("Copy failed");
+                }
+    
+                formStatus.textContent =
+                  "相談内容をコピーしました。外部への送信は行っていません。";
+              } catch (fallbackError) {
+                formStatus.textContent =
+                  "自動コピーが利用できません。選択された文章を手動でコピーしてください。";
+              }
+            }
+          });
+    
+          /* Clear stale preview if inputs change. */
+    
+          inquiryForm.addEventListener("input", event => {
+            if (
+              event.target === previewTextarea ||
+              formPreview.hidden
+            ) {
+              return;
+            }
+    
+            formPreview.hidden = true;
+            previewTextarea.value = "";
+    
+            formStatus.textContent =
+              "入力内容が変更されました。相談内容を再作成してください。";
+          });
+    
+          /* =====================================
+             11. LEGAL DIALOGS
+          ===================================== */
+    
+          const dialogLinks = document.querySelectorAll(
+            "[data-dialog]"
+          );
+    
+          const dialogs = document.querySelectorAll(
+            ".legal-dialog"
+          );
+    
+          let previousBodyOverflow = "";
+          let previousFocusedElement = null;
+    
+          dialogLinks.forEach(link => {
+            link.addEventListener("click", event => {
+              const dialog = document.getElementById(
+                link.dataset.dialog
+              );
+    
+              if (
+                !dialog ||
+                typeof dialog.showModal !== "function"
+              ) {
+                return;
+              }
+    
+              event.preventDefault();
+    
+              if (dialog.open) return;
+    
+              previousFocusedElement = document.activeElement;
+              previousBodyOverflow = document.body.style.overflow;
+    
+              dialog.showModal();
+    
+              document.body.style.overflow = "hidden";
+            });
+          });
+    
+          dialogs.forEach(dialog => {
+            const closeButton = dialog.querySelector(
+              "[data-close-dialog]"
+            );
+    
+            if (closeButton) {
+              closeButton.addEventListener("click", () => {
+                dialog.close();
+              });
+            }
+    
+            dialog.addEventListener("click", event => {
+              if (event.target !== dialog) return;
+    
+              const rect = dialog.getBoundingClientRect();
+    
+              const outside =
+                event.clientX < rect.left ||
+                event.clientX > rect.right ||
+                event.clientY < rect.top ||
+                event.clientY > rect.bottom;
+    
+              if (outside) {
+                dialog.close();
+              }
+            });
+    
+            dialog.addEventListener("close", () => {
+              document.body.style.overflow =
+                previousBodyOverflow;
+    
+              if (
+                previousFocusedElement &&
+                typeof previousFocusedElement.focus === "function"
+              ) {
+                previousFocusedElement.focus({
+                  preventScroll: true
+                });
+              }
+            });
+          });
+    
+          /* =====================================
+             12. FIRST RENDER
+          ===================================== */
+    
+          updateInquiryFields();
+          updateDockPosition();
+          requestScrollRender();
+    
+          window.addEventListener(
+            "load",
+            () => {
+              updateDockPosition();
+              requestScrollRender();
+            },
+            { once: true }
+          );
+    
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => {
+              updateDockPosition();
+              requestScrollRender();
+            });
+          }
+    
+        })();
+      </script>
+    
+    </body>
+    </html>
+    
