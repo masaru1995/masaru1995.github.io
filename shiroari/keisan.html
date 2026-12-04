@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>シロアリ駆除費用の目安計算機｜床面積・工法から試算｜くらしナビ シロアリ駆除ガイド</title>
+<meta name="description" content="シロアリ駆除の費用の目安を試算する計算機。バリア工法はシロアリ110番とダスキンの公式料金の範囲で、ベイト工法はダスキンの公式料金で試算します。">
+<link rel="canonical" href="https://kurashinavi.dpdns.org/shiroari/keisan.html">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "計算機の金額はそのまま見積もりの金額になりますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "なりません。この計算機は、シロアリ110番とダスキンが公式サイトで公開している料金をもとに、当サイトが計算した目安です。実際の料金は被害の状況、施工する範囲、加盟店によって変わり、各社の現地調査による見積もりで決まります。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "バリア工法とベイト工法で、金額の決まり方が違うのはなぜですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "バリア工法は床面積（㎡）で、ベイト工法は建物の外周（m）で料金が決まるためです。バリア工法は薬剤を散布する範囲、ベイト工法はステーションを設置する外周の長さが基準になります。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "シロアリ110番の料金は、どこでも同じですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "公式サイトでは1,320円／㎡（税込）と案内されていますが、対応エリア・加盟店により記載価格や条件では対応できない場合があると注記があります。見積もり時に担当加盟店と料金・保証の内容を確認してください。"
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "くらしナビ シロアリ駆除ガイド",
+   "item": "https://kurashinavi.dpdns.org/shiroari/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "シロアリ駆除費用の目安計算機",
+   "item": "https://kurashinavi.dpdns.org/shiroari/keisan.html"
+  }
+ ]
+}
+</script>
+<style>
+:root {
+--primary: #1e40af;
+--primary-dark: #1e3a8a;
+--primary-light: #dbeafe;
+--bg-body: #f8fafc;
+--bg-card: #ffffff;
+--text-main: #1e293b;
+--text-muted: #475569;
+--border: #e2e8f0;
+--accent: #0d9488;
+--warn-bg: #fff7ed;
+--warn-border: #fdba74;
+}
+* { box-sizing: border-box;}
+body {
+margin: 0; padding: 0;
+font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+line-height: 1.75; color: var(--text-main); background-color: var(--bg-body);
+-webkit-text-size-adjust: 100%;
+}
+a { color: var(--primary-dark); text-decoration: underline;}
+a:hover { color: var(--primary); text-decoration: none;}
+header { background-color: var(--bg-card); border-bottom: 1px solid var(--border); padding: 16px 0;}
+.container { width: 100%; max-width: 900px; margin: 0 auto; padding: 0 16px;}
+.site-title { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--primary-dark);}
+.site-title a { text-decoration: none; color: inherit;}
+.header-nav { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.9rem;}
+.header-nav a { text-decoration: none; color: var(--text-muted); font-weight: 500; padding: 4px 0;}
+.header-nav a:hover { color: var(--primary-dark); text-decoration: underline;}
+.breadcrumb { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;}
+.breadcrumb a { color: var(--text-muted);}
+main {
+background-color: var(--bg-card); margin: 20px auto; padding: 24px 20px;
+border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+@media (min-width: 640px) { main { padding: 36px 40px; margin: 28px auto;}}
+h1 { font-size: 1.5rem; line-height: 1.4; margin-top: 0; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 3px solid var(--primary); color: #0f172a;}
+@media (min-width: 640px) { h1 { font-size: 1.85rem;}}
+h2 { font-size: 1.3rem; line-height: 1.4; margin-top: 40px; margin-bottom: 16px; padding: 10px 14px; background-color: var(--primary-light); border-left: 5px solid var(--primary); border-radius: 0 4px 4px 0; color: #0f172a;}
+h3 { font-size: 1.1rem; line-height: 1.45; margin-top: 28px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--primary-dark);}
+p { margin-top: 0; margin-bottom: 16px;}
+ul, ol { margin-top: 0; margin-bottom: 18px; padding-left: 22px;}
+li { margin-bottom: 8px;}
+.ad-notice { font-size: 0.85rem; color: var(--text-muted); background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; margin-bottom: 20px;}
+.toc { background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 16px 20px; margin: 24px 0;}
+.toc-title { font-weight: 700; margin-bottom: 10px; font-size: 1rem; color: #0f172a;}
+.toc ul { margin-bottom: 0;}
+.two-col { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 20px 0;}
+@media (min-width: 640px) {.two-col { grid-template-columns: 1fr 1fr;}}
+.box-merit { background-color: #f0fdfa; border: 1px solid #99f6e4; border-radius: 6px; padding: 16px;}
+.box-merit h3 { margin-top: 0; color: var(--accent); border-bottom-color: #99f6e4;}
+.box-demerit { background-color: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 6px; padding: 16px;}
+.box-demerit h3 { margin-top: 0; color: #c2410c; border-bottom-color: var(--warn-border);}
+.note-box { background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 16px 18px; margin: 18px 0; font-size: 0.95rem;}
+.note-box-title { font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; display: block;}
+.table-wrap { width: 100%; overflow-x: auto; margin: 20px 0; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 6px;}
+table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 0.94rem; background-color: #ffffff;}
+th, td { padding: 12px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); text-align: left; vertical-align: top;}
+th:last-child, td:last-child { border-right: none;}
+tr:last-child td { border-bottom: none;}
+th { background-color: #f1f5f9; font-weight: 700; color: #0f172a;}
+.btn-link { display: inline-block; background-color: var(--primary); color: #ffffff!important; text-decoration: none!important; padding: 10px 18px; border-radius: 5px; font-weight: 700; font-size: 0.92rem; margin-top: 6px; margin-right: 8px;}
+.btn-link:hover { background-color: var(--primary-dark);}
+.btn-outline { display: inline-block; background-color: #ffffff; color: var(--primary-dark)!important; border: 1px solid var(--primary); text-decoration: none!important; padding: 9px 16px; border-radius: 5px; font-weight: 700; font-size: 0.92rem; margin-top: 6px; margin-right: 8px;}
+.btn-outline:hover { background-color: var(--primary-light);}
+.pr-block { margin: 24px 0; padding: 16px 18px; border: 1px solid #d9e1ec; border-radius: 8px; background: #fbfcfe;}
+.pr-block.pr-label { margin: 0 0 10px; font-size: 0.85em; color: #888;}
+.pr-block p { margin: 0 0 8px;}
+.operator-notice { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-muted);}
+footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color: var(--text-muted);}
+</style>
+</head>
+<body>
+<header>
+<div class="container">
+<p class="site-title"><a href="index.html">くらしナビ シロアリ駆除ガイド</a></p>
+<nav class="header-nav" aria-label="メインナビゲーション">
+<a href="index.html">トップページ</a>
+<a href="souba.html">シロアリ駆除の費用相場</a>
+<a href="gyosha.html">業者の選び方</a>
+<a href="shindan.html">被害の自己診断</a>
+<a href="yobou.html">予防の方法</a>
+<a href="keisan.html">費用の目安計算機</a>
+<a href="jibun-de.html">自分でできる対策</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<p class="breadcrumb"><a href="index.html">くらしナビ シロアリ駆除ガイド</a> ＞ シロアリ駆除費用の目安計算機</p>
+<p class="ad-notice">当サイトはアフィリエイト広告を利用しています。ページ内の表記のあるリンクは広告リンクで、リンク先での申込み等により運営者が報酬を受け取る場合があります。</p>
+<h1>シロアリ駆除費用の目安計算機｜床面積・工法から試算</h1>
+<p>工法と家の大きさを選ぶと、費用の目安を試算します。バリア工法は、シロアリ110番（1,320円／㎡）とダスキン（標準料金1㎡あたり2,475円）が公式サイトで公開している料金の範囲で試算します。ベイト工法は、ダスキンが公式サイトで公開している料金（外周1mあたり初回4,092円、2か月目以降は月132円）で試算します。<strong>表示される金額は公式料金ではなく、当サイトが公開料金をもとに計算した目安であり、実際の見積もり額とは異なります。</strong></p>
+<section>
+<h2>計算機</h2>
+<form class="calc-form" id="calcForm" onsubmit="return false;">
+<p><label for="method">工法</label>
+<select id="method">
+<option value="barrier" selected>バリア工法（薬剤散布）</option>
+<option value="bait">ベイト工法（毒餌）</option>
+<option value="undecided">まだ決めていない</option>
+</select></p>
+<p id="areaWrap"><label for="area">1階床面積（㎡）</label>
+<input type="number" id="area" min="10" max="1000" step="1" value="60" inputmode="numeric"></p>
+<p id="perimeterWrap" style="display:none;"><label for="perimeter">建物外周（m）</label>
+<input type="number" id="perimeter" min="5" max="500" step="1" value="32" inputmode="numeric"></p>
+<p><button type="button" class="calc-btn" id="calcBtn">目安を計算する</button></p>
+</form>
+<div class="result-box" id="result" aria-live="polite"></div>
+<div class="note-box">
+<span class="note-box-title">試算の前提</span>
+バリア工法の基準は、シロアリ110番の公式料金（1,320円／㎡（税込）、66㎡以下は一律88,000円）と、ダスキンのバリア工法の標準料金（1㎡あたり2,475円（税込）、1階床面積50㎡まで一律123,750円）です。ベイト工法の基準は、ダスキンの公式料金（初回は建物外周1mあたり4,092円（税込）、2か月目以降は外周1mあたり月132円（税込））です。ダスキンのバリア工法の単価は、ダスキン公式サイトの表示を2026年11月20日に確認した二次資料に基づきます。被害の範囲や作業内容は考慮していません。
+</div>
+</section>
+<section>
+<h2>見積もりを取るときの使い方</h2>
+<p>この計算機の金額は、見積もりを比べるときの物差しとして使ってください。見積もりが目安より高い場合は、どの作業が多いのか（被害の範囲、補修の有無、保証の内容）を内訳で確認します。逆に極端に安い見積もりは、国民生活センターが注意喚起している格安表示のトラブルもあるため、作業内容が不足していないかを慎重に確認してください。費用の考え方は<a href="souba.html">費用相場</a>、選び方は<a href="gyosha.html">業者の選び方</a>にまとめています。</p>
+</section>
+<section>
+<h2>見積もり・相談の窓口</h2>
+<!-- A8LINK:shiroari-110 -->
+</section>
+<section>
+<h2>よくある質問</h2>
+<h3>計算機の金額はそのまま見積もりの金額になりますか？</h3>
+<p>なりません。この計算機は、シロアリ110番とダスキンが公式サイトで公開している料金をもとに、当サイトが計算した目安です。実際の料金は被害の状況、施工する範囲、加盟店によって変わり、各社の現地調査による見積もりで決まります。</p>
+<h3>バリア工法とベイト工法で、金額の決まり方が違うのはなぜですか？</h3>
+<p>バリア工法は床面積（㎡）で、ベイト工法は建物の外周（m）で料金が決まるためです。バリア工法は薬剤を散布する範囲、ベイト工法はステーションを設置する外周の長さが基準になります。</p>
+<h3>シロアリ110番の料金は、どこでも同じですか？</h3>
+<p>公式サイトでは1,320円／㎡（税込）と案内されていますが、対応エリア・加盟店により記載価格や条件では対応できない場合があると注記があります。見積もり時に担当加盟店と料金・保証の内容を確認してください。</p>
+</section>
+
+<section>
+<h2>出典・公式情報</h2>
+<p>・<a href="https://www.sharing-tech.co.jp/shiroari/" target="_blank" rel="noopener">シロアリ110番 公式サイト</a>（料金・保証・受付時間・利用の流れ・薬剤について、2026年12月3日に確認）<br>
+・<a href="https://www.duskin.jp/terminix/ant/tm000020/" target="_blank" rel="noopener">ダスキン公式「シロアリ駆除サービス（ベイト工法）」</a>（ベイト工法の料金・料金例、2026年12月3日に確認）<br>
+・<a href="https://media-nu-ten.vercel.app/base/content/emzki-dx_kfs" target="_blank" rel="noopener">シロアリ工事の費用・保証（コンクルーBase）</a>（ダスキン バリア工法の標準料金は、ダスキン公式サイトの表示を2026年11月20日に確認した二次資料に基づきます）<br>
+・<a href="https://www.duskin.jp/terminix/column/detail/00019/" target="_blank" rel="noopener">ダスキン公式コラム「シロアリ被害を予防するための点検・対策の方法」</a>（羽アリの見分け方・予防の考え方・バリア工法の5年保証と年1回の無料点検、2026年12月3日に確認）</p>
+</section>
+
+<section>
+<h2>このページについて・免責事項</h2>
+<p>本ページの試算は一般的な目安の提示を目的としたもので、特定の事業者の料金を保証するものではありません。実際の料金と条件は、各社の公式サイトと見積もりでご確認ください。最終更新：2026年12月3日（一次情報の確認日：2026年12月3日）</p>
+</section>
+</main>
+<footer class="container">
+<p>&copy; くらしナビ シロアリ駆除ガイド</p>
+<nav class="kurashinavi-network" aria-label="くらしナビの他のガイド" style="margin:1.5em 0;padding:1em;border-top:1px solid #cbd5e1;font-size:0.9em;line-height:1.9;"><strong>くらしナビの他のガイド：</strong> <a href="https://kurashinavi.dpdns.org/hitori/">一人暮らしの初期費用</a> ｜ <a href="https://kurashinavi.dpdns.org/bousai/">防災・備蓄</a> ｜ <a href="https://kurashinavi.dpdns.org/sougi/">葬儀の費用と手続き</a> ｜ <a href="https://kurashinavi.dpdns.org/furusato/">ふるさと納税</a> ｜ <a href="https://kurashinavi.dpdns.org/shaken/">車検の費用</a> ｜ <a href="https://kurashinavi.dpdns.org/mattress/">マットレスの選び方</a> ｜ <a href="https://kurashinavi.dpdns.org/kashitsuki/">加湿器の選び方</a> ｜ <a href="https://kurashinavi.dpdns.org/kakutei/">確定申告ガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/futon/">布団クリーニングガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/kyutoki/">給湯器ガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/gaiju/">害獣・害虫駆除ガイド</a></nav>
+</footer>
+<script>
+(function(){
+// 基準：公式サイトで公開されている料金（いずれも税込）
+// シロアリ110番：1,320円/㎡、66㎡以下は一律88,000円
+// ダスキン バリア工法：標準料金 1㎡あたり2,475円、1階床面積50㎡まで一律123,750円
+// ダスキン ベイト工法：初回は外周1mあたり4,092円、2か月目以降は外周1mあたり月132円
+var PRICE_110 = 1320;
+var FLAT_110 = 88000;
+var FLAT_110_LIMIT = 66;
+var PRICE_DUSKIN = 2475;
+var FLAT_DUSKIN = 123750;
+var FLAT_DUSKIN_LIMIT = 50;
+var BAIT_FIRST = 4092;
+var BAIT_MONTHLY = 132;
+function yen(n){ return n.toLocaleString('ja-JP') + '円';}
+function barrierRange(area){
+var lo = (area <= FLAT_110_LIMIT)? FLAT_110: PRICE_110 * area;
+var hi = (area <= FLAT_DUSKIN_LIMIT)? FLAT_DUSKIN: PRICE_DUSKIN * area;
+return [lo, hi];
+}
+var methodSel = document.getElementById('method');
+var areaWrap = document.getElementById('areaWrap');
+var perimeterWrap = document.getElementById('perimeterWrap');
+function toggleInputs(){
+var m = methodSel.value;
+areaWrap.style.display = (m === 'bait')? 'none': 'block';
+perimeterWrap.style.display = (m === 'bait')? 'block': 'none';
+}
+methodSel.addEventListener('change', toggleInputs);
+toggleInputs();
+document.getElementById('calcBtn').addEventListener('click', function(){
+var m = methodSel.value;
+var out = '';
+if (m === 'barrier' || m === 'undecided') {
+var area = parseFloat(document.getElementById('area').value) || 0;
+if (area <= 0) {
+document.getElementById('result').innerHTML = '<p>1階床面積を入力してください。</p>';
+return;
+}
+var r = barrierRange(area);
+out += '<h3>試算結果（バリア工法・1階床面積' + area + '㎡）</h3>';
+out += '<div class="table-wrap"><table>';
+out += '<tr><th>範囲</th><th>目安レンジ（税込）</th></tr>';
+out += '<tr><td>目安レンジ</td><td class="result-range">' + yen(r[0]) + '〜' + yen(r[1]) + '</td></tr>';
+out += '</table></div>';
+out += '<p>下限はシロアリ110番の公式料金（1,320円／㎡、66㎡以下は一律88,000円）、上限はダスキンのバリア工法の標準料金（1㎡あたり2,475円、1階床面積50㎡まで一律123,750円）をもとにした試算です。対応エリア・加盟店・現場状況により、記載価格や条件では対応できない場合があります。実際の料金は被害の状況や作業内容で変わります。</p>';
+if (m === 'undecided') {
+out += '<p>ベイト工法の場合は、建物の外周で料金が決まります。ダスキンの公式料金例では、1階床面積60㎡（約18坪）・建物外周約32mの場合、初回130,944円、2か月目以降は4,224円×11か月で、初年度合計177,408円（いずれも税込）です。「ベイト工法」を選んで外周を入力すると、初年度の合計を試算できます。</p>';
+}
+} else {
+var peri = parseFloat(document.getElementById('perimeter').value) || 0;
+if (peri <= 0) {
+document.getElementById('result').innerHTML = '<p>建物外周を入力してください。</p>';
+return;
+}
+var first = BAIT_FIRST * peri;
+var firstYear = first + BAIT_MONTHLY * peri * 11;
+var secondYear = BAIT_MONTHLY * peri * 12;
+out += '<h3>試算結果（ベイト工法・建物外周' + peri + 'm）</h3>';
+out += '<div class="table-wrap"><table>';
+out += '<tr><th>項目</th><th>目安（税込）</th></tr>';
+out += '<tr><td>初回（ステーション設置料＋管理料）</td><td class="result-range">' + yen(first) + '</td></tr>';
+out += '<tr><td>初年度合計（初回＋2か月目以降11か月分）</td><td class="result-range">' + yen(firstYear) + '</td></tr>';
+out += '<tr><td>2年目以降（1年あたり）</td><td class="result-range">' + yen(secondYear) + '</td></tr>';
+out += '</table></div>';
+out += '<p>基準はダスキンの公式料金（初回は外周1mあたり4,092円、2か月目以降は外周1mあたり月132円）です。ダスキンの公式料金例（1階床面積60㎡・外周約32m）では初年度合計177,408円で、この試算と一致します。建物内部にシロアリの生息が確認された場合は別途追加料金が必要になる場合があります。実際の料金は現場の状況で変わります。</p>';
+}
+document.getElementById('result').innerHTML = out;
+});
+})();
+</script>
+</body>
+</html>
