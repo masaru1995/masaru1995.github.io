@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>不用品回収の費用シミュレーター｜品目・搬出条件から目安を計算｜不用品回収の選び方ナビ</title>
+  <meta name="description" content="不用品回収の費用目安を、品目の数量・階段などの搬出条件・即日対応などのオプションから簡易計算できるシミュレーターです。単価は当サイトの相場目安に基づきます。金額は条件で変わる目安です。">
+  <link rel="canonical" href="https://kurashinavi.dpdns.org/fuyouhin/simulator.html">
+  <meta property="og:title" content="不用品回収の費用シミュレーター｜品目・搬出条件から目安を計算">
+  <meta property="og:description" content="不用品回収の費用目安を、品目の数量・階段などの搬出条件・即日対応などのオプションから簡易計算できるシミュレーターです。単価は当サイトの相場目安に基づきます。金額は条件で変わる目安です。">
+  <meta property="og:url" content="https://kurashinavi.dpdns.org/fuyouhin/simulator.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="くらしナビ">
+  <meta name="twitter:card" content="summary">
+  <style>
+    :root {
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-light: #ccfbf1;
+    --bg-body: #f8fafc;
+    --bg-card: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #475569;
+    --border: #e2e8f0;
+    --accent: #d97706;
+    }
+    
+    * {
+    box-sizing: border-box;
+    }
+    
+    body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    line-height: 1.75;
+    color: var(--text-main);
+    background-color: var(--bg-body);
+    -webkit-text-size-adjust: 100%;
+    }
+    
+    a {
+    color: var(--primary-dark);
+    text-decoration: underline;
+    }
+    
+    a:hover {
+    color: var(--primary);
+    text-decoration: none;
+    }
+    
+    header {
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+    }
+    
+    .container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 16px;
+    }
+    
+    .site-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    }
+    
+    .site-title a {
+    text-decoration: none;
+    color: inherit;
+    }
+    
+    .header-nav {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    font-size: 0.9rem;
+    }
+    
+    .header-nav a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    padding: 4px 0;
+    }
+    
+    .header-nav a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+    }
+    
+    main {
+    background-color: var(--bg-card);
+    margin: 20px auto;
+    padding: 24px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    
+    @media (min-width: 640px) {
+    main {
+    padding: 36px 40px;
+    margin: 28px auto;
+    }
+    }
+    
+    h1 {
+    font-size: 1.5rem;
+    line-height: 1.4;
+    margin-top: 0;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 3px solid var(--primary);
+    color: #0f172a;
+    }
+    
+    @media (min-width: 640px) {
+    h1 {
+    font-size: 1.85rem;
+    }
+    }
+    
+    h2 {
+    font-size: 1.3rem;
+    line-height: 1.4;
+    margin-top: 40px;
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    background-color: var(--primary-light);
+    border-left: 5px solid var(--primary);
+    border-radius: 0 4px 4px 0;
+    color: #0f172a;
+    }
+    
+    h3 {
+    font-size: 1.1rem;
+    line-height: 1.45;
+    margin-top: 28px;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    color: var(--primary-dark);
+    }
+    
+    p {
+    margin-top: 0;
+    margin-bottom: 16px;
+    }
+    
+    ul, ol {
+    margin-top: 0;
+    margin-bottom: 18px;
+    padding-left: 22px;
+    }
+    
+    li {
+    margin-bottom: 8px;
+    }
+    
+    .toc {
+    background-color: #f1f5f9;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin: 24px 0;
+    }
+    
+    .toc-title {
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    color: #0f172a;
+    }
+    
+    .toc ul {
+    margin-bottom: 0;
+    }
+    
+    .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    }
+    
+    table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    background-color: #ffffff;
+    }
+    
+    th, td {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+    }
+    
+    th:last-child, td:last-child {
+    border-right: none;
+    }
+    
+    tr:last-child td {
+    border-bottom: none;
+    }
+    
+    th {
+    background-color: #f1f5f9;
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+    }
+    
+    .note-box {
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 18px 0;
+    font-size: 0.94rem;
+    }
+    
+    .note-box-title {
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 6px;
+    display: block;
+    }
+    
+    .card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 20px 0;
+    }
+    
+    @media (min-width: 640px) {
+    .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+    }
+    }
+    
+    .card {
+    background-color: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    }
+    
+    .card h4 {
+    margin: 0 0 8px 0;
+    font-size: 1.05rem;
+    color: var(--primary-dark);
+    }
+    
+    .card p {
+    font-size: 0.92rem;
+    margin-bottom: 10px;
+    }
+    
+    .btn-link {
+    display: inline-block;
+    background-color: var(--primary);
+    color: #ffffff !important;
+    text-decoration: none !important;
+    padding: 10px 18px;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-top: 6px;
+    margin-right: 8px;
+    transition: background-color 0.2s;
+    }
+    
+    .btn-link:hover {
+    background-color: var(--primary-dark);
+    }
+    
+    .btn-outline {
+    display: inline-block;
+    background-color: #ffffff;
+    color: var(--primary-dark) !important;
+    border: 1px solid var(--primary);
+    text-decoration: none !important;
+    padding: 9px 16px;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-top: 6px;
+    margin-right: 8px;
+    }
+    
+    .btn-outline:hover {
+    background-color: var(--primary-light);
+    }
+    
+    .operator-notice {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    }
+    
+    footer {
+    text-align: center;
+    padding: 20px 16px 36px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "不用品回収の費用シミュレーター｜品目・搬出条件から目安を計算", "url": "https://kurashinavi.dpdns.org/fuyouhin/simulator.html", "dateModified": "2026-12-07", "author": {"@type": "Organization", "name": "くらしナビ編集部"}, "publisher": {"@type": "Organization", "name": "くらしナビ"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "不用品回収の相場はいくらですか？", "acceptedAnswer": {"@type": "Answer", "text": "単品回収は小物で2,000〜5,000円程度、大型家具・家電で5,000〜15,000円程度、軽トラック積み放題は10,000〜30,000円程度、2tトラック積み放題は40,000〜90,000円程度が一般的な目安です。品目・量・地域・階数などで変動します。"}}, {"@type": "Question", "name": "軽トラック積み放題の相場はいくらですか？", "acceptedAnswer": {"@type": "Answer", "text": "10,000〜30,000円程度が一般的な目安で、1人暮らしの少量〜中量の処分に向いています。搬出作業が込みかどうか、積める量の上限は業者ごとに異なるため、見積もり時に条件を確認してください。"}}, {"@type": "Question", "name": "自治体の粗大ごみと業者回収では、どちらが安いですか？", "acceptedAnswer": {"@type": "Answer", "text": "料金だけなら自治体の粗大ごみが安く、1点数百円程度が一般的な目安です。ただし指定日・指定場所への排出が原則で、屋内からの搬出は原則行いません。大量処分・即日対応・搬出込みなら業者回収が向いています。"}}, {"@type": "Question", "name": "見積もりは無料ですか？追加料金がかかるのはどんなときですか？", "acceptedAnswer": {"@type": "Answer", "text": "無料で見積もりを行う業者は多いですが、業者ごとに異なるため事前に確認してください。追加料金は、当日の品目の追加、階段作業、駐車料金、家電4品目のリサイクル料金などで発生しやすく、契約前に追加請求の条件を書面で確認することが大切です。"}}, {"@type": "Question", "name": "即日・当日対応だと料金は上がりますか？", "acceptedAnswer": {"@type": "Answer", "text": "数千円〜料金の数割程度の割増がかかる例がある一方、割増なしで対応する業者もあります。一般的な目安として、見積もりの段階で総額を確認してください。"}}]}</script>
+<style>
+#waste-calculator {
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: sans-serif;
+  line-height: 1.7;
+  color: #333;
+  background: #fff;
+}
+
+#waste-calculator * {
+  box-sizing: border-box;
+}
+
+#waste-calculator h2 {
+  margin: 0 0 16px;
+  font-size: 1.5rem;
+}
+
+#waste-calculator fieldset {
+  min-width: 0;
+  margin: 0 0 20px;
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+#waste-calculator legend {
+  padding: 0 6px;
+  font-weight: bold;
+}
+
+#waste-calculator .item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+#waste-calculator .item-row:last-child {
+  border-bottom: none;
+}
+
+#waste-calculator .item-name {
+  flex: 1;
+  min-width: 0;
+}
+
+#waste-calculator .unit-price {
+  display: block;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+#waste-calculator .quantity {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+#waste-calculator input[type="number"] {
+  width: 72px;
+  padding: 8px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  font-size: 16px;
+  text-align: center;
+}
+
+#waste-calculator input[type="radio"],
+#waste-calculator input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+#waste-calculator .choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+#waste-calculator .buttons {
+  display: flex;
+  gap: 12px;
+}
+
+#waste-calculator button {
+  padding: 12px 20px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#waste-calculator .calculate-button {
+  flex: 2;
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #fff;
+  font-weight: bold;
+}
+
+#waste-calculator .reset-button {
+  flex: 1;
+  background: #f5f5f5;
+  color: #333;
+}
+
+#waste-calculator .error {
+  margin-top: 16px;
+  color: #b00020;
+  font-weight: bold;
+}
+
+#waste-calculator .result {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #f8f9fa;
+}
+
+#waste-calculator .result h3 {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+}
+
+#waste-calculator .total {
+  margin: 8px 0;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #0f766e;
+  overflow-wrap: anywhere;
+}
+
+#waste-calculator .range {
+  margin: 8px 0 20px;
+  font-size: 1.15rem;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+#waste-calculator .breakdown {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+}
+
+#waste-calculator .breakdown th,
+#waste-calculator .breakdown td {
+  padding: 8px 4px;
+  border-bottom: 1px solid #ddd;
+  font-size: 0.9rem;
+}
+
+#waste-calculator .breakdown th {
+  text-align: left;
+  font-weight: normal;
+}
+
+#waste-calculator .breakdown td {
+  text-align: right;
+  white-space: nowrap;
+}
+
+#waste-calculator .note {
+  margin: 12px 0 0;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+#waste-calculator [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 480px) {
+  #waste-calculator {
+    margin: 12px auto;
+    padding: 12px;
+  }
+
+  #waste-calculator fieldset {
+    padding: 10px;
+  }
+
+  #waste-calculator .item-row {
+    gap: 8px;
+  }
+
+  #waste-calculator input[type="number"] {
+    width: 60px;
+  }
+
+  #waste-calculator .buttons {
+    flex-direction: column;
+  }
+
+  #waste-calculator .result {
+    padding: 12px;
+  }
+
+  #waste-calculator .total {
+    font-size: 1.8rem;
+  }
+
+  #waste-calculator .range {
+    font-size: 1rem;
+  }
+}
+</style>
+
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="index.html">不用品回収の選び方ナビ</a></p>
+      <nav class="header-nav" aria-label="サイト内ナビゲーション">
+      <a href="index.html">総合ガイド</a>
+      <a href="gyosha.html">業者の選び方</a>
+      <a href="souba.html">料金相場</a>
+      <a href="simulator.html">費用シミュレーター</a>
+      <a href="muryo.html">無料回収の注意点</a>
+      <a href="sokujitsu.html">即日対応</a>
+      <a href="nagare.html">依頼の流れ</a>
+      <a href="toraburu.html">トラブル回避</a>
+      <a href="sodaigomi.html">粗大ごみとの違い</a>
+      <a href="hikkoshi.html">引越し・退去</a>
+      <a href="kataduke.html">部屋の片付け</a>
+      <a href="hinmoku.html">品目別ガイド</a>
+      <a href="about.html">運営者情報</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+<h1>不用品回収の費用シミュレーター｜品目と搬出条件から目安を計算</h1>
+<p>回収してほしい不用品の数量と、階段などの搬出条件、即日対応などのオプションを選ぶと、不用品回収の費用目安をその場で計算できます。単価は当サイトの<a href="souba.html">料金相場</a>ページで整理している一般的な目安に基づいています。</p>
+<section id="waste-calculator" aria-labelledby="wc-title">
+
+  <h2 id="wc-title">不用品回収費用シミュレーター</h2>
+
+  <p>
+    回収してほしい不用品の数量と搬出条件を選択すると、
+    回収費用の目安を簡単に計算できます。
+  </p>
+
+  <form id="wc-form" novalidate>
+
+    <!-- 1. 品目カテゴリ別の数量 -->
+    <fieldset>
+      <legend>1. 回収する不用品の数量</legend>
+
+      <div class="item-row">
+        <label class="item-name" for="wc-small">
+          小物・雑貨類
+          <span class="unit-price">単価目安：2,000円／点</span>
+        </label>
+        <div class="quantity">
+          <input
+            type="number"
+            id="wc-small"
+            name="small"
+            min="0"
+            max="20"
+            step="1"
+            value="0"
+            inputmode="numeric"
+            required
+          >
+          <span>点</span>
+        </div>
+      </div>
+
+      <div class="item-row">
+        <label class="item-name" for="wc-medium">
+          中型家具・家電
+          <span class="unit-price">単価目安：5,000円／点</span>
+        </label>
+        <div class="quantity">
+          <input
+            type="number"
+            id="wc-medium"
+            name="medium"
+            min="0"
+            max="20"
+            step="1"
+            value="0"
+            inputmode="numeric"
+            required
+          >
+          <span>点</span>
+        </div>
+      </div>
+
+      <div class="item-row">
+        <label class="item-name" for="wc-large">
+          大型家具・家電
+          <span class="unit-price">単価目安：10,000円／点</span>
+        </label>
+        <div class="quantity">
+          <input
+            type="number"
+            id="wc-large"
+            name="large"
+            min="0"
+            max="20"
+            step="1"
+            value="0"
+            inputmode="numeric"
+            required
+          >
+          <span>点</span>
+        </div>
+      </div>
+
+      <div class="item-row">
+        <label class="item-name" for="wc-recycle">
+          家電リサイクル法対象品
+          <span class="unit-price">
+            冷蔵庫・洗濯機・テレビ・エアコン
+          </span>
+          <span class="unit-price">
+            単価目安：12,000円／点（リサイクル料金込み）
+          </span>
+        </label>
+        <div class="quantity">
+          <input
+            type="number"
+            id="wc-recycle"
+            name="recycle"
+            min="0"
+            max="20"
+            step="1"
+            value="0"
+            inputmode="numeric"
+            required
+          >
+          <span>点</span>
+        </div>
+      </div>
+
+      <p class="note">
+        ※各カテゴリ0〜20点まで入力できます。
+        家電リサイクル法対象品は、ほかのカテゴリと重複して
+        入力しないでください。
+      </p>
+
+      <p class="note">
+        ※家電リサイクル法対象品の単価は、
+        リサイクル料金を含む回収費用の概算であり、
+        法定のリサイクル料金そのものではありません。
+      </p>
+    </fieldset>
+
+    <!-- 2. 搬出条件 -->
+    <fieldset>
+      <legend>2. 搬出条件</legend>
+
+      <label class="choice">
+        <input
+          type="radio"
+          name="stairs"
+          value="0"
+          checked
+        >
+        <span>エレベーターあり・1階（加算なし）</span>
+      </label>
+
+      <label class="choice">
+        <input
+          type="radio"
+          name="stairs"
+          value="10"
+        >
+        <span>階段2階まで（小計の10%加算）</span>
+      </label>
+
+      <label class="choice">
+        <input
+          type="radio"
+          name="stairs"
+          value="20"
+        >
+        <span>階段3階以上（小計の20%加算）</span>
+      </label>
+    </fieldset>
+
+    <!-- 3. オプション -->
+    <fieldset>
+      <legend>3. オプション</legend>
+
+      <label class="choice">
+        <input
+          type="checkbox"
+          id="wc-same-day"
+          name="sameDay"
+        >
+        <span>即日対応（小計の20%加算）</span>
+      </label>
+
+      <label class="choice">
+        <input
+          type="checkbox"
+          id="wc-disassembly"
+          name="disassembly"
+        >
+        <span>分別・解体作業あり（8,000円加算）</span>
+      </label>
+    </fieldset>
+
+    <p class="note">
+      基本料金：3,000円<br>
+      小計＝基本料金＋品目合計
+    </p>
+
+    <!-- 操作ボタン -->
+    <div class="buttons">
+      <button type="submit" class="calculate-button">
+        費用を計算する
+      </button>
+
+      <button type="reset" class="reset-button">
+        リセット
+      </button>
+    </div>
+
+    <!-- エラーメッセージ -->
+    <p
+      id="wc-error"
+      class="error"
+      role="alert"
+      hidden
+    ></p>
+
+  </form>
+
+  <!-- 計算結果 -->
+  <div
+    id="wc-result"
+    class="result"
+    aria-live="polite"
+    aria-atomic="true"
+    hidden
+  >
+    <h3>不用品回収費用の計算結果</h3>
+
+    <div>合計目安</div>
+    <div id="wc-total" class="total">0円</div>
+
+    <div>費用の目安範囲（±20%）</div>
+    <div id="wc-range" class="range">0円〜0円</div>
+
+    <table class="breakdown" aria-label="回収費用の内訳">
+      <tbody>
+        <tr>
+          <th scope="row">回収品目数</th>
+          <td id="wc-count">0点</td>
+        </tr>
+        <tr>
+          <th scope="row">基本料金</th>
+          <td id="wc-base-cost">0円</td>
+        </tr>
+        <tr>
+          <th scope="row">品目合計</th>
+          <td id="wc-item-cost">0円</td>
+        </tr>
+        <tr>
+          <th scope="row">小計</th>
+          <td id="wc-subtotal">0円</td>
+        </tr>
+        <tr>
+          <th scope="row">階段加算</th>
+          <td id="wc-stairs-cost">0円</td>
+        </tr>
+        <tr>
+          <th scope="row">即日対応加算</th>
+          <td id="wc-same-day-cost">0円</td>
+        </tr>
+        <tr>
+          <th scope="row">分別・解体作業加算</th>
+          <td id="wc-disassembly-cost">0円</td>
+        </tr>
+        <tr>
+          <th scope="row"><strong>合計目安</strong></th>
+          <td><strong id="wc-total-detail">0円</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="note">
+      ※これは目安です。実際の料金は品目の状態・量・地域・業者によって変わります。正確な金額は無料見積もりで確認してください。
+    </p>
+  </div>
+
+</section>
+
+<h2>このシミュレーターの前提</h2>
+<ul>
+<li>単価は品目カテゴリごとの目安です（小物・雑貨類2,000円／中型家具・家電5,000円／大型家具・家電10,000円）。実際の単価は品目の大きさ・状態で変わります。</li>
+<li>基本料金3,000円は、訪問・回収作業の基本料としての一般的な目安です。業者によっては基本料金がかからない場合もあります。</li>
+<li>家電リサイクル法対象品（冷蔵庫・洗濯機・テレビ・エアコン）は、リサイクル料金と収集運搬料金を含む概算として12,000円／点で計算しています。法定のリサイクル料金そのものではありません。</li>
+<li>量が多い場合は、単品計算よりトラック積み放題パックの方が安くなることがあります（軽トラック積み放題で10,000〜30,000円程度、2tトラック積み放題で40,000〜90,000円程度が目安）。パック料金の前提は<a href="souba.html">料金相場</a>をご覧ください。</li>
+<li>結果は目安です。正確な金額は、複数業者の無料見積もりで内訳と総額を比較して確認してください。業者の選び方は<a href="gyosha.html">業者の選び方</a>で解説しています。</li>
+</ul>
+</main>
+<footer>
+    <p><a href="about.html">運営者情報</a>｜<a href="index.html">不用品回収の選び方ナビ</a></p>
+    <p>免責事項：当サイトの情報は、不用品回収サービスを検討するための一般的な参考情報であり、特定の業者・サービスへの勧誘や保証を行うものではありません。掲載する金額は一般的な目安で、品目・量・地域・階数などの条件により変動します。制度・法令は改正される場合があるため、利用の際は自治体・公的機関・各業者の最新情報をご確認ください。</p>
+    <p>&copy; 不用品回収の選び方ナビ</p>
+  </footer>
+<script>
+(function () {
+  'use strict';
+
+  // シミュレーター内に処理対象を限定
+  const root = document.getElementById('waste-calculator');
+  const form = root.querySelector('#wc-form');
+  const error = root.querySelector('#wc-error');
+  const result = root.querySelector('#wc-result');
+
+  // 料金設定：変更する場合は以下の定数を編集
+  const BASE_FEE = 3000;
+  const SAME_DAY_RATE = 20;
+  const DISASSEMBLY_FEE = 8000;
+  const RANGE_RATE = 20;
+  const MAX_QUANTITY = 20;
+
+  const ITEMS = [
+    { id: 'wc-small',  price: 2000 },
+    { id: 'wc-medium', price: 5000 },
+    { id: 'wc-large',  price: 10000 },
+    { id: 'wc-recycle', price: 12000 }
+  ];
+
+  // 金額を3桁区切りの円表記に変換
+  const formatter = new Intl.NumberFormat('ja-JP');
+
+  function yen(amount) {
+    return formatter.format(amount) + '円';
+  }
+
+  function setText(id, text) {
+    root.querySelector('#' + id).textContent = text;
+  }
+
+  // エラー表示
+  function showError(message, input) {
+    result.hidden = true;
+    error.textContent = message;
+    error.hidden = false;
+
+    if (input) {
+      input.setAttribute('aria-invalid', 'true');
+      input.focus();
+    }
+  }
+
+  // エラー解除
+  function clearError() {
+    error.textContent = '';
+    error.hidden = true;
+
+    form.querySelectorAll('[aria-invalid]').forEach(function (input) {
+      input.removeAttribute('aria-invalid');
+    });
+  }
+
+  // 費用計算
+  function calculate(event) {
+    event.preventDefault();
+
+    clearError();
+    result.hidden = true;
+
+    let totalQuantity = 0;
+    let itemCost = 0;
+
+    // 品目ごとの数量チェックと料金集計
+    for (const item of ITEMS) {
+      const input = root.querySelector('#' + item.id);
+      const quantity = input.valueAsNumber;
+
+      // 空欄・小数・負数・上限超過を拒否
+      if (
+        !Number.isInteger(quantity) ||
+        quantity < 0 ||
+        quantity > MAX_QUANTITY
+      ) {
+        showError(
+          '各品目の数量は0〜20の整数で入力してください。',
+          input
+        );
+        return;
+      }
+
+      totalQuantity += quantity;
+      itemCost += quantity * item.price;
+    }
+
+    // 全品目が0の場合は計算しない
+    if (totalQuantity === 0) {
+      showError(
+        '回収する不用品の数量を1点以上入力してください。',
+        root.querySelector('#wc-small')
+      );
+      return;
+    }
+
+    // 小計：基本料金＋品目合計
+    const subtotal = BASE_FEE + itemCost;
+
+    // 階段加算
+    const selectedStairs = form.querySelector(
+      'input[name="stairs"]:checked'
+    );
+
+    const stairsRate = selectedStairs
+      ? Number(selectedStairs.value)
+      : 0;
+
+    const stairsCost = Math.round(
+      subtotal * stairsRate / 100
+    );
+
+    // 即日対応加算
+    const sameDayCost = root.querySelector('#wc-same-day').checked
+      ? Math.round(subtotal * SAME_DAY_RATE / 100)
+      : 0;
+
+    // 分別・解体作業加算
+    const disassemblyCost =
+      root.querySelector('#wc-disassembly').checked
+        ? DISASSEMBLY_FEE
+        : 0;
+
+    // オプション加算合計
+    const optionCost = sameDayCost + disassemblyCost;
+
+    // 合計目安
+    const total = subtotal + stairsCost + optionCost;
+
+    // 合計目安の±20%（1円単位に四捨五入）
+    const minCost = Math.round(
+      total * (100 - RANGE_RATE) / 100
+    );
+
+    const maxCost = Math.round(
+      total * (100 + RANGE_RATE) / 100
+    );
+
+    // 計算結果を表示
+    setText('wc-total', yen(total));
+    setText('wc-range', yen(minCost) + '〜' + yen(maxCost));
+
+    // 内訳を表示
+    setText('wc-count', formatter.format(totalQuantity) + '点');
+    setText('wc-base-cost', yen(BASE_FEE));
+    setText('wc-item-cost', yen(itemCost));
+    setText('wc-subtotal', yen(subtotal));
+    setText('wc-stairs-cost', yen(stairsCost));
+    setText('wc-same-day-cost', yen(sameDayCost));
+    setText('wc-disassembly-cost', yen(disassemblyCost));
+    setText('wc-total-detail', yen(total));
+
+    result.hidden = false;
+  }
+
+  // 計算ボタン
+  form.addEventListener('submit', calculate);
+
+  // 入力変更時は古い計算結果とエラーを非表示
+  function handleInputChange() {
+    clearError();
+    result.hidden = true;
+  }
+
+  form.addEventListener('input', handleInputChange);
+  form.addEventListener('change', handleInputChange);
+
+  // リセットボタン
+  form.addEventListener('reset', function () {
+    clearError();
+    result.hidden = true;
+
+    setText('wc-total', '0円');
+    setText('wc-range', '0円〜0円');
+    setText('wc-count', '0点');
+    setText('wc-base-cost', '0円');
+    setText('wc-item-cost', '0円');
+    setText('wc-subtotal', '0円');
+    setText('wc-stairs-cost', '0円');
+    setText('wc-same-day-cost', '0円');
+    setText('wc-disassembly-cost', '0円');
+    setText('wc-total-detail', '0円');
+  });
+
+})();
+</script>
+
+</body>
+</html>
