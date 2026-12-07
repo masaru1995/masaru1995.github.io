@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ふるさと納税 控除上限額・残り枠シミュレーター｜年収×家族構成から即時確認</title>
-<meta name="description" content="当サイトの早見表（給与収入300万〜800万円・25万円刻み×家族構成3区分）にもとづき、ふるさと納税の控除上限額の目安と寄附済み額を差し引いた今年の残り枠、自己負担2,000円を除く控除対象額目安を即時計算します。">
+<title>ふるさと納税 限度額シミュレーター｜年収・配偶者・扶養・iDeCoから計算式で試算</title>
+<meta name="description" content="給与年収・配偶者の有無・扶養親族の人数・iDeCo掛金・医療費控除を入力すると、給与所得控除から住民税所得割まで一般的な簡易式でたどり、自己負担2,000円で収まる寄付上限の目安を試算します。住宅ローン控除の有無による注意点と、ワンストップ特例・確定申告の条件もあわせて表示します。">
 <link rel="canonical" href="https://kurashinavi.dpdns.org/furusato/simulator/">
-<meta property="og:title" content="ふるさと納税 控除上限額・残り枠シミュレーター｜年収×家族構成から即時確認">
-<meta property="og:description" content="当サイトの早見表（給与収入300万〜800万円・25万円刻み×家族構成3区分）にもとづき、ふるさと納税の控除上限額の目安と寄附済み額を差し引いた今年の残り枠、自己負担2,000円を除く控除対象額目安を即時計算します。">
+<meta property="og:title" content="ふるさと納税 限度額シミュレーター｜年収・配偶者・扶養・iDeCoから計算式で試算">
+<meta property="og:description" content="給与年収・配偶者の有無・扶養親族の人数・iDeCo掛金・医療費控除を入力すると、給与所得控除から住民税所得割まで一般的な簡易式でたどり、自己負担2,000円で収まる寄付上限の目安を試算します。">
 <meta property="og:url" content="https://kurashinavi.dpdns.org/furusato/simulator/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ふるさと納税限度額ナビ">
@@ -16,11 +16,11 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "ふるさと納税 控除上限額・残り枠シミュレーター",
-  "description": "当サイトの早見表（給与収入300万〜800万円・25万円刻み×家族構成3区分）にもとづき、ふるさと納税の控除上限額の目安と寄附済み額を差し引いた今年の残り枠、自己負担2,000円を除く控除対象額目安を即時計算します。",
+  "headline": "ふるさと納税 限度額シミュレーター",
+  "description": "給与年収・配偶者の有無・扶養親族の人数・iDeCo掛金・医療費控除を入力すると、給与所得控除から住民税所得割まで一般的な簡易式でたどり、自己負担2,000円で収まる寄付上限の目安を試算します。",
   "inLanguage": "ja",
   "datePublished": "2026-11-12",
-  "dateModified": "2026-11-29",
+  "dateModified": "2026-12-07",
   "author": {
     "@type": "Organization",
     "name": "ふるさと納税限度額ナビ編集部"
@@ -52,7 +52,7 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "控除上限額・残り枠シミュレーター"
+      "name": "限度額シミュレーター"
     }
   ]
 }
@@ -64,34 +64,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "25万円刻みの間にある給与収入（例：520万円など）を入力した場合、どのように計算されますか？",
+      "name": "このシミュレーターの計算はどこまで正確ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "本シミュレーターでは独自補間による上限超過リスクを防ぐため、25万円刻みの間にある給与収入については直近下位の行（520万円なら500万円の行）の総務省公表値を参照して表示し、その旨の注記を表示する仕様としています。"
+        "text": "一般的な簡易式による目安です。社会保険料は年収の約15%として概算し、住民税の調整控除や税額控除（住宅ローン控除など）は金額に反映していません。また令和7年分・令和8年分の税制改正により、2026年分（令和8年分）は一部の年収帯で実際の限度額がこの目安より低くなる場合があります。正確な限度額は源泉徴収票・住民税決定通知書およびお住まいの自治体でご確認ください。"
       }
     },
     {
       "@type": "Question",
-      "name": "「今年の寄附済み合計額」が上限目安を超えている場合、残り枠はどう表示されますか？",
+      "name": "iDeCoや医療費控除は反映されますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "今年の残り枠は下限を0円（マイナス表示なし）として計算し、目安を上回っている金額を確認できるよう表示します。上限目安を超えた場合の税制上の扱いや確定申告への切り替えについては「限度額を超えたらどうなる？超過時の扱い」をご確認ください。"
+        "text": "はい。入力したiDeCo掛金と医療費控除額を所得控除として差し引いて計算します。医療費控除は、支払った医療費から保険金等を差し引き、さらに10万円（総所得金額等が200万円未満の場合はその5%）を引いた「控除額」を入力してください。住宅ローン控除は金額の効き方が個別の状況で異なるため、有無のチェックのみとし、住民税の枠を先に使う旨の注意を表示します。"
       }
     },
     {
       "@type": "Question",
-      "name": "iDeCo・医療費控除・住宅ローン控除を利用している場合や、個人事業主・年金受給者もそのまま使えますか？",
+      "name": "ワンストップ特例が使える条件は何ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "本シミュレーターが参照する当サイトの早見表は「給与収入のみ・他の控除がない場合」の目安です。他の所得控除・税額控除を併用している場合や、事業所得・公的年金等の雑所得がある場合は実際の控除上限額が異なるため、源泉徴収票・確定申告書控え・住民税決定通知書およびお住まいの自治体窓口でご確認ください。"
+        "text": "寄附先が5自治体以内で、もともと確定申告をする必要のない給与所得者等が対象です。医療費控除を受ける場合や住宅ローン控除の1年目など、確定申告をする場合はワンストップ特例は使えず、確定申告で寄附金控除を申告します。"
       }
     },
     {
       "@type": "Question",
-      "name": "入力した年収や寄附済み額のデータが外部へ送信されることはありますか？",
+      "name": "入力した年収や控除額のデータが外部へ送信されることはありますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "いいえ、入力された数値や家族構成の選択内容はすべてお使いのブラウザ内でのみ計算処理され、外部サーバーへ送信・保存されることはありません。"
+        "text": "いいえ、入力された数値はすべてお使いのブラウザ内でのみ計算処理され、外部サーバーへ送信・保存されることはありません。"
       }
     }
   ]
@@ -101,11 +101,11 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "ふるさと納税 控除上限額・残り枠シミュレーター（令和8年分）",
+  "name": "ふるさと納税 限度額シミュレーター（計算式・簡易試算）",
   "url": "https://kurashinavi.dpdns.org/furusato/simulator/",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Web",
-  "dateModified": "2026-11-29",
+  "dateModified": "2026-12-07",
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}
 }
 </script>
@@ -121,7 +121,7 @@
         <span class="site-brand-title">ふるさと納税限度額ナビ <span class="site-brand-badge">控除上限・手続き特化ガイド</span></span>
         <span class="site-brand-sub">年収・家族構成・各種控除から上限目安と申請期限を整理する情報サイト</span>
       </a>
-      <a class="header-cta" href="../simulator/index.html">残り枠を試算する →</a>
+      <a class="header-cta" href="../simulator/index.html">限度額を試算する →</a>
     </div>
     <nav class="global-nav" aria-label="メインナビゲーション">
       <ul>
@@ -150,16 +150,16 @@
   <nav class="breadcrumb" aria-label="パンくずリスト">
     <ol>
       <li><a href="../index.html">ふるさと納税の限度額トップ</a></li>
-      <li aria-current="page">控除上限額・残り枠シミュレーター</li>
+      <li aria-current="page">限度額シミュレーター</li>
     </ol>
   </nav>
 
   <div class="sim-hero-panel">
     <header class="top">
       <p class="pr-notice-top">※本ページにはプロモーション（#PR）が含まれます。</p>
-      <span class="top-hero-eyebrow">当サイトの早見表ルックアップ方式（独自補間なし）</span>
-      <h1>ふるさと納税 控除上限額・残り枠シミュレーター</h1>
-      <p class="lead">当年の給与収入（額面見込み：300万〜800万円・25万円刻み）と家族構成3区分から、全額控除となる年間上限額の目安と「今年の寄附済み額を差し引いた残り枠（下限0円）」を即座に確認できます。</p>
+      <span class="top-hero-eyebrow">計算式ベースの簡易試算（年収から直接計算）</span>
+      <h1>ふるさと納税 限度額シミュレーター</h1>
+      <p class="lead">給与年収・配偶者の有無・扶養親族の人数・iDeCo掛金・医療費控除を入力すると、給与所得控除から住民税所得割まで一般的な簡易式でたどり、<strong>自己負担2,000円で収まる寄付上限の目安</strong>を試算します。早見表にない年収や、控除を併用している場合の目安確認に使えます。</p>
     </header>
     <div class="sim-hero-banner">
       <img src="../assets/img/docs.webp" alt="電卓と税務確認書類・卓上カレンダーのイラスト" width="800" height="500">
@@ -167,29 +167,102 @@
   </div>
 
   <section class="card" aria-label="シミュレーター本体">
-    <h2>条件を選んで控除上限額の目安・残り枠を計算</h2>
-    <div style="margin-bottom: 14px;">
-      <span style="font-size: 12.5px; font-weight: 800; color: var(--sub); display: block; margin-bottom: 6px;">代表的な確認ケース（ワンクリック入力）：</span>
-      <div class="sim-presets" id="case-presets">
-        <button type="button" class="sim-preset-btn" data-inc="300" data-fam="single_or_dual" data-don="0">Case1：300万円・独身（28,000円）</button>
-        <button type="button" class="sim-preset-btn" data-inc="500" data-fam="single_or_dual" data-don="0">Case2：500万円・独身（58,000円）</button>
-        <button type="button" class="sim-preset-btn" data-inc="500" data-fam="married_single_income" data-don="0">Case3：500万円・夫婦（49,000円）</button>
-        <button type="button" class="sim-preset-btn" data-inc="700" data-fam="dual_with_highschool_child" data-don="0">Case4：700万円・共働き＋高校生1人（86,000円）</button>
-        <button type="button" class="sim-preset-btn" data-inc="800" data-fam="single_or_dual" data-don="0">Case5：800万円・独身（130,000円）</button>
+    <h2>条件を入力して寄付上限の目安を計算</h2>
+    <form id="fsForm" onsubmit="return false;">
+      <div class="sim-fields-grid" role="group" aria-label="限度額シミュレーター入力">
+        <div class="sim-field-box">
+          <label class="lab" for="fsIncome">① 給与年収（額面・見込み）</label>
+          <div class="sim-input-row">
+            <input type="text" inputmode="numeric" id="fsIncome" value="500" placeholder="例：500" aria-label="給与年収（万円）">
+            <span class="sim-input-unit">万円</span>
+          </div>
+          <p class="hint">※手取り額ではなく、税金や社会保険料が引かれる前の額面の年間給与収入（1月1日〜12月31日の見込み）を入力します。給与以外の所得（事業所得・年金など）がある場合は、この簡易試算の対象外です。</p>
+        </div>
+        <div class="sim-field-box">
+          <span class="lab">② 配偶者の有無</span>
+          <div class="radio-list">
+            <label>
+              <input type="radio" name="fsSpouse" value="no" checked>
+              <span>配偶者なし・共働き<span class="radio-sub">配偶者控除の適用がない場合</span></span>
+            </label>
+            <label>
+              <input type="radio" name="fsSpouse" value="yes">
+              <span>配偶者あり（配偶者控除の対象）<span class="radio-sub">配偶者に収入がなく（または少なく）、配偶者控除が適用される場合</span></span>
+            </label>
+          </div>
+          <p class="hint">※配偶者控除は住民税側の金額（33万円）で計算します。配偶者特別控除を受けている場合は金額が段階的に変わるため、この簡易試算では扱いません。</p>
+        </div>
+        <div class="sim-field-box">
+          <label class="lab" for="fsDependents">③ 扶養親族の人数（16歳以上）</label>
+          <div class="sim-input-row">
+            <select id="fsDependents" aria-label="扶養親族の人数">
+              <option value="0" selected>0人</option>
+              <option value="1">1人</option>
+              <option value="2">2人</option>
+              <option value="3">3人</option>
+              <option value="4">4人</option>
+              <option value="5">5人</option>
+            </select>
+            <span class="sim-input-unit">人</span>
+          </div>
+          <p class="hint">※扶養控除の対象になる16歳以上の親族の人数です（16歳未満は扶養控除の対象外）。簡易試算のため、一般扶養として住民税側の金額（1人33万円）で計算します。特定扶養（19〜22歳）・老人扶養は金額が異なるため、目安としてご覧ください。</p>
+        </div>
+        <div class="sim-field-box">
+          <label class="lab" for="fsIdeco">④ iDeCoの年間掛金（任意）</label>
+          <div class="sim-input-row">
+            <input type="text" inputmode="numeric" id="fsIdeco" value="0" placeholder="0" aria-label="iDeCoの年間掛金（円）">
+            <span class="sim-input-unit">円</span>
+          </div>
+          <p class="hint">※iDeCo掛金は全額が所得控除（小規模企業共済等掛金控除）になるため、入力額をそのまま控除として差し引きます。限度額への影響の仕組みは「<a href="../ideco/index.html">iDeCo併用で限度額がどう変わるか</a>」をご覧ください。</p>
+        </div>
+        <div class="sim-field-box">
+          <label class="lab" for="fsMedical">⑤ 医療費控除額（任意）</label>
+          <div class="sim-input-row">
+            <input type="text" inputmode="numeric" id="fsMedical" value="0" placeholder="0" aria-label="医療費控除額（円）">
+            <span class="sim-input-unit">円</span>
+          </div>
+          <p class="hint">※支払った医療費そのものではなく、<strong>控除額</strong>を入力します。控除額＝支払った医療費−保険金等の補てん額−10万円（総所得金額等が200万円未満の場合はその5%）。セルフメディケーション税制との併用はできません。</p>
+        </div>
+        <div class="sim-field-box">
+          <span class="lab">⑥ 住宅ローン控除</span>
+          <div class="radio-list">
+            <label>
+              <input type="checkbox" id="fsLoan">
+              <span>住宅ローン控除（住宅借入金等特別控除）を受けている<span class="radio-sub">金額には反映せず、住民税の枠に関する注意のみ表示します</span></span>
+            </label>
+          </div>
+          <p class="hint">※住宅ローン控除は所得税で引ききれない分が住民税の所得割から控除されるため、ふるさと納税の特例分の枠に影響する場合があります。併用の考え方は「<a href="../jutaku-loan/index.html">住宅ローン控除とふるさと納税の併用</a>」をご覧ください。</p>
+        </div>
+      </div>
+      <p style="margin-top:16px;"><button type="button" id="fsCalc" style="padding:13px 34px;font-size:16px;font-weight:700;cursor:pointer;">限度額の目安を計算する</button></p>
+    </form>
+    <div class="sim-result-wrap" aria-live="polite">
+      <div id="fsError"></div>
+      <div id="fsResult">
+        <div class="sim-snap-note">給与年収などを入力して「限度額の目安を計算する」を押すと、自己負担2,000円で収まる寄付上限の目安と計算の内訳を表示します。</div>
+      </div>
+      <div class="disclaimer">
+        <h3>前提条件・公的確認の必須注記</h3>
+        <ul>
+          <li>※本シミュレーターは<strong>一般的な簡易式による目安</strong>です。計算の流れ：給与所得控除 → 給与所得 → 社会保険料（年収の約15%で概算）・基礎控除（所得税48万円／住民税43万円）・配偶者控除（住民税33万円）・扶養控除（住民税33万円×人数）・iDeCo掛金・医療費控除を差し引き → 住民税所得割（課税所得×10%）→ 限度額 ＝ 住民税所得割×20% ÷（90% − 所得税率×1.021）＋ 2,000円。所得税率は所得税の課税所得から税率表で判定します。算出式の詳細は「<a href="../keisan/index.html">限度額の計算方法と源泉徴収票での確認</a>」をご覧ください。</li>
+          <li>※住民税の調整控除、配当控除などの税額控除、ふるさと納税以外の寄附金控除は反映していません。住宅ローン控除を受けている場合は、実際の上限がこの目安より低くなることがあります。</li>
+          <li>※令和7年分・令和8年分の税制改正により、2026年分（令和8年分）は一部の年収帯で実際の限度額が従来の目安より低くなる場合があります（下記の注意書き参照）。正確な限度額は、源泉徴収票・住民税決定通知書をご確認のうえ、お住まいの自治体にてご確認ください。</li>
+          <li>※個人事業主の方（「<a href="../kojin-jigyo/index.html">個人事業主の限度額の考え方</a>」）、年金受給者の方（「<a href="../nenkin/index.html">年金受給者の限度額の考え方</a>」）は計算条件が異なります。</li>
+        </ul>
+        <p class="privacy">※入力データはお使いの端末（ブラウザ内）でのみ計算され、外部へ送信・保存されることはありません。</p>
       </div>
     </div>
-    <div class="js-furusato-sim" id="standalone-sim" data-base-prefix="../"></div>
   </section>
 
-  <aside class="notice-box" aria-label="早見表のご利用にあたっての注意">
-  <h2>早見表のご利用にあたって</h2>
-  <p>この表は、従来の計算式をベースに従来の税制を前提として作成した目安です（総務省の公式サイトには年収別の早見表はなく、計算式のみが示されています）。</p>
-  <p>令和7年分・令和8年分の税制改正により、2026年分（令和8年分）は一部の年収帯で従来の目安より限度額が低くなる場合があります。正確な限度額は、源泉徴収票をもとに詳細シミュレーションでご確認ください。</p>
+  <aside class="notice-box" aria-label="税制改正に関する注意">
+  <h2>令和8年分の税制改正に関する注意</h2>
+  <p>このシミュレーターの簡易式は従来の税制を前提とした目安です（総務省の公式サイトには年収別の早見表はなく、計算式のみが示されています）。</p>
+  <p>令和7年分・令和8年分の税制改正により、2026年分（令和8年分）は一部の年収帯で実際の限度額が従来の目安より低くなる場合があります。正確な限度額は、源泉徴収票をもとに「<a href="../keisan/index.html">限度額の計算方法と源泉徴収票での確認</a>」でご確認ください。住民税決定通知書がある場合は、このページ下部の詳細計算モードが実額に近くなります。</p>
   </aside>
 
   <section class="card" aria-label="計算根拠となる当サイトの早見表一覧">
-    <h2>参照データ一覧（給与収入300万〜800万円×家族構成3区分）</h2>
-    <p class="note-text" style="margin-bottom: 14px;">※本表は総務省ふるさと納税ポータルサイト公表値に基づく、<strong>給与収入のみ・他の控除（iDeCo・医療費控除・住宅ローン控除等）がない場合の控除上限額の目安</strong>です。表にない中間の年収は補間せず直近下位の行の値を参照します。正確な限度額は源泉徴収票・住民税決定通知書・お住まいの自治体でご確認ください。</p>
+    <h2>早見表との照合（給与収入300万〜800万円×家族構成3区分）</h2>
+    <p class="note-text" style="margin-bottom: 14px;">※本表は総務省ふるさと納税ポータルサイト公表値に基づく、<strong>給与収入のみ・他の控除（iDeCo・医療費控除・住宅ローン控除等）がない場合の控除上限額の目安</strong>です。簡易計算の結果と大きく異なる場合は、源泉徴収票・住民税決定通知書でご確認ください。</p>
     <div class="table-wrap">
       <table class="data-table">
         <thead>
@@ -201,290 +274,185 @@
           </tr>
         </thead>
         <tbody>
-            <tr>
-              <td class="num-col"><strong>300万円</strong>（3,000,000円）</td>
-              <td class="num-col">28,000円</td>
-              <td class="num-col">19,000円</td>
-              <td class="num-col">19,000円</td>
-            </tr>
-            <tr>
-              <td class="num-col"><strong>325万円</strong>（3,250,000円）</td>
-              <td class="num-col">31,000円</td>
-              <td class="num-col">23,000円</td>
-              <td class="num-col">23,000円</td>
-            </tr>
-            <tr>
-              <td class="num-col"><strong>350万円</strong>（3,500,000円）</td>
-              <td class="num-col">34,000円</td>
-              <td class="num-col">26,000円</td>
-              <td class="num-col">26,000円</td>
-            </tr>
-            <tr>
-              <td class="num-col"><strong>375万円</strong>（3,750,000円）</td>
-              <td class="num-col">38,000円</td>
-              <td class="num-col">29,000円</td>
-              <td class="num-col">29,000円</td>
-            </tr>
-            <tr>
-              <td class="num-col"><strong>400万円</strong>（4,000,000円）</td>
-              <td class="num-col">42,000円</td>
-              <td class="num-col">33,000円</td>
-              <td class="num-col">33,000円</td>
-            </tr>
-            <tr>
-              <td class="num-col"><strong>425万円</strong>（4,250,000円）</td>
-              <td class="num-col">45,000円</td>
-              <td class="num-col">37,000円</td>
-              <td class="num-col">37,000円</td>
-            </tr>
-            <tr>
-              <td class="num-col"><strong>450万円</strong>（4,500,000円）</td>
-              <td class="num-col">52,000円</td>
-              <td class="num-col">41,000円</td>
-              <td class="num-col">41,000円</td>
-            </tr>
-            <tr>
-              <td class="num-col"><strong>475万円</strong>（4,750,000円）</td>
-              <td class="num-col">56,000円</td>
-              <td class="num-col">45,000円</td>
-              <td class="num-col">45,000円</td>
-            </tr>
-            <tr>
-              <td class="num-col"><strong>500万円</strong>（5,000,000円）</td>
-              <td class="num-col">61,000円</td>
-              <td class="num-col">49,000円</td>
-              <td class="num-col">49,000円</td>
-            </tr>
-            <tr>
-              <td class="num-col"><strong>525万円</strong>（5,250,000円）</td>
-              <td class="num-col">65,000円</td>
-              <td class="num-col">56,000円</td>
-              <td class="num-col">56,000円</td>
-            </tr>
-            <tr>
-              <td class="num-col"><strong>550万円</strong>（5,500,000円）</td>
-              <td class="num-col">69,000円</td>
-              <td class="num-col">60,000円</td>
-              <td class="num-col">60,000円</td>
-            </tr>
-            <tr>
-              <td class="num-col"><strong>575万円</strong>（5,750,000円）</td>
-              <td class="num-col">73,000円</td>
-              <td class="num-col">64,000円</td>
-              <td class="num-col">64,000円</td>
-            </tr>
-            <tr>
-              <td class="num-col"><strong>600万円</strong>（6,000,000円）</td>
-              <td class="num-col">77,000円</td>
-              <td class="num-col">69,000円</td>
-              <td class="num-col">69,000円</td>
-            </tr>
-            <tr>
-              <td class="num-col"><strong>625万円</strong>（6,250,000円）</td>
-              <td class="num-col">81,000円</td>
-              <td class="num-col">73,000円</td>
-              <td class="num-col">73,000円</td>
-            </tr>
-            <tr>
-              <td class="num-col"><strong>650万円</strong>（6,500,000円）</td>
-              <td class="num-col">97,000円</td>
-              <td class="num-col">77,000円</td>
-              <td class="num-col">77,000円</td>
-            </tr>
-            <tr>
-              <td class="num-col"><strong>675万円</strong>（6,750,000円）</td>
-              <td class="num-col">102,000円</td>
-              <td class="num-col">81,000円</td>
-              <td class="num-col">81,000円</td>
-            </tr>
-            <tr>
-              <td class="num-col"><strong>700万円</strong>（7,000,000円）</td>
-              <td class="num-col">108,000円</td>
-              <td class="num-col">86,000円</td>
-              <td class="num-col">86,000円</td>
-            </tr>
-            <tr>
-              <td class="num-col"><strong>725万円</strong>（7,250,000円）</td>
-              <td class="num-col">113,000円</td>
-              <td class="num-col">104,000円</td>
-              <td class="num-col">104,000円</td>
-            </tr>
-            <tr>
-              <td class="num-col"><strong>750万円</strong>（7,500,000円）</td>
-              <td class="num-col">118,000円</td>
-              <td class="num-col">109,000円</td>
-              <td class="num-col">109,000円</td>
-            </tr>
-            <tr>
-              <td class="num-col"><strong>775万円</strong>（7,750,000円）</td>
-              <td class="num-col">124,000円</td>
-              <td class="num-col">114,000円</td>
-              <td class="num-col">114,000円</td>
-            </tr>
-            <tr>
-              <td class="num-col"><strong>800万円</strong>（8,000,000円）</td>
-              <td class="num-col">129,000円</td>
-              <td class="num-col">120,000円</td>
-              <td class="num-col">120,000円</td>
-            </tr>
+            <tr><td class="num-col"><strong>300万円</strong>（3,000,000円）</td><td class="num-col">28,000円</td><td class="num-col">19,000円</td><td class="num-col">19,000円</td></tr>
+            <tr><td class="num-col"><strong>325万円</strong>（3,250,000円）</td><td class="num-col">31,000円</td><td class="num-col">23,000円</td><td class="num-col">23,000円</td></tr>
+            <tr><td class="num-col"><strong>350万円</strong>（3,500,000円）</td><td class="num-col">34,000円</td><td class="num-col">26,000円</td><td class="num-col">26,000円</td></tr>
+            <tr><td class="num-col"><strong>375万円</strong>（3,750,000円）</td><td class="num-col">38,000円</td><td class="num-col">29,000円</td><td class="num-col">29,000円</td></tr>
+            <tr><td class="num-col"><strong>400万円</strong>（4,000,000円）</td><td class="num-col">42,000円</td><td class="num-col">33,000円</td><td class="num-col">33,000円</td></tr>
+            <tr><td class="num-col"><strong>425万円</strong>（4,250,000円）</td><td class="num-col">45,000円</td><td class="num-col">37,000円</td><td class="num-col">37,000円</td></tr>
+            <tr><td class="num-col"><strong>450万円</strong>（4,500,000円）</td><td class="num-col">52,000円</td><td class="num-col">41,000円</td><td class="num-col">41,000円</td></tr>
+            <tr><td class="num-col"><strong>475万円</strong>（4,750,000円）</td><td class="num-col">56,000円</td><td class="num-col">45,000円</td><td class="num-col">45,000円</td></tr>
+            <tr><td class="num-col"><strong>500万円</strong>（5,000,000円）</td><td class="num-col">61,000円</td><td class="num-col">49,000円</td><td class="num-col">49,000円</td></tr>
+            <tr><td class="num-col"><strong>525万円</strong>（5,250,000円）</td><td class="num-col">65,000円</td><td class="num-col">56,000円</td><td class="num-col">56,000円</td></tr>
+            <tr><td class="num-col"><strong>550万円</strong>（5,500,000円）</td><td class="num-col">69,000円</td><td class="num-col">60,000円</td><td class="num-col">60,000円</td></tr>
+            <tr><td class="num-col"><strong>575万円</strong>（5,750,000円）</td><td class="num-col">73,000円</td><td class="num-col">64,000円</td><td class="num-col">64,000円</td></tr>
+            <tr><td class="num-col"><strong>600万円</strong>（6,000,000円）</td><td class="num-col">77,000円</td><td class="num-col">69,000円</td><td class="num-col">69,000円</td></tr>
+            <tr><td class="num-col"><strong>625万円</strong>（6,250,000円）</td><td class="num-col">81,000円</td><td class="num-col">73,000円</td><td class="num-col">73,000円</td></tr>
+            <tr><td class="num-col"><strong>650万円</strong>（6,500,000円）</td><td class="num-col">97,000円</td><td class="num-col">77,000円</td><td class="num-col">77,000円</td></tr>
+            <tr><td class="num-col"><strong>675万円</strong>（6,750,000円）</td><td class="num-col">102,000円</td><td class="num-col">81,000円</td><td class="num-col">81,000円</td></tr>
+            <tr><td class="num-col"><strong>700万円</strong>（7,000,000円）</td><td class="num-col">108,000円</td><td class="num-col">86,000円</td><td class="num-col">86,000円</td></tr>
+            <tr><td class="num-col"><strong>725万円</strong>（7,250,000円）</td><td class="num-col">113,000円</td><td class="num-col">104,000円</td><td class="num-col">104,000円</td></tr>
+            <tr><td class="num-col"><strong>750万円</strong>（7,500,000円）</td><td class="num-col">118,000円</td><td class="num-col">109,000円</td><td class="num-col">109,000円</td></tr>
+            <tr><td class="num-col"><strong>775万円</strong>（7,750,000円）</td><td class="num-col">124,000円</td><td class="num-col">114,000円</td><td class="num-col">114,000円</td></tr>
+            <tr><td class="num-col"><strong>800万円</strong>（8,000,000円）</td><td class="num-col">129,000円</td><td class="num-col">120,000円</td><td class="num-col">120,000円</td></tr>
         </tbody>
       </table>
     </div>
     <p class="note-text" style="margin-top: 12px;">※給与収入300万円行の参考公表値：「共働き＋子1人（大学生）：15,000円」「夫婦＋子1人（高校生）：11,000円」「共働き＋子2人（大学生と高校生）：7,000円」（他の年収行は個別の課税状況・最新公表資料での確認が必要となるため本表には含めていません）。</p>
   </section>
 
-  <section class="card" aria-label="寄附手続きのご案内">
-    <aside class="pr-box" aria-label="プロモーション案内" style="margin:0;">
-      <div class="pr-box-head"><span class="pr-badge">【#PR】</span>試算した上限目安・残り枠をもとに寄附先を検討する</div><div class="pr-media" style="text-align:center;margin:12px 0;"><a href="https://hb.afl.rakuten.co.jp/ichiba/5996e92b.2651ffec.5996e92c.e80a201e/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ff016918-betsukai%2Fbe018-0054%2F&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoicmlnaHQiLCJjb20iOjEsImNvbXAiOiJkb3duIiwicHJpY2UiOjEsImJvciI6MSwiY29sIjoxLCJiYnRuIjoxLCJwcm9kIjowLCJhbXAiOmZhbHNlfQ%3D%3D" target="_blank" rel="nofollow sponsored noopener"><img src="https://hbb.afl.rakuten.co.jp/hgb/5996e92b.2651ffec.5996e92c.e80a201e/?me_id=1379988&item_id=10003150&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Ff016918-betsukai%2Fcabinet%2Fmail%2F09662556%2F09858643%2Fimgrc0123846875.jpg%3F_ex%3D240x240&s=240x240&t=picttext" alt="" width="240" height="240" style="max-width:100%;height:auto;"></a><p style="margin:6px 0 0;font-size:0.85em;color:#556070;">楽天ふるさと納税の人気返礼品：北海道別海町のホタテ貝柱（寄附金額8,500円〜・2026/11/16時点）</p></div>
-      <p>控除上限額の目安と今年の残り枠を確認したうえで、5,000円・10,000円などの寄附金額帯や発送時期、保存方法を見比べながら計画的に寄附先を確認できます（※当年分対象は12月31日決済完了分まで）。</p>
-      <div class="pr-slot-group">
-        <a class="pr-slot" href="https://hb.afl.rakuten.co.jp/hgc/11e7c15e.43b4d992.11e7c15f.7b1e602a/?pc=https%3A%2F%2Fevent.rakuten.co.jp%2Ffurusato%2F&amp;link_type=text&amp;ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9" target="_blank" rel="nofollow sponsored noopener">楽天ふるさと納税で寄附先を探す</a>
-      </div>
-    </aside>
-  </section>
-
-  <section class="card" aria-label="関連ガイドページ">
-    <h2>算出された上限額（目安）の使い切り方</h2>
-    <p>上限額の目安が分かったら、自己負担2,000円を除いた全額が控除対象になるよう、安全額（上限の9割）の範囲内で返礼品を組み合わせるのが基本です。金額帯ごとの組み立て方の目安を紹介します。</p>
-    <h3>上限額が5万円以上の場合</h3>
-    <p>お米や肉などの返礼品には、複数回に分けて届く「定期便」タイプがあります。定期便を軸に据えると、1回の手続きでまとまった金額を寄附でき、届く間隔も空くため保管場所を圧迫しにくくなります。残りの枠は日用品などで調整します。</p>
-    <h3>上限額まであと3,000円〜5,000円の場合</h3>
-    <p>トイレットペーパーやティッシュなどの日用品、レトルト食品・乾物など賞味期限が長い少額の返礼品で端数を調整すると、上限を超えずに使い切りやすくなります。</p>
-    <p>実際に選べる返礼品の例は「<a href="../henreihin/index.html#sec-2b">返礼品の具体例（米・肉・日用品）</a>」、金額の根拠は「<a href="../hayami/index.html">控除上限額の早見表</a>」で確認できます。寄附の締切は12月31日で、決済方法によって実質的な期限が前倒しになる点に注意してください（詳細は<a href="../december/index.html">12月の駆け込みガイド</a>）。</p>
-    <h2>条件別の詳細ガイド・手続き解説</h2>
-    <div class="hub-grid" data-design-added="true">
-  <a class="hub-card" href="../index.html">
-    <span class="hub-card-tag">総まとめガイド</span>
-    <span class="hub-card-title">ふるさと納税の限度額 総まとめ</span>
-    <span class="hub-card-desc">限度額の仕組み・25万円刻み早見表・計算確認・申請手続きまで一括整理</span>
-  </a>
-  <a class="hub-card" href="../hayami/index.html">
-    <span class="hub-card-tag">早見表・目安確認</span>
-    <span class="hub-card-title">控除上限額の早見表（年収×家族構成）</span>
-    <span class="hub-card-desc">給与収入300万〜800万円×家族3区分の公表早見表と正しい読み方</span>
-  </a>
-  <a class="hub-card" href="../keisan/index.html">
-    <span class="hub-card-tag">算出式・書類照合</span>
-    <span class="hub-card-title">限度額の計算方法と源泉徴収票での確認</span>
-    <span class="hub-card-desc">住民税所得割額ベースの算出式と源泉徴収票・決定通知書の見方</span>
-  </a>
-  <a class="hub-card" href="../nenshu/index.html">
-    <span class="hub-card-tag">年収別・配分設計</span>
-    <span class="hub-card-title">年収別に見る限度額と寄附配分の考え方</span>
-    <span class="hub-card-desc">300万〜800万円帯ごとの特徴と5自治体以内の無理のない寄附配分</span>
-  </a>
-  <a class="hub-card" href="../kojin-jigyo/index.html">
-    <span class="hub-card-tag">属性別：個人事業主</span>
-    <span class="hub-card-title">個人事業主の限度額の考え方</span>
-    <span class="hub-card-desc">売上と事業所得の違い・確認書類3点・確定申告での寄附金控除ルール</span>
-  </a>
-  <a class="hub-card" href="../nenkin/index.html">
-    <span class="hub-card-tag">属性別：年金受給者</span>
-    <span class="hub-card-title">年金受給者の限度額の考え方</span>
-    <span class="hub-card-desc">課税状況の事前確認・公的年金等控除の違い・医療費控除併用時の注意点</span>
-  </a>
-  <a class="hub-card" href="../ideco/index.html">
-    <span class="hub-card-tag">控除併用：iDeCo</span>
-    <span class="hub-card-title">iDeCo併用で限度額がどう変わるか</span>
-    <span class="hub-card-desc">掛金の所得控除で限度額が下がる仕組みと年末調整・確定申告の選び方</span>
-  </a>
-  <a class="hub-card" href="../onestop/index.html">
-    <span class="hub-card-tag">手続き：ワンストップ</span>
-    <span class="hub-card-title">ワンストップ特例の条件・手順・期限</span>
-    <span class="hub-card-desc">5自治体以内のカウント方法・翌年1月10日必着・確定申告での無効化対策</span>
-  </a>
-  <a class="hub-card" href="../kakutei/index.html">
-    <span class="hub-card-tag">手続き：確定申告・超過</span>
-    <span class="hub-card-title">確定申告での控除の受け方と超過分の扱い</span>
-    <span class="hub-card-desc">所得税と住民税の2段階控除・必要書類・限度額超過時に確定申告を選ぶ理由</span>
-  </a>
-  <a class="hub-card" href="../schedule/index.html">
-    <span class="hub-card-tag">期限・スケジュール</span>
-    <span class="hub-card-title">年間スケジュールと締切（12/31・1/10）</span>
-    <span class="hub-card-desc">12月31日決済完了基準・翌年1月10日必着ルール・時期別の分散アクション</span>
-  </a>
-
-  <a class="hub-card" href="../jutaku-loan/index.html">
-    <span class="hub-card-tag">控除併用：住宅ローン</span>
-    <span class="hub-card-title">住宅ローン控除とふるさと納税の併用</span>
-    <span class="hub-card-desc">1年目（確定申告）と2年目以降（ワンストップ可）の手続きと確認点</span>
-  </a>
-  <a class="hub-card" href="../setai/index.html">
-    <span class="hub-card-tag">夫婦・共働き</span>
-    <span class="hub-card-title">共働き・夫婦世帯の限度額の考え方</span>
-    <span class="hub-card-desc">世帯合算できない原則と各自の名義・決済ルール</span>
-  </a>
-  <a class="hub-card" href="../henreihin/index.html">
-    <span class="hub-card-tag">返礼品選び・制度</span>
-    <span class="hub-card-title">返礼品の選び方と総務省基準ルール</span>
-    <span class="hub-card-desc">冷凍容量・発送時期・金額刻みの観点と2025年10月基準</span>
-  </a>
-  <a class="hub-card" href="../december/index.html">
-    <span class="hub-card-tag">年末締切チェック</span>
-    <span class="hub-card-title">12月駆け込み寄附の注意点チェックリスト</span>
-    <span class="hub-card-desc">12/31決済完了基準と翌年1/10ワンストップ必着の段取り</span>
-  </a>
-  <a class="hub-card" href="../gendo-chouka/index.html">
-    <span class="hub-card-tag">超過時の扱い</span>
-    <span class="hub-card-title">限度額を超えたらどうなる？超過時の扱い</span>
-    <span class="hub-card-desc">自己負担が増える仕組みと確定申告で控除範囲を広げる手順</span>
-  </a>
-  <a class="hub-card" href="../miss/index.html">
-    <span class="hub-card-tag">失敗防止</span>
-    <span class="hub-card-title">ふるさと納税でよくある失敗とリカバリー</span>
-    <span class="hub-card-desc">ワンストップ無効化・名義違い・住所変更漏れの対策</span>
-  </a>
+<section class="card" aria-label="寄附手続きのご案内">
+<aside class="pr-box" aria-label="プロモーション案内" style="margin:0;">
+<div class="pr-box-head"><span class="pr-badge"></span>試算した上限目安をもとに寄附先を検討する</div><div class="pr-media" style="text-align:center;margin:12px 0;"><a href="https://hb.afl.rakuten.co.jp/ichiba/5996e92b.2651ffec.5996e92c.e80a201e/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ff016918-betsukai%2Fbe018-0054%2F&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoicmlnaHQiLCJjb20iOjEsImNvbXAiOiJkb3duIiwicHJpY2UiOjEsImJvciI6MSwiY29sIjoxLCJiYnRuIjoxLCJwcm9kIjowLCJhbXAiOmZhbHNlfQ%3D%3D" target="_blank" rel="nofollow sponsored noopener"><img src="https://hbb.afl.rakuten.co.jp/hgb/5996e92b.2651ffec.5996e92c.e80a201e/?me_id=1379988&item_id=10003150&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Ff016918-betsukai%2Fcabinet%2Fmail%2F09662556%2F09858643%2Fimgrc0123846875.jpg%3F_ex%3D240x240&s=240x240&t=picttext" alt="" width="240" height="240" style="max-width:100%;height:auto;"></a><p style="margin:6px 0 0;font-size:0.85em;color:#556070;">楽天ふるさと納税の人気返礼品：北海道別海町のホタテ貝柱（寄附金額8,500円〜・2026/11/16時点）</p></div>
+<p>控除上限額の目安を確認したうえで、5,000円・10,000円などの寄附金額帯や発送時期、保存方法を見比べながら計画的に寄附先を確認できます（※当年分対象は12月31日決済完了分まで）。返礼品そのものの比較の軸は「<a href="../henreihin-hikaku/index.html">返礼品選びで後悔しないための比較の軸</a>」で整理しています。</p>
+<div class="pr-slot-group">
+<a class="pr-slot" href="https://hb.afl.rakuten.co.jp/hgc/11e7c15e.43b4d992.11e7c15f.7b1e602a/?pc=https%3A%2F%2Fevent.rakuten.co.jp%2Ffurusato%2F&amp;link_type=text&amp;ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9" target="_blank" rel="nofollow sponsored noopener">楽天ふるさと納税で寄附先を探す</a>
 </div>
-  </section>
-  <section class="card" id="sec-faq" aria-label="よくある質問（FAQ）" style="margin-top: 22px;">
-    <h2>控除上限額・残り枠シミュレーターに関するよくある質問（FAQ）</h2>
-    <div class="faq-list">
-      <div class="faq-item">
-        <h3>Q1. 25万円刻みの間にある給与収入（例：520万円など）を入力した場合、どのように計算されますか？</h3>
-        <p><strong>A.</strong> 本シミュレーターでは独自補間による上限超過リスクを防ぐため、25万円刻みの間にある給与収入については直近下位の行（520万円なら500万円の行）の総務省公表値を参照して表示し、その旨の注記を表示する仕様としています。</p>
-      </div>
-      <div class="faq-item">
-        <h3>Q2. 「今年の寄附済み合計額」が上限目安を超えている場合、残り枠はどう表示されますか？</h3>
-        <p><strong>A.</strong> 今年の残り枠は下限を0円（マイナス表示なし）として計算し、目安を上回っている金額を確認できるよう表示します。上限目安を超えた場合の税制上の扱いや確定申告への切り替えについては「<a href="../gendo-chouka/index.html">限度額を超えたらどうなる？超過時の扱い</a>」をご確認ください。</p>
-      </div>
-      <div class="faq-item">
-        <h3>Q3. iDeCo・医療費控除・住宅ローン控除を利用している場合や、個人事業主・年金受給者もそのまま使えますか？</h3>
-        <p><strong>A.</strong> 本シミュレーターが参照する当サイトの早見表は「給与収入のみ・他の控除がない場合」の目安です。他の所得控除・税額控除を併用している場合や、事業所得・公的年金等の雑所得がある場合は実際の控除上限額が異なるため、源泉徴収票・確定申告書控え・住民税決定通知書およびお住まいの自治体窓口でご確認ください。</p>
-      </div>
-      <div class="faq-item">
-        <h3>Q4. 入力した年収や寄附済み額のデータが外部へ送信されることはありますか？</h3>
-        <p><strong>A.</strong> いいえ、入力された数値や家族構成の選択内容はすべてお使いのブラウザ内でのみ計算処理され、外部サーバーへ送信・保存されることはありません。</p>
-      </div>
-    </div>
-    <div class="context-link-box">
-      <p class="context-link-title">試算後に確認したい書類照合・控除併用・年末締切ガイド</p>
-      <p>源泉徴収票や住民税決定通知書を使った確認手順は「<a href="../keisan/index.html">限度額の計算方法と源泉徴収票での確認</a>」、iDeCoや住宅ローン控除がある場合の注意点は「<a href="../ideco/index.html">iDeCo併用で限度額がどう変わるか</a>」および「<a href="../jutaku-loan/index.html">住宅ローン控除とふるさと納税の併用</a>」で解説しています。</p>
-    </div>
-  </section>
+</aside>
+</section>
 
-  <section class="faq-section" aria-label="よくある質問">
-  <h2>よくある質問</h2>
-  <dl>
-  <div class="faq-item">
-  <dt>2026年分の限度額は去年までと変わりますか？</dt>
-  <dd>
-  <p>はい、年収帯によっては変わります。令和7年分・令和8年分の税制改正（所得税の基礎控除の引き上げなど）により、2026年分（令和8年分）の限度額は、独身では年収450万円から525万円の帯で従来の目安より3,000円から4,000円ほど低くなります（例：年収500万円・独身では61,000円から58,000円）。夫婦世帯では525万円から575万円の帯で同じくらい下がり、独身の年収650万円では所得税率の境界がずれる影響で11,000円低くなります。</p>
-  <p>なお、年収300万円から425万円の帯ではほぼ変わりません（一部で1,000円程度の増減があります）。当サイトの早見表は、この改正を反映して再計算した令和8年分の試算値です。</p>
-  </dd>
-  </div>
-  <div class="faq-item">
-  <dt>早見表の金額まで寄付すれば自己負担2,000円に収まりますか？</dt>
-  <dd>
-  <p>必ずしも収まるとは限りません。一般に流通している早見表は従来の税制を前提とした目安であり、総務省の公式サイトにも計算式のみが示されています。</p>
-  <p>2026年分（令和8年分）は税制改正の影響で従来の目安より限度額が低くなる場合があるため、正確な限度額は源泉徴収票をもとに詳細シミュレーションでご確認ください。</p>
-  </dd>
-  </div>
-  </dl>
-  </section>
+<section class="card" aria-label="関連ガイドページ">
+<h2>算出された上限額（目安）の使い切り方</h2>
+<p>上限額の目安が分かったら、自己負担2,000円を除いた全額が控除対象になるよう、安全額（上限の9割）の範囲内で返礼品を組み合わせるのが基本です。金額帯ごとの組み立て方の目安を紹介します。</p>
+<h3>上限額が5万円以上の場合</h3>
+<p>お米や肉などの返礼品には、複数回に分けて届く「定期便」タイプがあります。定期便を軸に据えると、1回の手続きでまとまった金額を寄附でき、届く間隔も空くため保管場所を圧迫しにくくなります。残りの枠は日用品などで調整します。</p>
+<h3>上限額まであと3,000円〜5,000円の場合</h3>
+<p>トイレットペーパーやティッシュなどの日用品、レトルト食品・乾物など賞味期限が長い少額の返礼品で端数を調整すると、上限を超えずに使い切りやすくなります。</p>
+<p>実際に選べる返礼品の例は「<a href="../henreihin/index.html#sec-2b">返礼品の具体例（米・肉・日用品）</a>」、比較の観点は「<a href="../henreihin-hikaku/index.html">返礼品選びで後悔しないための比較の軸</a>」、金額の根拠は「<a href="../hayami/index.html">控除上限額の早見表</a>」で確認できます。寄附の締切は12月31日で、決済方法によって実質的な期限が前倒しになる点に注意してください（詳細は<a href="../december/index.html">12月の駆け込みガイド</a>）。</p>
+<h2>条件別の詳細ガイド・手続き解説</h2>
+<div class="hub-grid" data-design-added="true">
+<a class="hub-card" href="../index.html">
+<span class="hub-card-tag">総まとめガイド</span>
+<span class="hub-card-title">ふるさと納税の限度額 総まとめ</span>
+<span class="hub-card-desc">限度額の仕組み・25万円刻み早見表・計算確認・申請手続きまで一括整理</span>
+</a>
+<a class="hub-card" href="../hayami/index.html">
+<span class="hub-card-tag">早見表・目安確認</span>
+<span class="hub-card-title">控除上限額の早見表（年収×家族構成）</span>
+<span class="hub-card-desc">給与収入300万〜800万円×家族3区分の公表早見表と正しい読み方</span>
+</a>
+<a class="hub-card" href="../keisan/index.html">
+<span class="hub-card-tag">算出式・書類照合</span>
+<span class="hub-card-title">限度額の計算方法と源泉徴収票での確認</span>
+<span class="hub-card-desc">住民税所得割額ベースの算出式と源泉徴収票・決定通知書の見方</span>
+</a>
+<a class="hub-card" href="../nenshu/index.html">
+<span class="hub-card-tag">年収別・配分設計</span>
+<span class="hub-card-title">年収別に見る限度額と寄附配分の考え方</span>
+<span class="hub-card-desc">300万〜800万円帯ごとの特徴と5自治体以内の無理のない寄附配分</span>
+</a>
+<a class="hub-card" href="../kojin-jigyo/index.html">
+<span class="hub-card-tag">属性別：個人事業主</span>
+<span class="hub-card-title">個人事業主の限度額の考え方</span>
+<span class="hub-card-desc">売上と事業所得の違い・確認書類3点・確定申告での寄附金控除ルール</span>
+</a>
+<a class="hub-card" href="../nenkin/index.html">
+<span class="hub-card-tag">属性別：年金受給者</span>
+<span class="hub-card-title">年金受給者の限度額の考え方</span>
+<span class="hub-card-desc">課税状況の事前確認・公的年金等控除の違い・医療費控除併用時の注意点</span>
+</a>
+<a class="hub-card" href="../ideco/index.html">
+<span class="hub-card-tag">控除併用：iDeCo</span>
+<span class="hub-card-title">iDeCo併用で限度額がどう変わるか</span>
+<span class="hub-card-desc">掛金の所得控除で限度額が下がる仕組みと年末調整・確定申告の選び方</span>
+</a>
+<a class="hub-card" href="../onestop/index.html">
+<span class="hub-card-tag">手続き：ワンストップ</span>
+<span class="hub-card-title">ワンストップ特例の条件・手順・期限</span>
+<span class="hub-card-desc">5自治体以内のカウント方法・翌年1月10日必着・確定申告での無効化対策</span>
+</a>
+<a class="hub-card" href="../kakutei/index.html">
+<span class="hub-card-tag">手続き：確定申告・超過</span>
+<span class="hub-card-title">確定申告での控除の受け方と超過分の扱い</span>
+<span class="hub-card-desc">所得税と住民税の2段階控除・必要書類・限度額超過時に確定申告を選ぶ理由</span>
+</a>
+<a class="hub-card" href="../schedule/index.html">
+<span class="hub-card-tag">期限・スケジュール</span>
+<span class="hub-card-title">年間スケジュールと締切（12/31・1/10）</span>
+<span class="hub-card-desc">12月31日決済完了基準・翌年1月10日必着ルール・時期別の分散アクション</span>
+</a>
+
+<a class="hub-card" href="../jutaku-loan/index.html">
+<span class="hub-card-tag">控除併用：住宅ローン</span>
+<span class="hub-card-title">住宅ローン控除とふるさと納税の併用</span>
+<span class="hub-card-desc">1年目（確定申告）と2年目以降（ワンストップ可）の手続きと確認点</span>
+</a>
+<a class="hub-card" href="../setai/index.html">
+<span class="hub-card-tag">夫婦・共働き</span>
+<span class="hub-card-title">共働き・夫婦世帯の限度額の考え方</span>
+<span class="hub-card-desc">世帯合算できない原則と各自の名義・決済ルール</span>
+</a>
+<a class="hub-card" href="../henreihin/index.html">
+<span class="hub-card-tag">返礼品選び・制度</span>
+<span class="hub-card-title">返礼品の選び方と総務省基準ルール</span>
+<span class="hub-card-desc">冷凍容量・発送時期・金額刻みの観点と2025年10月基準</span>
+</a>
+<a class="hub-card" href="../december/index.html">
+<span class="hub-card-tag">年末締切チェック</span>
+<span class="hub-card-title">12月駆け込み寄附の注意点チェックリスト</span>
+<span class="hub-card-desc">12/31決済完了基準と翌年1/10ワンストップ必着の段取り</span>
+</a>
+<a class="hub-card" href="../gendo-chouka/index.html">
+<span class="hub-card-tag">超過時の扱い</span>
+<span class="hub-card-title">限度額を超えたらどうなる？超過時の扱い</span>
+<span class="hub-card-desc">自己負担が増える仕組みと確定申告で控除範囲を広げる手順</span>
+</a>
+<a class="hub-card" href="../miss/index.html">
+<span class="hub-card-tag">失敗防止</span>
+<span class="hub-card-title">ふるさと納税でよくある失敗とリカバリー</span>
+<span class="hub-card-desc">ワンストップ無効化・名義違い・住所変更漏れの対策</span>
+</a>
+</div>
+</section>
+<section class="card" id="sec-faq" aria-label="よくある質問（FAQ）" style="margin-top: 22px;">
+<h2>限度額シミュレーターに関するよくある質問（FAQ）</h2>
+<div class="faq-list">
+<div class="faq-item">
+<h3>Q1. このシミュレーターの計算はどこまで正確ですか？</h3>
+<p><strong>A.</strong> 一般的な簡易式による目安です。社会保険料は年収の約15%として概算し、住民税の調整控除や税額控除（住宅ローン控除など）は金額に反映していません。また令和7年分・令和8年分の税制改正により、2026年分（令和8年分）は一部の年収帯で実際の限度額がこの目安より低くなる場合があります。正確な限度額は源泉徴収票・住民税決定通知書およびお住まいの自治体でご確認ください。算出式の詳細は「<a href="../keisan/index.html">限度額の計算方法と源泉徴収票での確認</a>」をご覧ください。</p>
+</div>
+<div class="faq-item">
+<h3>Q2. iDeCoや医療費控除は反映されますか？</h3>
+<p><strong>A.</strong> はい。入力したiDeCo掛金と医療費控除額を所得控除として差し引いて計算します。医療費控除は、支払った医療費から保険金等を差し引き、さらに10万円（総所得金額等が200万円未満の場合はその5%）を引いた「控除額」を入力してください。住宅ローン控除は金額の効き方が個別の状況で異なるため、有無のチェックのみとし、住民税の枠を先に使う旨の注意を表示します（「<a href="../ideco/index.html">iDeCo併用で限度額がどう変わるか</a>」「<a href="../jutaku-loan/index.html">住宅ローン控除とふるさと納税の併用</a>」も参照）。</p>
+</div>
+<div class="faq-item">
+<h3>Q3. ワンストップ特例が使える条件は何ですか？</h3>
+<p><strong>A.</strong> 寄附先が5自治体以内で、もともと確定申告をする必要のない給与所得者等が対象です。医療費控除を受ける場合や住宅ローン控除の1年目など、確定申告をする場合はワンストップ特例は使えず、確定申告で寄附金控除を申告します。条件と期限は「<a href="../onestop/index.html">ワンストップ特例の条件・手順・期限</a>」、確定申告の手順は「<a href="../kakutei/index.html">確定申告での控除の受け方と超過分の扱い</a>」をご覧ください。</p>
+</div>
+<div class="faq-item">
+<h3>Q4. 入力した年収や控除額のデータが外部へ送信されることはありますか？</h3>
+<p><strong>A.</strong> いいえ、入力された数値はすべてお使いのブラウザ内でのみ計算処理され、外部サーバーへ送信・保存されることはありません。</p>
+</div>
+</div>
+<div class="context-link-box">
+<p class="context-link-title">試算後に確認したい書類照合・控除併用・年末締切ガイド</p>
+<p>源泉徴収票や住民税決定通知書を使った確認手順は「<a href="../keisan/index.html">限度額の計算方法と源泉徴収票での確認</a>」、iDeCoや住宅ローン控除がある場合の注意点は「<a href="../ideco/index.html">iDeCo併用で限度額がどう変わるか</a>」および「<a href="../jutaku-loan/index.html">住宅ローン控除とふるさと納税の併用</a>」で解説しています。</p>
+</div>
+</section>
+
+<section class="faq-section" aria-label="よくある質問">
+<h2>よくある質問</h2>
+<dl>
+<div class="faq-item">
+<dt>2026年分の限度額は去年までと変わりますか？</dt>
+<dd>
+<p>はい、年収帯によっては変わります。令和7年分・令和8年分の税制改正（所得税の基礎控除の引き上げなど）により、2026年分（令和8年分）の限度額は、独身では年収450万円から525万円の帯で従来の目安より3,000円から4,000円ほど低くなります（例：年収500万円・独身では61,000円から58,000円）。夫婦世帯では525万円から575万円の帯で同じくらい下がり、独身の年収650万円では所得税率の境界がずれる影響で11,000円低くなります。</p>
+<p>なお、年収300万円から425万円の帯ではほぼ変わりません（一部で1,000円程度の増減があります）。当サイトの早見表は、この改正を反映して再計算した令和8年分の試算値です。</p>
+</dd>
+</div>
+<div class="faq-item">
+<dt>早見表の金額まで寄付すれば自己負担2,000円に収まりますか？</dt>
+<dd>
+<p>必ずしも収まるとは限りません。一般に流通している早見表は従来の税制を前提とした目安であり、総務省の公式サイトにも計算式のみが示されています。</p>
+<p>2026年分（令和8年分）は税制改正の影響で従来の目安より限度額が低くなる場合があるため、正確な限度額は源泉徴収票をもとに詳細シミュレーションでご確認ください。</p>
+</dd>
+</div>
+</dl>
+</section>
 
 <section class="card" aria-label="詳細計算モード">
 <h2>詳細計算モード｜住民税決定通知書の「所得割額」から上限を計算</h2>
-<p>上の簡易シミュレーターは年収と家族構成からの目安です。手元に<strong>住民税決定通知書</strong>（特別徴収税額の決定通知書）がある場合は、そこに印字された<strong>所得割額（税額控除前）</strong>を使うと、家族構成や各種控除をすでに反映した、より実額に近い上限を計算できます。所得割額の通知書での確認場所は<a href="../keisan/">限度額の計算方法のページ</a>で図解しています。</p>
+<p>上の簡易シミュレーターは年収と家族構成・各種控除からの目安です。手元に<strong>住民税決定通知書</strong>（特別徴収税額の決定通知書）がある場合は、そこに印字された<strong>所得割額（税額控除前）</strong>を使うと、家族構成や各種控除をすでに反映した、より実額に近い上限を計算できます。所得割額の通知書での確認場所は<a href="../keisan/">限度額の計算方法のページ</a>で図解しています。</p>
 <form id="dmForm" onsubmit="return false;">
 <p><label for="dmShodoku">住民税所得割額（円）<br><input type="number" id="dmShodoku" min="0" step="100" value="287000" inputmode="numeric" style="width:100%;max-width:320px;padding:10px;font-size:16px;"></label></p>
 <p><label for="dmKazei">所得税の課税所得（円）<br><input type="number" id="dmKazei" min="0" step="1000" value="3000000" inputmode="numeric" style="width:100%;max-width:320px;padding:10px;font-size:16px;"></label><br><small>源泉徴収票の「給与所得控除後の金額」から「所得控除の額の合計額」を差し引いた金額です。所得税の限界税率の判定に使います。</small></p>
@@ -492,123 +460,177 @@
 <p><button type="button" id="dmCalc" style="padding:12px 28px;font-size:16px;cursor:pointer;">詳細計算する</button></p>
 </form>
 <div id="dmResult" aria-live="polite"></div>
-<p><small>計算式：控除上限額 ＝ 住民税所得割額 × 20％ ÷（90％ − 所得税率 × 1.021）＋ 5,000円（総務省が示す控除の仕組みに基づく）。計算例：所得割額287,000円・所得税率10％ → 約76,900円となり、総務省の目安（年収600万円・独身で77,000円）とほぼ一致します。住宅ローン控除や医療費控除などの状況によって実際の上限は前後するため、最終確認はお住まいの市区町村への問い合わせが確実です。</small></p>
+<p><small>計算式：控除上限額 ＝ 住民税所得割額 × 20％ ÷（90％ − 所得税率 × 1.021）＋ 2,000円（総務省が示す控除の仕組みに基づく）。計算例：所得割額287,000円・所得税率10％ → 約73,900円。所得割額が約30万円・税率10％では約77,200円となり、総務省の目安（年収600万円・独身で77,000円）とほぼ一致します。住宅ローン控除や医療費控除などの状況によって実際の上限は前後するため、最終確認はお住まいの市区町村への問い合わせが確実です。</small></p>
 </section>
 </main>
 
 <footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-grid">
-      <div>
-        <p class="footer-brand-title">ふるさと納税限度額ナビ</p>
-        <p class="footer-brand-desc">総務省ふるさと納税ポータルサイト等の公表基準にもとづき、控除上限額（限度額）の早見表・算出式・属性別の注意点・ワンストップ特例および確定申告の手続きを客観的に整理する特化情報サイトです。掲載数値は一般的な目安であり、正確な控除限度額は源泉徴収票・住民税決定通知書・お住まいの自治体にてご確認ください。</p>
-      </div>
-      <div class="footer-col">
-        <h3>コンテンツ一覧</h3>
-        <ul>
-          <li><a href="../index.html">ふるさと納税の限度額 総まとめ</a></li>
-          <li><a href="../simulator/index.html" aria-current="page">控除上限額・残り枠シミュレーター</a></li>
-          <li><a href="../hayami/index.html">控除上限額の早見表（年収×家族構成）</a></li>
-          <li><a href="../keisan/index.html">限度額の計算方法と源泉徴収票での確認</a></li>
-          <li><a href="../nenshu/index.html">年収別に見る限度額と寄附配分の考え方</a></li>
-          <li><a href="../jutaku-loan/index.html">住宅ローン控除とふるさと納税の併用</a></li>
-          <li><a href="../ideco/index.html">iDeCo併用で限度額がどう変わるか</a></li>
-          <li><a href="../setai/index.html">共働き・夫婦世帯の限度額の考え方</a></li>
-          <li><a href="../kojin-jigyo/index.html">個人事業主の限度額の考え方</a></li>
-          <li><a href="../nenkin/index.html">年金受給者の限度額の考え方</a></li>
-          <li><a href="../onestop/index.html">ワンストップ特例の条件・手順・期限</a></li>
-          <li><a href="../kakutei/index.html">確定申告での控除の受け方と超過分の扱い</a></li>
-          <li><a href="../gendo-chouka/index.html">限度額を超えたらどうなる？超過時の扱い</a></li>
-          <li><a href="../henreihin/index.html">返礼品の選び方と総務省基準ルール</a></li>
-          <li><a href="../schedule/index.html">年間スケジュールと締切（12/31・1/10）</a></li>
-          <li><a href="../december/index.html">12月駆け込み寄附の注意点チェックリスト</a></li>
-          <li><a href="../miss/index.html">ふるさと納税でよくある失敗とリカバリー</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h3>サイト情報・運営ポリシー</h3>
-        <ul>
-          <li><a href="../about/index.html">運営者情報・編集部体制・制作ポリシー</a></li>
-          <li><a href="../policy/verification/index.html">数値算出基準・出典確認フロー</a></li>
-          <li><a href="../policy/advertising/index.html">広告掲載ポリシー（#PR表記方針）</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026 ふるさと納税限度額ナビ編集部</p>
-      <p>※当サイトの記事にはプロモーション（#PR）が含まれます。</p>
-    </div>
-  </div>
+<div class="footer-inner">
+<div class="footer-grid">
+<div>
+<p class="footer-brand-title">ふるさと納税限度額ナビ</p>
+<p class="footer-brand-desc">総務省ふるさと納税ポータルサイト等の公表基準にもとづき、控除上限額（限度額）の早見表・算出式・属性別の注意点・ワンストップ特例および確定申告の手続きを客観的に整理する特化情報サイトです。掲載数値は一般的な目安であり、正確な控除限度額は源泉徴収票・住民税決定通知書・お住まいの自治体にてご確認ください。</p>
+</div>
+<div class="footer-col">
+<h3>コンテンツ一覧</h3>
+<ul>
+<li><a href="../index.html">ふるさと納税の限度額 総まとめ</a></li>
+<li><a href="../simulator/index.html" aria-current="page">限度額シミュレーター</a></li>
+<li><a href="../hayami/index.html">控除上限額の早見表（年収×家族構成）</a></li>
+<li><a href="../keisan/index.html">限度額の計算方法と源泉徴収票での確認</a></li>
+<li><a href="../nenshu/index.html">年収別に見る限度額と寄附配分の考え方</a></li>
+<li><a href="../jutaku-loan/index.html">住宅ローン控除とふるさと納税の併用</a></li>
+<li><a href="../ideco/index.html">iDeCo併用で限度額がどう変わるか</a></li>
+<li><a href="../setai/index.html">共働き・夫婦世帯の限度額の考え方</a></li>
+<li><a href="../kojin-jigyo/index.html">個人事業主の限度額の考え方</a></li>
+<li><a href="../nenkin/index.html">年金受給者の限度額の考え方</a></li>
+<li><a href="../onestop/index.html">ワンストップ特例の条件・手順・期限</a></li>
+<li><a href="../kakutei/index.html">確定申告での控除の受け方と超過分の扱い</a></li>
+<li><a href="../gendo-chouka/index.html">限度額を超えたらどうなる？超過時の扱い</a></li>
+<li><a href="../henreihin/index.html">返礼品の選び方と総務省基準ルール</a></li>
+<li><a href="../schedule/index.html">年間スケジュールと締切（12/31・1/10）</a></li>
+<li><a href="../december/index.html">12月駆け込み寄附の注意点チェックリスト</a></li>
+<li><a href="../miss/index.html">ふるさと納税でよくある失敗とリカバリー</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h3>サイト情報・運営ポリシー</h3>
+<ul>
+<li><a href="../about/index.html">運営者情報・編集部体制・制作ポリシー</a></li>
+<li><a href="../policy/verification/index.html">数値算出基準・出典確認フロー</a></li>
+<li><a href="../policy/advertising/index.html">広告掲載ポリシー（#PR表記方針）</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>&copy; 2026 ふるさと納税限度額ナビ編集部</p>
+<p>※当サイトの記事にはプロモーション（#PR）が含まれます。</p>
+</div>
+</div>
 <nav class="kurashinavi-network" aria-label="くらしナビの他のガイド" style="margin:1.5em 0;padding:1em;border-top:1px solid #cbd5e1;font-size:0.9em;line-height:1.9;"><strong>くらしナビの他のガイド：</strong> <a href="https://kurashinavi.dpdns.org/hitori/">一人暮らしの初期費用</a> ｜ <a href="https://kurashinavi.dpdns.org/sougi/">葬儀の費用と手続き</a> ｜ <a href="https://kurashinavi.dpdns.org/shaken/">車検の費用</a> ｜ <a href="https://kurashinavi.dpdns.org/bousai/">防災・備蓄</a> ｜ <a href="https://kurashinavi.dpdns.org/kashitsuki/">加湿器の選び方</a> ｜ <a href="https://kurashinavi.dpdns.org/mattress/">マットレスの選び方</a></nav>
 </footer>
 <button type="button" class="back-to-top" id="back-to-top" aria-label="ページ上部へ戻る" data-design-added="true">
-  <span class="back-to-top-arrow" aria-hidden="true">↑</span>
-  <span>TOP</span>
+<span class="back-to-top-arrow" aria-hidden="true">↑</span>
+<span>TOP</span>
 </button>
-<script src="../assets/simulator.js" data-design-added="true"></script>
 <script data-design-added="true">
 (function(){
-  var bar = document.getElementById("reading-progress-bar");
-  var btn = document.getElementById("back-to-top");
-  function onScroll(){
-    var s = window.scrollY || document.documentElement.scrollTop || 0;
-    var h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    if(bar) bar.style.width = (h > 0 ? Math.min(100, Math.max(0, s / h * 100)) : 0) + "%";
-    if(btn) btn.classList.toggle("is-visible", s > 280);
-  }
-  window.addEventListener("scroll", onScroll, {passive: true});
-  if(btn) btn.addEventListener("click", function(){ window.scrollTo({top: 0, behavior: "smooth"}); });
-  onScroll();
+var bar = document.getElementById("reading-progress-bar");
+var btn = document.getElementById("back-to-top");
+function onScroll(){
+var s = window.scrollY || document.documentElement.scrollTop || 0;
+var h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+if(bar) bar.style.width = (h > 0? Math.min(100, Math.max(0, s / h * 100)): 0) + "%";
+if(btn) btn.classList.toggle("is-visible", s > 280);
+}
+window.addEventListener("scroll", onScroll, {passive: true});
+if(btn) btn.addEventListener("click", function(){ window.scrollTo({top: 0, behavior: "smooth"});});
+onScroll();
 })();
 </script>
 <script>
 (function(){
-  var wrap = document.getElementById("case-presets");
-  var simContainer = document.getElementById("standalone-sim");
-  if(!wrap || !simContainer) return;
-  var btns = wrap.querySelectorAll("button[data-inc]");
-  for(var i = 0; i < btns.length; i++){
-    btns[i].addEventListener("click", function(){
-      if(typeof simContainer._applyPreset === "function"){
-        simContainer._applyPreset(
-          Number(this.getAttribute("data-inc")),
-          this.getAttribute("data-fam"),
-          Number(this.getAttribute("data-don")),
-          false
-        );
-      }
-    });
-  }
-})();
-</script>
+function parseYen(id){
+var v = document.getElementById(id).value.replace(/[^0-9]/g, "");
+return v === ""? NaN: Number(v);
+}
+function fmt(n){ return n.toLocaleString("ja-JP");}
+function salaryDeduction(income){
+if (income <= 1625000) return 550000;
+if (income <= 1800000) return Math.floor(income * 0.4) - 100000;
+if (income <= 3600000) return Math.floor(income * 0.3) + 80000;
+if (income <= 6600000) return Math.floor(income * 0.2) + 440000;
+if (income <= 8500000) return Math.floor(income * 0.1) + 1100000;
+return 1950000;
+}
+function rateFor(kazei){
+if (kazei <= 0) return 0;
+if (kazei <= 1950000) return 0.05;
+if (kazei <= 3300000) return 0.10;
+if (kazei <= 6950000) return 0.20;
+if (kazei <= 9000000) return 0.23;
+if (kazei <= 18000000) return 0.33;
+if (kazei <= 40000000) return 0.40;
+return 0.45;
+}
+document.getElementById("fsCalc").addEventListener("click", function(){
+var errBox = document.getElementById("fsError");
+var out = document.getElementById("fsResult");
+var incomeMan = parseYen("fsIncome");
+if (isNaN(incomeMan) || incomeMan <= 0) {
+errBox.innerHTML = '<p class="sim-error-note">給与年収（万円）を入力してください。</p>';
+return;
+}
+errBox.innerHTML = "";
+var income = incomeMan * 10000;
+var spouse = document.querySelector('input[name="fsSpouse"]:checked').value === "yes";
+var deps = Number(document.getElementById("fsDependents").value) || 0;
+var ideco = parseYen("fsIdeco"); if (isNaN(ideco) || ideco < 0) ideco = 0;
+var medical = parseYen("fsMedical"); if (isNaN(medical) || medical < 0) medical = 0;
+var loan = document.getElementById("fsLoan").checked;
 
+var shotoku = income - salaryDeduction(income); // 給与所得
+var shakai = Math.floor(income * 0.15); // 社会保険料（目安：年収の約15%）
+// 所得税の課税所得（基礎控除48万円・配偶者控除38万円・扶養控除38万円/人）
+var kazeiIT = Math.max(0, Math.floor((shotoku - shakai - 480000 - (spouse? 380000: 0) - 380000 * deps - ideco - medical) / 1000) * 1000);
+var rate = rateFor(kazeiIT);
+// 住民税の課税所得（基礎控除43万円・配偶者控除33万円・扶養控除33万円/人）
+var kazeiRT = Math.max(0, Math.floor((shotoku - shakai - 430000 - (spouse? 330000: 0) - 330000 * deps - ideco - medical) / 1000) * 1000);
+var shodokuWari = Math.floor(kazeiRT * 0.10); // 住民税所得割（10%）
+
+if (shodokuWari <= 0) {
+out.innerHTML = '<div class="sim-exceeded-alert"><div class="sim-exceeded-alert-title">自己負担2,000円で収まる寄附枠はありません</div><p style="margin:0;">この条件では住民税所得割が発生しない（または極めて小さい）ため、ふるさと納税の控除枠は見込めません。住民税が非課税の場合、ふるさと納税をしても控除は受けられません。詳しくは「<a href="../keisan/index.html">限度額の計算方法と源泉徴収票での確認</a>」をご覧ください。</p></div>';
+return;
+}
+var limit = Math.floor((shodokuWari * 0.2 / (0.9 - rate * 1.021) + 2000) / 100) * 100;
+var safe = Math.floor(limit * 0.9 / 100) * 100;
+var html = "";
+html += '<div class="result-grid-2">';
+html += '<div class="result-head"><div class="cap">自己負担2,000円で収まる寄付上限の目安（年間合計）</div><div class="total">' + fmt(limit) + ' 円</div><div class="mid">給与年収 ' + fmt(incomeMan) + '万円 ／ 配偶者控除' + (spouse? "あり": "なし") + ' ／ 扶養 ' + deps + '人</div></div>';
+html += '<div class="result-head is-remaining"><div class="cap">計算の内訳（簡易式）</div><div class="mid" style="display:block;text-align:left;line-height:1.9;">給与所得：' + fmt(shotoku) + '円<br>社会保険料（目安・年収の約15%）：' + fmt(shakai) + '円<br>住民税の課税所得：' + fmt(kazeiRT) + '円<br>住民税所得割額：' + fmt(shodokuWari) + '円<br>適用される所得税率：' + Math.round(rate * 100) + '%（所得税の課税所得 ' + fmt(kazeiIT) + '円から判定）</div></div>';
+html += '</div>';
+html += '<div class="sim-self-burden-box"><p><strong>安全圏の目安（上限の9割）：' + fmt(safe) + ' 円</strong>。年収見込みが年末に下振れすると上限額も下がります。寄附総額をこの水準までに抑えておくと、上限超過で自己負担が増えるリスクを抑えられます。この上限までの寄附なら、自己負担は原則2,000円に収まります。</p></div>';
+var notes = "";
+notes += '<p><strong>手続きの条件：</strong>ワンストップ特例は、寄附先が<strong>5自治体以内</strong>で、もともと確定申告をする必要のない給与所得者が対象です（申請書は翌年1月10日必着）。医療費控除を受ける場合や住宅ローン控除の1年目など、確定申告をする場合はワンストップ特例は使えず、確定申告で寄附金控除を申告します。詳しくは「<a href="../onestop/index.html">ワンストップ特例の条件・手順・期限</a>」「<a href="../kakutei/index.html">確定申告での控除の受け方と超過分の扱い</a>」をご覧ください。</p>';
+if (loan) {
+notes += '<p><strong>住宅ローン控除に関する注意：</strong>住宅ローン控除を住民税で受けている場合、所得割の枠を住宅ローン控除が先に使うため、ふるさと納税の特例分が上限まで入りきらず、実際の上限がこの目安より低くなることがあります。この簡易試算では金額に反映していないため、市区町村の住民税担当窓口での確認が確実です。</p>';
+}
+if (medical > 0) {
+notes += '<p><strong>医療費控除に関する注意：</strong>医療費控除を受ける年は確定申告が必要になるため、ワンストップ特例は使えません。確定申告では所得税からも控除される分、ワンストップ特例より控除の範囲が広くなります。</p>';
+}
+html += '<div style="margin-top:14px;">' + notes + '</div>';
+html += '<div class="sim-cta"><p class="sim-cta-text">上限の目安が分かったら、返礼品の比較の軸と選び方を確認して寄附先を組み立てましょう。</p><p><a class="sim-cta-btn" href="../henreihin-hikaku/index.html">返礼品選びで後悔しないための比較の軸</a> <a class="sim-cta-btn" href="../henreihin/index.html">返礼品の選び方と具体例</a></p></div>';
+out.innerHTML = html;
+});
+})();
+</script>
 <script>
 (function(){
-  function rateFor(kazei){
-    if(kazei<=1950000) return 0.05;
-    if(kazei<=3300000) return 0.10;
-    if(kazei<=6950000) return 0.20;
-    if(kazei<=9000000) return 0.23;
-    if(kazei<=18000000) return 0.33;
-    if(kazei<=40000000) return 0.40;
-    return 0.45;
-  }
-  document.getElementById('dmCalc').addEventListener('click',function(){
-    var shodoku=parseFloat(document.getElementById('dmShodoku').value)||0;
-    var kazei=parseFloat(document.getElementById('dmKazei').value)||0;
-    var loan=document.getElementById('dmLoan').checked;
-    var rate=rateFor(kazei);
-    var limit=Math.floor((shodoku*0.2/(0.9-rate*1.021)+5000)/100)*100;
-    var out='';
-    if(shodoku<=0){
-      out='<p><strong>所得割額が0円のため、自己負担2,000円で収まる寄附枠はありません。</strong>住民税が非課税の場合、ふるさと納税の控除は受けられません。</p>';
-    } else {
-      out='<p>適用される所得税率：<strong>'+Math.round(rate*100)+'%</strong>（課税所得 '+kazei.toLocaleString('ja-JP')+'円から判定）</p>';
-      out+='<p>あなたの控除上限額の目安は <strong style="font-size:1.3em;">'+limit.toLocaleString('ja-JP')+'円</strong> です。この金額までの寄附なら、自己負担は原則2,000円に収まります。</p>';
-      if(loan) out+='<p><strong>注意：</strong>住宅ローン控除を住民税で受けている場合、所得割の枠を住宅ローン控除が先に使うため、ふるさと納税の特例分が上限まで入りきらないことがあります。実際の上限は市区町村の住民税担当窓口で確認してください。</p>';
-    }
-    document.getElementById('dmResult').innerHTML=out;
-  });
+function rateFor(kazei){
+if(kazei<=1950000) return 0.05;
+if(kazei<=3300000) return 0.10;
+if(kazei<=6950000) return 0.20;
+if(kazei<=9000000) return 0.23;
+if(kazei<=18000000) return 0.33;
+if(kazei<=40000000) return 0.40;
+return 0.45;
+}
+document.getElementById('dmCalc').addEventListener('click',function(){
+var shodoku=parseFloat(document.getElementById('dmShodoku').value)||0;
+var kazei=parseFloat(document.getElementById('dmKazei').value)||0;
+var loan=document.getElementById('dmLoan').checked;
+var rate=rateFor(kazei);
+var limit=Math.floor((shodoku*0.2/(0.9-rate*1.021)+2000)/100)*100;
+var out='';
+if(shodoku<=0){
+out='<p><strong>所得割額が0円のため、自己負担2,000円で収まる寄附枠はありません。</strong>住民税が非課税の場合、ふるさと納税の控除は受けられません。</p>';
+} else {
+out='<p>適用される所得税率：<strong>'+Math.round(rate*100)+'%</strong>（課税所得 '+kazei.toLocaleString('ja-JP')+'円から判定）</p>';
+out+='<p>あなたの控除上限額の目安は <strong style="font-size:1.3em;">'+limit.toLocaleString('ja-JP')+'円</strong> です。この金額までの寄附なら、自己負担は原則2,000円に収まります。</p>';
+if(loan) out+='<p><strong>注意：</strong>住宅ローン控除を住民税で受けている場合、所得割の枠を住宅ローン控除が先に使うため、ふるさと納税の特例分が上限まで入りきらないことがあります。実際の上限は市区町村の住民税担当窓口で確認してください。</p>';
+}
+document.getElementById('dmResult').innerHTML=out;
+});
 })();
 </script>
 </body>
