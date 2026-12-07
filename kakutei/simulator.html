@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>還付金シミュレーター｜2026年分（令和8年分）の還付見込み額を簡易試算｜くらしナビ 確定申告ガイド</title>
+<meta name="description" content="給与収入・源泉徴収額・医療費・ふるさと納税・副業所得を入力すると、2026年分（令和8年分）の確定申告の還付見込み額を簡易試算します。令和8年分の基礎控除（最高104万円）と給与所得控除（最低74万円）を反映。">
+<link rel="canonical" href="https://kurashinavi.dpdns.org/kakutei/simulator.html">
+<meta property="og:title" content="還付金シミュレーター｜2026年分（令和8年分）">
+<meta property="og:description" content="還付見込み額を簡易試算。令和8年分の基礎控除・給与所得控除を反映した計算式で試算します。">
+<meta property="og:url" content="https://kurashinavi.dpdns.org/kakutei/simulator.html">
+<meta property="og:type" content="article">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "還付金シミュレーター｜2026年分（令和8年分）の還付見込み額を簡易試算", "dateModified": "2026-12-07", "url": "https://kurashinavi.dpdns.org/kakutei/simulator.html", "publisher": {"@type": "Organization", "name": "くらしナビ編集部"}}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {"@type": "ListItem", "position": 1, "name": "くらしナビ 確定申告ガイド", "item": "https://kurashinavi.dpdns.org/kakutei/"},
+  {"@type": "ListItem", "position": 2, "name": "還付金シミュレーター", "item": "https://kurashinavi.dpdns.org/kakutei/simulator.html"}
+ ]
+}
+</script>
+<style>
+:root {
+--primary: #1e40af;
+--primary-dark: #1e3a8a;
+--primary-light: #dbeafe;
+--bg-body: #f8fafc;
+--bg-card: #ffffff;
+--text-main: #1e293b;
+--text-muted: #475569;
+--border: #e2e8f0;
+--accent: #0d9488;
+--warn-bg: #fff7ed;
+--warn-border: #fdba74;
+}
+* { box-sizing: border-box;}
+body {
+margin: 0; padding: 0;
+font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+line-height: 1.75; color: var(--text-main); background-color: var(--bg-body);
+-webkit-text-size-adjust: 100%;
+}
+a { color: var(--primary-dark); text-decoration: underline;}
+a:hover { color: var(--primary); text-decoration: none;}
+header { background-color: var(--bg-card); border-bottom: 1px solid var(--border); padding: 16px 0;}
+.container { width: 100%; max-width: 900px; margin: 0 auto; padding: 0 16px;}
+.site-title { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--primary-dark);}
+.site-title a { text-decoration: none; color: inherit;}
+.header-nav { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.9rem;}
+.header-nav a { text-decoration: none; color: var(--text-muted); font-weight: 500; padding: 4px 0;}
+.header-nav a:hover { color: var(--primary-dark); text-decoration: underline;}
+.breadcrumb { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;}
+.breadcrumb a { color: var(--text-muted);}
+main {
+background-color: var(--bg-card); margin: 20px auto; padding: 24px 20px;
+border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+@media (min-width: 640px) { main { padding: 36px 40px; margin: 28px auto;}}
+h1 { font-size: 1.5rem; line-height: 1.4; margin-top: 0; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 3px solid var(--primary); color: #0f172a;}
+@media (min-width: 640px) { h1 { font-size: 1.85rem;}}
+h2 { font-size: 1.3rem; line-height: 1.4; margin-top: 40px; margin-bottom: 16px; padding: 10px 14px; background-color: var(--primary-light); border-left: 5px solid var(--primary); border-radius: 0 4px 4px 0; color: #0f172a;}
+h3 { font-size: 1.1rem; line-height: 1.45; margin-top: 28px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--primary-dark);}
+p { margin-top: 0; margin-bottom: 16px;}
+ul, ol { margin-top: 0; margin-bottom: 18px; padding-left: 22px;}
+li { margin-bottom: 8px;}
+.ad-notice { font-size: 0.85rem; color: var(--text-muted); background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; margin-bottom: 20px;}
+.toc { background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 16px 20px; margin: 24px 0;}
+.toc-title { font-weight: 700; margin-bottom: 10px; font-size: 1rem; color: #0f172a;}
+.toc ul { margin-bottom: 0;}
+.two-col { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 20px 0;}
+@media (min-width: 640px) {.two-col { grid-template-columns: 1fr 1fr;}}
+.box-merit { background-color: #f0fdfa; border: 1px solid #99f6e4; border-radius: 6px; padding: 16px;}
+.box-merit h3 { margin-top: 0; color: var(--accent); border-bottom-color: #99f6e4;}
+.box-demerit { background-color: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 6px; padding: 16px;}
+.box-demerit h3 { margin-top: 0; color: #c2410c; border-bottom-color: var(--warn-border);}
+.note-box { background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 16px 18px; margin: 18px 0; font-size: 0.95rem;}
+.note-box-title { font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; display: block;}
+.table-wrap { width: 100%; overflow-x: auto; margin: 20px 0; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 6px;}
+table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 0.94rem; background-color: #ffffff;}
+th, td { padding: 12px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); text-align: left; vertical-align: top;}
+th:last-child, td:last-child { border-right: none;}
+tr:last-child td { border-bottom: none;}
+th { background-color: #f1f5f9; font-weight: 700; color: #0f172a;}
+.btn-link { display: inline-block; background-color: var(--primary); color: #ffffff!important; text-decoration: none!important; padding: 10px 18px; border-radius: 5px; font-weight: 700; font-size: 0.92rem; margin-top: 6px; margin-right: 8px;}
+.btn-link:hover { background-color: var(--primary-dark);}
+.btn-outline { display: inline-block; background-color: #ffffff; color: var(--primary-dark)!important; border: 1px solid var(--primary); text-decoration: none!important; padding: 9px 16px; border-radius: 5px; font-weight: 700; font-size: 0.92rem; margin-top: 6px; margin-right: 8px;}
+.btn-outline:hover { background-color: var(--primary-light);}
+.operator-notice { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-muted);}
+footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color: var(--text-muted);}
+ 
+.simform{background:#fff;border:1px solid var(--border);border-radius:8px;padding:20px;margin:24px 0}
+.simform .field{display:grid;gap:6px;margin:0 0 18px}
+.simform label{font-weight:700}
+.simform .hint{color:var(--text-muted);font-size:.88rem}
+.simform .optional{color:var(--text-muted);font-size:.85rem;font-weight:400}
+.simform input[type=number]{width:100%;max-width:440px;min-height:48px;border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;font:inherit;background:#fff}
+.simform input[type=number]:focus{outline:3px solid rgba(30,64,175,.25);border-color:var(--primary)}
+.simform button{display:block;width:100%;max-width:440px;background:var(--primary);color:#fff;border:0;border-radius:8px;padding:14px;font:inherit;font-weight:700;cursor:pointer}
+.simform button:hover{background:var(--primary-dark)}
+.sim-error{display:none;background:#fef2f2;color:#b42318;border:1px solid #f0b8b3;border-radius:8px;padding:12px 14px;font-weight:700;margin:0 0 16px}
+.sim-error.show{display:block}
+.resultbox{display:none;background:#eff6ff;border-left:5px solid var(--primary);padding:20px 24px;margin:24px 0}
+.resultbox.show{display:block}
+.resultbox .amount{font-size:clamp(1.7rem,6vw,2.4rem);font-weight:900;line-height:1.25;margin:6px 0 10px}
+.resultbox dl{display:grid;gap:8px;margin:12px 0 0}
+.resultbox .row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #dbeafe;padding-bottom:7px}
+.resultbox .row:last-child{border-bottom:0}
+.resultbox dt{color:var(--text-muted)}
+.resultbox dd{margin:0;font-weight:700;text-align:right}
+.note-small{font-size:.88rem;color:var(--text-muted)}
+</style>
+</head>
+<body>
+<header>
+<div class="container">
+<p class="site-title"><a href="index.html">くらしナビ 確定申告ガイド</a></p>
+<nav class="header-nav" aria-label="メインナビゲーション">
+ <a href="index.html">トップページ</a>
+ <a href="fukugyo.html">副業の確定申告</a>
+ <a href="iryouhi.html">医療費控除</a>
+ <a href="simulator.html" aria-current="page">還付金シミュレーター</a>
+ <a href="shorui.html">必要書類チェックリスト</a>
+ <a href="etax.html">e-Tax・スマホ申告</a>
+ <a href="software.html">会計ソフト比較</a>
+</nav>
+</div>
+</header>
+<main class="container">
+
+<p class="breadcrumb"><a href="https://kurashinavi.dpdns.org/">くらしナビ</a> ＞ <a href="index.html">確定申告ガイド</a> ＞ 還付金シミュレーター</p>
+<h1>還付金シミュレーター｜2026年分（令和8年分）の還付見込み額を簡易試算</h1>
+<p>給与収入と源泉徴収された所得税額、医療費、ふるさと納税、副業の所得などを入力すると、2026年分（令和8年分）の確定申告で戻ってくる還付金の見込み額を簡易計算します。令和8年分の改正（基礎控除の最高104万円、給与所得控除の最低保障額74万円）を反映しています。運営者は税理士ではないため、個別の税務判断は税務署または税理士にご相談ください。</p>
+<div class="answer" style="background:var(--primary-light);border-left:5px solid var(--primary);padding:16px 20px;margin:20px 0">
+<p style="margin:0"><strong>このツールの位置づけ：</strong>あくまで<strong>簡易計算による目安</strong>です。社会保険料控除・扶養控除・配偶者控除などは計算に含めていないため、実際の還付額とは差が出ます。正確な金額は国税庁の「確定申告書等作成コーナー」かe-Taxでご確認ください。</p>
+</div>
+
+<form class="simform" id="simForm" novalidate>
+<div class="field">
+<label for="salary">給与収入（年収）</label>
+<input id="salary" type="number" inputmode="numeric" min="0" step="1" placeholder="例：5000000" required>
+<span class="hint">源泉徴収票の「支払金額」です。単位は円。</span>
+</div>
+<div class="field">
+<label for="withholding">源泉徴収された所得税額</label>
+<input id="withholding" type="number" inputmode="numeric" min="0" step="1" placeholder="例：150000" required>
+<span class="hint">源泉徴収票の「源泉徴収税額」です。</span>
+</div>
+<div class="field">
+<label for="medical">医療費の自己負担総額</label>
+<input id="medical" type="number" inputmode="numeric" min="0" step="1" placeholder="例：150000">
+<span class="hint">保険金などで補填された分を差し引いた金額。医療費控除は10万円（所得の5%の方が低い場合はその額）を超えた分が対象です。</span>
+</div>
+<div class="field">
+<label for="donation">ふるさと納税の寄付総額</label>
+<input id="donation" type="number" inputmode="numeric" min="0" step="1" placeholder="例：50000">
+<span class="hint">所得税分の寄付金控除として計算します（住民税分の控除は翌年度の住民税で調整され、この試算には含みません）。</span>
+</div>
+<div class="field">
+<label for="sideIncome">副業の所得（収入−経費）</label>
+<input id="sideIncome" type="number" inputmode="numeric" step="1" placeholder="例：200000">
+<span class="hint">損失の場合はマイナスで入力してください。</span>
+</div>
+<div class="field">
+<label for="mortgage">住宅ローン年末残高 <span class="optional">（任意）</span></label>
+<input id="mortgage" type="number" inputmode="numeric" min="0" step="1" placeholder="例：20000000">
+<span class="hint">住宅ローン控除は残高×0.7%で簡易計算します（借入限度額の区分などは反映していません）。</span>
+</div>
+<p class="sim-error" id="simError" role="alert" tabindex="-1"></p>
+<button type="submit">還付見込み額を計算する</button>
+<p style="margin:12px 0 0"><button type="reset" style="background:#edf1f4;color:var(--text-main)">入力をリセット</button></p>
+</form>
+
+<div class="resultbox" id="resultBox" aria-live="polite">
+<strong id="resultMsg">還付見込み額（目安）</strong>
+<p class="amount" id="amount"></p>
+<details>
+<summary style="font-weight:700;cursor:pointer">計算の内訳</summary>
+<dl>
+<div class="row"><dt>給与所得</dt><dd id="outSalaryIncome"></dd></div>
+<div class="row"><dt>副業の所得</dt><dd id="outSideIncome"></dd></div>
+<div class="row"><dt>所得合計</dt><dd id="outTotalIncome"></dd></div>
+<div class="row"><dt>基礎控除</dt><dd id="outBasic"></dd></div>
+<div class="row"><dt>医療費控除額</dt><dd id="outMedical"></dd></div>
+<div class="row"><dt>寄付金控除額</dt><dd id="outDonation"></dd></div>
+<div class="row"><dt>課税所得</dt><dd id="outTaxable"></dd></div>
+<div class="row"><dt>所得税額（復興特別所得税を含む・住宅ローン控除後）</dt><dd id="outTax"></dd></div>
+<div class="row"><dt>住宅ローン控除額</dt><dd id="outMortgage"></dd></div>
+<div class="row"><dt>源泉徴収額</dt><dd id="outWithholding"></dd></div>
+</dl>
+</details>
+<p class="note-small">社会保険料控除などを入れていないため、実際の税額はこの試算より低くなる（還付は多くなる）傾向があります。</p>
+</div>
+
+<section>
+<h2>計算の前提（令和8年分の控除額）</h2>
+<p>・給与所得控除：給与収入220万円以下は74万円、220万円超360万円以下は収入×30%＋8万円、360万円超660万円以下は収入×20%＋44万円、660万円超850万円以下は収入×10%＋110万円、850万円超は195万円（上限）。本ツールは速算式で計算しており、年末調整で使う別表第五（4,000円刻みの表）とはわずかに差が出る場合があります。<br>
+・基礎控除：合計所得金額489万円以下は104万円、489万円超655万円以下は67万円、655万円超2,350万円以下は62万円、2,350万円超は48万円・32万円・16万円と段階的に下がり、2,500万円超は0円。<br>
+・所得税率：課税所得195万円以下5%から、段階的に最大45%までの超過累進税率。復興特別所得税2.1%を加算しています。<br>
+・課税所得は1,000円未満を切り捨てています。</p>
+<p class="note-small">出典：国税庁タックスアンサー <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm">No.1199 基礎控除</a>、国税庁「令和8年度税制改正（所得税の基礎控除の引上げ等関係）Q&amp;A」等の公表情報（2026年12月確認）。</p>
+</section>
+
+<section>
+<h2>還付金を受け取るまでの流れ</h2>
+<p>還付申告は2027年1月1日から提出でき、期限は5年間です。振込までの期間の目安は<a href="kanpu.html">還付金はいつ振り込まれる？</a>、医療費控除の対象範囲は<a href="iryouhi.html">医療費控除</a>、副業がある場合の申告要否は<a href="fukugyo.html">副業の確定申告</a>で解説しています。申告方法は<a href="etax.html">e-Tax・スマホ申告</a>が自宅で完結します。</p>
+</section>
+
+</main>
+<footer class="container">
+<p>&copy; くらしナビ 確定申告ガイド</p>
+<nav class="kurashinavi-network" aria-label="くらしナビの他のガイド" style="margin:1.5em 0;padding:1em;border-top:1px solid #cbd5e1;font-size:0.9em;line-height:1.9;"><strong>くらしナビの他のガイド：</strong> <a href="https://kurashinavi.dpdns.org/hitori/">一人暮らしの初期費用</a> ｜ <a href="https://kurashinavi.dpdns.org/sougi/">葬儀の費用と手続き</a> ｜ <a href="https://kurashinavi.dpdns.org/furusato/">ふるさと納税</a> ｜ <a href="https://kurashinavi.dpdns.org/shaken/">車検の費用</a> ｜ <a href="https://kurashinavi.dpdns.org/bousai/">防災・備蓄</a> ｜ <a href="https://kurashinavi.dpdns.org/kashitsuki/">加湿器の選び方</a> ｜ <a href="https://kurashinavi.dpdns.org/mattress/">マットレスの選び方</a> ｜ <a href="https://kurashinavi.dpdns.org/kaitori/">車買取の選び方ナビ</a> ｜ <a href="https://kurashinavi.dpdns.org/fuyouhin/">不用品回収の選び方ナビ</a> ｜ <a href="https://kurashinavi.dpdns.org/ihin/">遺品整理・生前整理ナビ</a> ｜ <a href="https://kurashinavi.dpdns.org/souzoku/">相続相談ナビ</a> ｜ <a href="https://kurashinavi.dpdns.org/houmon/">訪問ケアの選び方ナビ</a> ｜ <a href="https://kurashinavi.dpdns.org/bouhan/">防犯ガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/futon/">布団クリーニングガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/kyutoki/">給湯器ガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/gaiju/">害獣・害虫駆除ガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/shiroari/">シロアリ駆除ガイド</a></nav>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var yen=new Intl.NumberFormat("ja-JP",{style:"currency",currency:"JPY",maximumFractionDigits:0});
+function num(id){var v=$(id).value.trim();return v===""?0:Number(v);}
+function salaryIncome(salary){
+  var ded;
+  if(salary<=2200000)ded=740000;
+  else if(salary<=3600000)ded=Math.floor(salary*0.3)+80000;
+  else if(salary<=6600000)ded=Math.floor(salary*0.2)+440000;
+  else if(salary<=8500000)ded=Math.floor(salary*0.1)+1100000;
+  else ded=1950000;
+  return Math.max(0,salary-ded);
+}
+function basicDeduction(income){
+  if(income<=4890000)return 1040000;
+  if(income<=6550000)return 670000;
+  if(income<=23500000)return 620000;
+  if(income<=24000000)return 480000;
+  if(income<=24500000)return 320000;
+  if(income<=25000000)return 160000;
+  return 0;
+}
+function incomeTax(taxable){
+  var b=[[1950000,0.05,0],[3300000,0.10,97500],[6950000,0.20,427500],[9000000,0.23,636000],[18000000,0.33,1536000],[40000000,0.40,2796000],[Infinity,0.45,4796000]];
+  for(var i=0;i<b.length;i++){if(taxable<=b[i][0])return Math.max(0,Math.floor(taxable*b[i][1]-b[i][2]));}
+  return 0;
+}
+function showError(msg){
+  var e=$("simError");e.textContent=msg;e.classList.add("show");e.focus();
+}
+$("simForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  $("simError").classList.remove("show");
+  var salary=num("salary"),withholding=num("withholding"),medical=num("medical"),
+      donation=num("donation"),side=num("sideIncome"),mortgage=num("mortgage");
+  if($("salary").value.trim()===""||!(salary>=0)||$("withholding").value.trim()===""||!(withholding>=0)){
+    showError("給与収入と源泉徴収された所得税額は、0円以上の数値で入力してください。");return;
+  }
+  if(!(medical>=0)||!(donation>=0)||!(mortgage>=0)||!isFinite(side)){
+    showError("金額は数値で入力してください（副業の所得のみマイナス入力ができます）。");return;
+  }
+  var sInc=salaryIncome(salary);
+  var total=Math.max(0,sInc+side);
+  var basic=total>0?basicDeduction(total):0;
+  var medThr=Math.min(100000,Math.floor(total*0.05));
+  var medDed=Math.max(0,Math.min(2000000,medical-medThr));
+  var donDed=Math.max(0,donation-2000);
+  var taxableRaw=Math.max(0,total-basic-medDed-donDed);
+  var taxable=Math.floor(taxableRaw/1000)*1000;
+  var taxBase=incomeTax(taxable);
+  var tax=taxBase+Math.floor(taxBase*21/1000);
+  var loanCredit=Math.min(tax,Math.floor(mortgage*0.007));
+  var finalTax=Math.max(0,tax-loanCredit);
+  var refund=withholding-finalTax;
+  $("outSalaryIncome").textContent=yen.format(sInc);
+  $("outSideIncome").textContent=yen.format(side);
+  $("outTotalIncome").textContent=yen.format(total);
+  $("outBasic").textContent=yen.format(basic);
+  $("outMedical").textContent=yen.format(medDed);
+  $("outDonation").textContent=yen.format(donDed);
+  $("outTaxable").textContent=yen.format(taxable);
+  $("outTax").textContent=yen.format(finalTax);
+  $("outMortgage").textContent=yen.format(loanCredit);
+  $("outWithholding").textContent=yen.format(withholding);
+  if(refund>0){$("resultMsg").textContent="還付見込み額（目安）";$("amount").textContent=yen.format(refund);}
+  else if(refund===0){$("resultMsg").textContent="計算上の所得税額と源泉徴収額が同額のため、還付・追加納付の目安は0円です";$("amount").textContent=yen.format(0);}
+  else{$("resultMsg").textContent="還付ではなく、追加で納める可能性がある金額（目安）";$("amount").textContent=yen.format(Math.abs(refund));}
+  var rb=$("resultBox");rb.classList.add("show");rb.scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("simForm").addEventListener("reset",function(){
+  $("simError").classList.remove("show");$("resultBox").classList.remove("show");
+});
+})();
+</script>
+
+</body>
+</html>
