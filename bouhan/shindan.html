@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+    <html lang="ja">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>防犯対策の費用診断｜グッズと数量から合計目安を計算｜くらし防犯ナビ</title>
+    <meta name="description" content="防犯グッズ（窓用補助錠・防犯フィルム・防犯カメラ・宅配ボックスなど11品目）を選んで数量を入れるだけで、防犯対策にかかる費用の目安と価格レンジを診断できます。単価は当サイト掲載の価格目安に基づきます。">
+    <style>
+:root {
+--primary: #1e40af;
+--primary-dark: #1e3a8a;
+--primary-light: #dbeafe;
+--bg-body: #f8fafc;
+--bg-card: #ffffff;
+--text-main: #1e293b;
+--text-muted: #475569;
+--border: #e2e8f0;
+--accent: #0d9488;
+--warn-bg: #fff7ed;
+--warn-border: #fdba74;
+}
+* { box-sizing: border-box;}
+body {
+margin: 0; padding: 0;
+font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+line-height: 1.75; color: var(--text-main); background-color: var(--bg-body);
+-webkit-text-size-adjust: 100%;
+}
+a { color: var(--primary-dark); text-decoration: underline;}
+a:hover { color: var(--primary); text-decoration: none;}
+header { background-color: var(--bg-card); border-bottom: 1px solid var(--border); padding: 16px 0;}
+.container { width: 100%; max-width: 900px; margin: 0 auto; padding: 0 16px;}
+.site-title { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--primary-dark);}
+.site-title a { text-decoration: none; color: inherit;}
+.header-nav { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.9rem;}
+.header-nav a { text-decoration: none; color: var(--text-muted); font-weight: 500; padding: 4px 0;}
+.header-nav a:hover { color: var(--primary-dark); text-decoration: underline;}
+.breadcrumb { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;}
+.breadcrumb a { color: var(--text-muted);}
+main {
+background-color: var(--bg-card); margin: 20px auto; padding: 24px 20px;
+border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+@media (min-width: 640px) { main { padding: 36px 40px; margin: 28px auto;}}
+h1 { font-size: 1.5rem; line-height: 1.4; margin-top: 0; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 3px solid var(--primary); color: #0f172a;}
+@media (min-width: 640px) { h1 { font-size: 1.85rem;}}
+h2 { font-size: 1.3rem; line-height: 1.4; margin-top: 40px; margin-bottom: 16px; padding: 10px 14px; background-color: var(--primary-light); border-left: 5px solid var(--primary); border-radius: 0 4px 4px 0; color: #0f172a;}
+h3 { font-size: 1.1rem; line-height: 1.45; margin-top: 28px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--primary-dark);}
+p { margin-top: 0; margin-bottom: 16px;}
+ul, ol { margin-top: 0; margin-bottom: 18px; padding-left: 22px;}
+li { margin-bottom: 8px;}
+.ad-notice { font-size: 0.85rem; color: var(--text-muted); background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; margin-bottom: 20px;}
+.toc { background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 16px 20px; margin: 24px 0;}
+.toc-title { font-weight: 700; margin-bottom: 10px; font-size: 1rem; color: #0f172a;}
+.toc ul { margin-bottom: 0;}
+.two-col { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 20px 0;}
+@media (min-width: 640px) {.two-col { grid-template-columns: 1fr 1fr;}}
+.box-merit { background-color: #f0fdfa; border: 1px solid #99f6e4; border-radius: 6px; padding: 16px;}
+.box-merit h3 { margin-top: 0; color: var(--accent); border-bottom-color: #99f6e4;}
+.box-demerit { background-color: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 6px; padding: 16px;}
+.box-demerit h3 { margin-top: 0; color: #c2410c; border-bottom-color: var(--warn-border);}
+.note-box { background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 16px 18px; margin: 18px 0; font-size: 0.95rem;}
+.note-box-title { font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; display: block;}
+.table-wrap { width: 100%; overflow-x: auto; margin: 20px 0; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 6px;}
+table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 0.94rem; background-color: #ffffff;}
+th, td { padding: 12px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); text-align: left; vertical-align: top;}
+th:last-child, td:last-child { border-right: none;}
+tr:last-child td { border-bottom: none;}
+th { background-color: #f1f5f9; font-weight: 700; color: #0f172a;}
+.btn-link { display: inline-block; background-color: var(--primary); color: #ffffff!important; text-decoration: none!important; padding: 10px 18px; border-radius: 5px; font-weight: 700; font-size: 0.92rem; margin-top: 6px; margin-right: 8px;}
+.btn-link:hover { background-color: var(--primary-dark);}
+.btn-outline { display: inline-block; background-color: #ffffff; color: var(--primary-dark)!important; border: 1px solid var(--primary); text-decoration: none!important; padding: 9px 16px; border-radius: 5px; font-weight: 700; font-size: 0.92rem; margin-top: 6px; margin-right: 8px;}
+.btn-outline:hover { background-color: var(--primary-light);}
+.operator-notice { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-muted);}
+footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color: var(--text-muted);}
+ </style>
+    <link rel="canonical" href="https://kurashinavi.dpdns.org/bouhan/shindan.html">
+    <meta property="og:title" content="防犯対策の費用診断｜グッズと数量から合計目安を計算">
+    <meta property="og:description" content="防犯グッズ（窓用補助錠・防犯フィルム・防犯カメラ・宅配ボックスなど11品目）を選んで数量を入れるだけで、防犯対策にかかる費用の目安と価格レンジを診断できます。単価は当サイト掲載の価格目安に基づきます。">
+    <meta property="og:url" content="https://kurashinavi.dpdns.org/bouhan/shindan.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="くらしナビ">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "防犯対策の費用診断｜グッズと数量から合計目安を計算", "description": "住まいの防犯グッズを場所別に整理。窓の補助錠・防犯フィルム・窓アラーム、玄関の補助錠・サムターンカバー・ガードプレート、ベランダ・庭のセンサーライト・防犯砂利・防犯カメラの役割と価格の目安を解説します。", "url": "https://kurashinavi.dpdns.org/bouhan/shindan.html", "dateModified": "2026-12-07", "author": {"@type": "Organization", "name": "くらしナビ編集部"}, "publisher": {"@type": "Organization", "name": "くらしナビ"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしナビ", "item": "https://kurashinavi.dpdns.org/"}, {"@type": "ListItem", "position": 2, "name": "くらし防犯ナビ", "item": "https://kurashinavi.dpdns.org/bouhan/"}, {"@type": "ListItem", "position": 3, "name": "防犯対策の費用診断｜グッズと数量から合計目安を計算", "item": "https://kurashinavi.dpdns.org/bouhan/shindan.html"}]}</script>
+    </head>
+    <body>
+
+    <header>
+    <div class="container">
+    <p class="site-title"><a href="index.html">くらし防犯ナビ</a></p>
+    <nav class="header-nav" aria-label="メインナビゲーション">
+     <a href="index.html">トップページ</a>
+ <a href="subsidy-camera.html">防犯カメラの補助金</a>
+ <a href="subsidy-delivery-box.html">宅配ボックスの補助金・使い方</a>
+ <a href="window-film.html">防犯フィルムの効果と貼り方</a>
+ <a href="living-alone.html">一人暮らしの防犯対策</a>
+ <a href="goods.html">窓・玄関の防犯グッズ</a>
+ <a href="shindan.html">防犯費用の診断</a>
+    </nav>
+    </div>
+    </header>
+
+    <main class="container">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+    <a href="index.html">トップページ</a> &gt; 防犯対策の費用診断
+    </nav>
+
+    <h1>防犯対策の費用診断｜グッズと数量から合計目安を計算</h1>
+    <p class="updated-date" style="font-size:0.85em;color:#64748b;margin:0.5em 0;">最終更新日：2026年12月7日</p>
+    <p>住まいの防犯対策にかかる費用は、選ぶグッズと数で大きく変わります。この診断では、当サイトの<a href="goods.html">防犯グッズガイド</a>で掲載している価格目安をもとに、対策したいグッズと数量を選ぶだけで合計の目安と価格レンジを計算できます。</p>
+<section id="bouhan-diagnosis" aria-labelledby="bd-title">
+  <style>
+    #bouhan-diagnosis {
+      --bd-primary: #1e40af;
+      --bd-primary-dark: #1e3a8a;
+      --bd-primary-light: #dbeafe;
+      --bd-text: #24332e;
+      --bd-muted: #64748b;
+      --bd-border: #dce5e0;
+      --bd-background: #f7f9f8;
+      --bd-white: #ffffff;
+      --bd-error: #b91c1c;
+      --bd-error-bg: #fef2f2;
+
+      width: 100%;
+      max-width: 860px;
+      margin: 32px auto;
+      padding: 28px;
+      border: 1px solid var(--bd-border);
+      border-radius: 16px;
+      background: var(--bd-white);
+      color: var(--bd-text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN",
+        "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      box-sizing: border-box;
+      isolation: isolate;
+      color-scheme: light;
+    }
+
+    #bouhan-diagnosis *,
+    #bouhan-diagnosis *::before,
+    #bouhan-diagnosis *::after {
+      box-sizing: border-box;
+    }
+
+    #bouhan-diagnosis [hidden] {
+      display: none !important;
+    }
+
+    #bouhan-diagnosis .bd-header {
+      margin-bottom: 28px;
+    }
+
+    #bouhan-diagnosis .bd-eyebrow {
+      display: inline-block;
+      margin: 0 0 10px;
+      padding: 4px 12px;
+      border-radius: 4px;
+      background: var(--bd-primary-light);
+      color: var(--bd-primary);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    #bouhan-diagnosis .bd-title {
+      margin: 0 0 12px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--bd-text);
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: 0.02em;
+    }
+
+    #bouhan-diagnosis .bd-description {
+      margin: 0;
+      color: var(--bd-muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    #bouhan-diagnosis .bd-form {
+      margin: 0;
+      padding: 0;
+    }
+
+    #bouhan-diagnosis .bd-category {
+      min-width: 0;
+      margin: 0 0 24px;
+      padding: 0;
+      border: 0;
+    }
+
+    #bouhan-diagnosis .bd-category-title {
+      display: block;
+      width: 100%;
+      margin: 0 0 12px;
+      padding: 10px 14px;
+      border: 0;
+      border-left: 4px solid var(--bd-primary);
+      border-radius: 0 6px 6px 0;
+      background: var(--bd-primary-light);
+      color: var(--bd-primary-dark);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    #bouhan-diagnosis .bd-items {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    #bouhan-diagnosis .bd-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+      padding: 16px;
+      border: 1px solid var(--bd-border);
+      border-radius: 10px;
+      background: var(--bd-white);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    #bouhan-diagnosis .bd-item.bd-selected {
+      border-color: var(--bd-primary);
+      background: var(--bd-primary-light);
+    }
+
+    #bouhan-diagnosis .bd-item.bd-invalid {
+      border-color: var(--bd-error);
+      background: var(--bd-error-bg);
+    }
+
+    #bouhan-diagnosis .bd-item-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    #bouhan-diagnosis .bd-checkbox {
+      flex: 0 0 20px;
+      width: 20px;
+      height: 20px;
+      margin: 3px 0 0;
+      padding: 0;
+      appearance: auto;
+      accent-color: var(--bd-primary);
+      cursor: pointer;
+    }
+
+    #bouhan-diagnosis .bd-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    #bouhan-diagnosis .bd-item-name {
+      color: var(--bd-text);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    #bouhan-diagnosis .bd-price {
+      color: var(--bd-primary-dark);
+      font-size: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #bouhan-diagnosis .bd-price-range {
+      color: var(--bd-muted);
+      font-size: 12px;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #bouhan-diagnosis .bd-item-note {
+      color: var(--bd-muted);
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    #bouhan-diagnosis .bd-quantity {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      min-width: 108px;
+    }
+
+    #bouhan-diagnosis .bd-quantity-label {
+      margin: 0;
+      color: var(--bd-muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    #bouhan-diagnosis .bd-quantity-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #bouhan-diagnosis .bd-quantity-input {
+      width: 76px;
+      min-width: 0;
+      height: 44px;
+      margin: 0;
+      padding: 8px 10px;
+      border: 1px solid #bfc9d9;
+      border-radius: 6px;
+      background: var(--bd-white);
+      color: var(--bd-text);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: normal;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #bouhan-diagnosis .bd-quantity-input:disabled {
+      border-color: var(--bd-border);
+      background: #eef1ef;
+      color: #84918b;
+      opacity: 1;
+      cursor: not-allowed;
+    }
+
+    #bouhan-diagnosis .bd-quantity-input[aria-invalid="true"] {
+      border-color: var(--bd-error);
+      outline: 1px solid var(--bd-error);
+    }
+
+    #bouhan-diagnosis .bd-unit {
+      color: var(--bd-muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    #bouhan-diagnosis .bd-fixed-quantity {
+      color: var(--bd-muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    #bouhan-diagnosis .bd-error {
+      margin: 0 0 16px;
+      padding: 12px 16px;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      background: var(--bd-error-bg);
+      color: var(--bd-error);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    #bouhan-diagnosis .bd-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    #bouhan-diagnosis .bd-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 52px;
+      margin: 0;
+      padding: 12px 16px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.5;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #bouhan-diagnosis .bd-button-primary {
+      border-color: var(--bd-primary);
+      background: var(--bd-primary);
+      color: var(--bd-white);
+    }
+
+    #bouhan-diagnosis .bd-button-primary:hover {
+      border-color: var(--bd-primary-dark);
+      background: var(--bd-primary-dark);
+    }
+
+    #bouhan-diagnosis .bd-button-secondary {
+      border-color: var(--bd-border);
+      background: var(--bd-white);
+      color: var(--bd-text);
+    }
+
+    #bouhan-diagnosis .bd-button-secondary:hover {
+      background: var(--bd-background);
+    }
+
+    #bouhan-diagnosis .bd-button:focus-visible,
+    #bouhan-diagnosis .bd-checkbox:focus-visible,
+    #bouhan-diagnosis .bd-quantity-input:focus-visible {
+      outline: 3px solid #60a5fa;
+      outline-offset: 3px;
+    }
+
+    #bouhan-diagnosis .bd-result {
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid var(--bd-border);
+    }
+
+    #bouhan-diagnosis .bd-result:focus {
+      outline: none;
+    }
+
+    #bouhan-diagnosis .bd-result-heading {
+      margin: 0 0 16px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--bd-text);
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    #bouhan-diagnosis .bd-result-summary {
+      padding: 28px 16px;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      background: var(--bd-primary-light);
+      text-align: center;
+    }
+
+    #bouhan-diagnosis .bd-total-label {
+      margin: 0 0 4px;
+      color: var(--bd-primary-dark);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    #bouhan-diagnosis .bd-total {
+      display: block;
+      margin: 0;
+      color: var(--bd-primary-dark);
+      font-size: clamp(34px, 7vw, 48px);
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    #bouhan-diagnosis .bd-range-box {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #bfdbfe;
+    }
+
+    #bouhan-diagnosis .bd-range-label {
+      margin: 0 0 4px;
+      color: var(--bd-muted);
+      font-size: 13px;
+    }
+
+    #bouhan-diagnosis .bd-range-value {
+      display: block;
+      margin: 0;
+      color: var(--bd-text);
+      font-size: clamp(16px, 3.5vw, 21px);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    #bouhan-diagnosis .bd-result-note {
+      margin: 12px 0 0;
+      color: var(--bd-muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    #bouhan-diagnosis .bd-breakdown-heading {
+      margin: 28px 0 12px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--bd-text);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    #bouhan-diagnosis .bd-table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--bd-border);
+      border-radius: 8px;
+    }
+
+    #bouhan-diagnosis .bd-table {
+      width: 100%;
+      margin: 0;
+      border: 0;
+      border-collapse: collapse;
+      border-spacing: 0;
+      table-layout: fixed;
+      background: var(--bd-white);
+      font-size: 14px;
+    }
+
+    #bouhan-diagnosis .bd-table th,
+    #bouhan-diagnosis .bd-table td {
+      padding: 12px 14px;
+      border: 0;
+      border-bottom: 1px solid var(--bd-border);
+      color: var(--bd-text);
+      vertical-align: middle;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    #bouhan-diagnosis .bd-table thead th {
+      background: var(--bd-background);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    #bouhan-diagnosis .bd-table thead th:first-child {
+      width: 48%;
+    }
+
+    #bouhan-diagnosis .bd-table thead th:nth-child(2) {
+      width: 17%;
+      text-align: center;
+    }
+
+    #bouhan-diagnosis .bd-table thead th:last-child {
+      width: 35%;
+      text-align: right;
+    }
+
+    #bouhan-diagnosis .bd-table tbody td:nth-child(2) {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #bouhan-diagnosis .bd-table tbody td:last-child {
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    #bouhan-diagnosis .bd-table tfoot th,
+    #bouhan-diagnosis .bd-table tfoot td {
+      border-bottom: 0;
+      background: var(--bd-primary-light);
+      color: var(--bd-primary-dark);
+      font-weight: 700;
+    }
+
+    #bouhan-diagnosis .bd-table tfoot td {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    #bouhan-diagnosis .bd-disclaimer {
+      margin: 20px 0 0;
+      padding: 14px 16px;
+      border: 1px solid var(--bd-border);
+      border-radius: 8px;
+      background: var(--bd-background);
+      color: var(--bd-muted);
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    #bouhan-diagnosis .bd-disclaimer-title {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--bd-text);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 600px) {
+      #bouhan-diagnosis {
+        margin: 20px auto;
+        padding: 18px 14px;
+        border-radius: 12px;
+      }
+
+      #bouhan-diagnosis .bd-header {
+        margin-bottom: 22px;
+      }
+
+      #bouhan-diagnosis .bd-category {
+        margin-bottom: 20px;
+      }
+
+      #bouhan-diagnosis .bd-item {
+        gap: 10px;
+        padding: 12px;
+      }
+
+      #bouhan-diagnosis .bd-item-label {
+        gap: 9px;
+      }
+
+      #bouhan-diagnosis .bd-item-name {
+        font-size: 14px;
+      }
+
+      #bouhan-diagnosis .bd-price {
+        font-size: 13px;
+      }
+
+      #bouhan-diagnosis .bd-quantity {
+        min-width: 84px;
+      }
+
+      #bouhan-diagnosis .bd-quantity-input {
+        width: 60px;
+        padding: 8px 4px;
+      }
+
+      #bouhan-diagnosis .bd-quantity-control {
+        gap: 5px;
+      }
+
+      #bouhan-diagnosis .bd-fixed-quantity {
+        font-size: 12px;
+      }
+
+      #bouhan-diagnosis .bd-actions {
+        gap: 8px;
+      }
+
+      #bouhan-diagnosis .bd-button {
+        padding: 12px 8px;
+        font-size: 14px;
+      }
+
+      #bouhan-diagnosis .bd-result-summary {
+        padding: 24px 12px;
+      }
+
+      #bouhan-diagnosis .bd-table {
+        font-size: 12px;
+      }
+
+      #bouhan-diagnosis .bd-table th,
+      #bouhan-diagnosis .bd-table td {
+        padding: 10px 7px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      #bouhan-diagnosis .bd-item {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      #bouhan-diagnosis .bd-quantity {
+        margin-left: 29px;
+      }
+
+      #bouhan-diagnosis .bd-fixed-quantity {
+        margin-left: 29px;
+      }
+
+      #bouhan-diagnosis .bd-actions {
+        grid-template-columns: 1fr;
+      }
+
+      #bouhan-diagnosis .bd-table-wrapper {
+        overflow-x: auto;
+      }
+
+      #bouhan-diagnosis .bd-table {
+        min-width: 270px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #bouhan-diagnosis *,
+      #bouhan-diagnosis *::before,
+      #bouhan-diagnosis *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <header class="bd-header">
+    <span class="bd-eyebrow">無料シミュレーション</span>
+
+    <h2 id="bd-title" class="bd-title">
+      防犯対策の費用診断ツール
+    </h2>
+
+    <p class="bd-description">
+      必要な防犯グッズと数量を選ぶだけで、防犯対策にかかる費用の目安と価格帯を確認できます。ご自宅の環境に合わせてシミュレーションしてみましょう。
+    </p>
+  </header>
+
+  <form id="bd-form" class="bd-form" novalidate>
+
+    <!-- 窓まわり -->
+    <fieldset class="bd-category">
+      <legend class="bd-category-title">1. 窓まわりの防犯対策</legend>
+
+      <div class="bd-items">
+
+        <!-- 窓用補助錠 -->
+        <div class="bd-item"
+             data-name="窓用補助錠"
+             data-average="2000"
+             data-min="500"
+             data-max="3000"
+             data-max-qty="10">
+
+          <label class="bd-item-label" for="bd-window-lock">
+            <input
+              type="checkbox"
+              id="bd-window-lock"
+              class="bd-checkbox"
+            >
+            <span class="bd-item-info">
+              <span class="bd-item-name">窓用補助錠</span>
+              <span class="bd-price">目安：2,000円 / 窓</span>
+              <span class="bd-price-range">500円〜3,000円</span>
+            </span>
+          </label>
+
+          <div class="bd-quantity">
+            <label class="bd-quantity-label" for="bd-window-lock-qty">
+              窓の数（0〜10）
+            </label>
+            <div class="bd-quantity-control">
+              <input
+                type="number"
+                id="bd-window-lock-qty"
+                class="bd-quantity-input"
+                min="0"
+                max="10"
+                step="1"
+                value="1"
+                inputmode="numeric"
+                disabled
+              >
+              <span class="bd-unit">窓</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 防犯フィルム -->
+        <div class="bd-item"
+             data-name="防犯フィルム"
+             data-average="5000"
+             data-min="3000"
+             data-max="10000"
+             data-max-qty="10">
+
+          <label class="bd-item-label" for="bd-window-film">
+            <input
+              type="checkbox"
+              id="bd-window-film"
+              class="bd-checkbox"
+            >
+            <span class="bd-item-info">
+              <span class="bd-item-name">防犯フィルム</span>
+              <span class="bd-price">目安：5,000円 / 枚</span>
+              <span class="bd-price-range">3,000円〜10,000円</span>
+            </span>
+          </label>
+
+          <div class="bd-quantity">
+            <label class="bd-quantity-label" for="bd-window-film-qty">
+              窓の枚数（0〜10）
+            </label>
+            <div class="bd-quantity-control">
+              <input
+                type="number"
+                id="bd-window-film-qty"
+                class="bd-quantity-input"
+                min="0"
+                max="10"
+                step="1"
+                value="1"
+                inputmode="numeric"
+                disabled
+              >
+              <span class="bd-unit">枚</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 窓アラーム -->
+        <div class="bd-item"
+             data-name="窓アラーム"
+             data-average="2000"
+             data-min="1000"
+             data-max="3000"
+             data-max-qty="10">
+
+          <label class="bd-item-label" for="bd-window-alarm">
+            <input
+              type="checkbox"
+              id="bd-window-alarm"
+              class="bd-checkbox"
+            >
+            <span class="bd-item-info">
+              <span class="bd-item-name">窓アラーム</span>
+              <span class="bd-price">目安：2,000円 / 個</span>
+              <span class="bd-price-range">1,000円〜3,000円</span>
+            </span>
+          </label>
+
+          <div class="bd-quantity">
+            <label class="bd-quantity-label" for="bd-window-alarm-qty">
+              個数（0〜10）
+            </label>
+            <div class="bd-quantity-control">
+              <input
+                type="number"
+                id="bd-window-alarm-qty"
+                class="bd-quantity-input"
+                min="0"
+                max="10"
+                step="1"
+                value="1"
+                inputmode="numeric"
+                disabled
+              >
+              <span class="bd-unit">個</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </fieldset>
+
+    <!-- 玄関まわり -->
+    <fieldset class="bd-category">
+      <legend class="bd-category-title">2. 玄関まわりの防犯対策</legend>
+
+      <div class="bd-items">
+
+        <!-- 玄関用補助錠 -->
+        <div class="bd-item"
+             data-name="玄関用補助錠"
+             data-average="10000"
+             data-min="3000"
+             data-max="20000">
+
+          <label class="bd-item-label" for="bd-door-lock">
+            <input
+              type="checkbox"
+              id="bd-door-lock"
+              class="bd-checkbox"
+            >
+            <span class="bd-item-info">
+              <span class="bd-item-name">玄関用補助錠</span>
+              <span class="bd-price">目安：10,000円</span>
+              <span class="bd-price-range">3,000円〜20,000円</span>
+            </span>
+          </label>
+
+          <span class="bd-fixed-quantity">1点</span>
+        </div>
+
+        <!-- サムターンカバー -->
+        <div class="bd-item"
+             data-name="サムターンカバー"
+             data-average="2000"
+             data-min="1000"
+             data-max="3000">
+
+          <label class="bd-item-label" for="bd-thumbturn-cover">
+            <input
+              type="checkbox"
+              id="bd-thumbturn-cover"
+              class="bd-checkbox"
+            >
+            <span class="bd-item-info">
+              <span class="bd-item-name">サムターンカバー</span>
+              <span class="bd-price">目安：2,000円</span>
+              <span class="bd-price-range">1,000円〜3,000円</span>
+            </span>
+          </label>
+
+          <span class="bd-fixed-quantity">1点</span>
+        </div>
+
+        <!-- ガードプレート -->
+        <div class="bd-item"
+             data-name="ガードプレート"
+             data-average="3000"
+             data-min="2000"
+             data-max="5000">
+
+          <label class="bd-item-label" for="bd-guard-plate">
+            <input
+              type="checkbox"
+              id="bd-guard-plate"
+              class="bd-checkbox"
+            >
+            <span class="bd-item-info">
+              <span class="bd-item-name">ガードプレート</span>
+              <span class="bd-price">目安：3,000円</span>
+              <span class="bd-price-range">2,000円〜5,000円</span>
+            </span>
+          </label>
+
+          <span class="bd-fixed-quantity">1点</span>
+        </div>
+
+        <!-- カメラ付きインターホン -->
+        <div class="bd-item"
+             data-name="カメラ付きインターホン"
+             data-average="30000"
+             data-min="20000"
+             data-max="50000">
+
+          <label class="bd-item-label" for="bd-intercom">
+            <input
+              type="checkbox"
+              id="bd-intercom"
+              class="bd-checkbox"
+              aria-describedby="bd-intercom-note"
+            >
+            <span class="bd-item-info">
+              <span class="bd-item-name">カメラ付きインターホン</span>
+              <span class="bd-price">目安：30,000円</span>
+              <span class="bd-price-range">20,000円〜50,000円</span>
+              <span id="bd-intercom-note" class="bd-item-note">
+                ※工事費は別途かかります。
+              </span>
+            </span>
+          </label>
+
+          <span class="bd-fixed-quantity">1台</span>
+        </div>
+
+      </div>
+    </fieldset>
+
+    <!-- 屋外・その他 -->
+    <fieldset class="bd-category">
+      <legend class="bd-category-title">3. 屋外・その他の防犯対策</legend>
+
+      <div class="bd-items">
+
+        <!-- 人感センサーライト -->
+        <div class="bd-item"
+             data-name="人感センサーライト"
+             data-average="8000"
+             data-min="3000"
+             data-max="15000"
+             data-max-qty="5">
+
+          <label class="bd-item-label" for="bd-sensor-light">
+            <input
+              type="checkbox"
+              id="bd-sensor-light"
+              class="bd-checkbox"
+            >
+            <span class="bd-item-info">
+              <span class="bd-item-name">人感センサーライト</span>
+              <span class="bd-price">目安：8,000円 / 個</span>
+              <span class="bd-price-range">3,000円〜15,000円</span>
+            </span>
+          </label>
+
+          <div class="bd-quantity">
+            <label class="bd-quantity-label" for="bd-sensor-light-qty">
+              個数（0〜5）
+            </label>
+            <div class="bd-quantity-control">
+              <input
+                type="number"
+                id="bd-sensor-light-qty"
+                class="bd-quantity-input"
+                min="0"
+                max="5"
+                step="1"
+                value="1"
+                inputmode="numeric"
+                disabled
+              >
+              <span class="bd-unit">個</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 防犯カメラ -->
+        <div class="bd-item"
+             data-name="防犯カメラ"
+             data-average="15000"
+             data-min="5000"
+             data-max="30000"
+             data-max-qty="5">
+
+          <label class="bd-item-label" for="bd-security-camera">
+            <input
+              type="checkbox"
+              id="bd-security-camera"
+              class="bd-checkbox"
+            >
+            <span class="bd-item-info">
+              <span class="bd-item-name">防犯カメラ</span>
+              <span class="bd-price">目安：15,000円 / 台</span>
+              <span class="bd-price-range">5,000円〜30,000円</span>
+            </span>
+          </label>
+
+          <div class="bd-quantity">
+            <label class="bd-quantity-label" for="bd-security-camera-qty">
+              台数（0〜5）
+            </label>
+            <div class="bd-quantity-control">
+              <input
+                type="number"
+                id="bd-security-camera-qty"
+                class="bd-quantity-input"
+                min="0"
+                max="5"
+                step="1"
+                value="1"
+                inputmode="numeric"
+                disabled
+              >
+              <span class="bd-unit">台</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 宅配ボックス -->
+        <div class="bd-item"
+             data-name="宅配ボックス"
+             data-average="10000"
+             data-min="3000"
+             data-max="30000">
+
+          <label class="bd-item-label" for="bd-delivery-box">
+            <input
+              type="checkbox"
+              id="bd-delivery-box"
+              class="bd-checkbox"
+            >
+            <span class="bd-item-info">
+              <span class="bd-item-name">宅配ボックス</span>
+              <span class="bd-price">目安：10,000円</span>
+              <span class="bd-price-range">3,000円〜30,000円</span>
+            </span>
+          </label>
+
+          <span class="bd-fixed-quantity">1台</span>
+        </div>
+
+        <!-- 防犯ブザー -->
+        <div class="bd-item"
+             data-name="防犯ブザー"
+             data-average="1500"
+             data-min="1000"
+             data-max="3000"
+             data-max-qty="5">
+
+          <label class="bd-item-label" for="bd-security-buzzer">
+            <input
+              type="checkbox"
+              id="bd-security-buzzer"
+              class="bd-checkbox"
+            >
+            <span class="bd-item-info">
+              <span class="bd-item-name">防犯ブザー</span>
+              <span class="bd-price">目安：1,500円 / 個</span>
+              <span class="bd-price-range">1,000円〜3,000円</span>
+            </span>
+          </label>
+
+          <div class="bd-quantity">
+            <label class="bd-quantity-label" for="bd-security-buzzer-qty">
+              個数（0〜5）
+            </label>
+            <div class="bd-quantity-control">
+              <input
+                type="number"
+                id="bd-security-buzzer-qty"
+                class="bd-quantity-input"
+                min="0"
+                max="5"
+                step="1"
+                value="1"
+                inputmode="numeric"
+                disabled
+              >
+              <span class="bd-unit">個</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </fieldset>
+
+    <!-- エラー表示 -->
+    <div
+      id="bd-error"
+      class="bd-error"
+      role="alert"
+      aria-atomic="true"
+      hidden
+    ></div>
+
+    <!-- 操作ボタン -->
+    <div class="bd-actions">
+      <button
+        type="submit"
+        id="bd-calculate"
+        class="bd-button bd-button-primary"
+        aria-controls="bd-result"
+      >
+        防犯対策の費用を計算する
+      </button>
+
+      <button
+        type="reset"
+        id="bd-reset"
+        class="bd-button bd-button-secondary"
+      >
+        リセット
+      </button>
+    </div>
+
+  </form>
+
+  <!-- 診断結果 -->
+  <div
+    id="bd-result"
+    class="bd-result"
+    role="region"
+    aria-labelledby="bd-result-heading"
+    tabindex="-1"
+    hidden
+  >
+    <h3 id="bd-result-heading" class="bd-result-heading">
+      防犯対策の費用診断結果
+    </h3>
+
+    <div class="bd-result-summary" aria-live="polite" aria-atomic="true">
+      <p class="bd-total-label">合計費用の目安</p>
+
+      <output
+        id="bd-total"
+        class="bd-total"
+        form="bd-form"
+      >0円</output>
+
+      <div class="bd-range-box">
+        <p class="bd-range-label">想定される費用レンジ</p>
+
+        <output
+          id="bd-range"
+          class="bd-range-value"
+          form="bd-form"
+        >0円〜0円</output>
+      </div>
+
+      <p class="bd-result-note">
+        ※製品の価格目安を合計した概算です。工事費・設置費などは含まれていません。
+      </p>
+    </div>
+
+    <!-- 内訳表 -->
+    <h4 id="bd-breakdown-heading" class="bd-breakdown-heading">
+      防犯グッズの費用内訳
+    </h4>
+
+    <div class="bd-table-wrapper">
+      <table class="bd-table" aria-labelledby="bd-breakdown-heading">
+        <thead>
+          <tr>
+            <th scope="col">グッズ名</th>
+            <th scope="col">数量</th>
+            <th scope="col">目安金額</th>
+          </tr>
+        </thead>
+
+        <tbody id="bd-breakdown-body"></tbody>
+
+        <tfoot>
+          <tr>
+            <th scope="row" colspan="2">合計</th>
+            <td id="bd-breakdown-total">0円</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <!-- インターホン選択時の追加注記 -->
+    <p
+      id="bd-installation-note"
+      class="bd-result-note"
+      hidden
+    >
+      ※カメラ付きインターホンの交換・取り付けに必要な工事費は別途かかります。
+    </p>
+
+    <!-- 免責事項 -->
+    <p class="bd-disclaimer">
+      <strong class="bd-disclaimer-title">費用診断についての注意事項</strong>
+      この診断は当サイト掲載の価格目安に基づく概算です。製品や設置条件によって実際の費用は変わります。自治体によっては防犯設備の購入・設置に補助金が出る場合があります（例：費用の3/4・上限3万円程度の自治体あり）。
+    </p>
+  </div>
+
+</section>
+
+<h2>この診断の前提</h2>
+<ul>
+<li>単価は当サイトのグッズガイド掲載の価格目安です。製品ごとに幅があるため、目安（中央値）に加えて最小〜最大のレンジも表示しています。</li>
+<li>工事費・設置費は含みません。カメラ付きインターホンや面格子などは工事費が別途かかる場合があります。</li>
+<li>自治体によっては、防犯カメラや宅配ボックスなどの購入・設置に補助金が出る場合があります（費用の3/4・上限3万円程度の自治体あり）。詳しくは<a href="subsidy-camera.html">防犯カメラの補助金</a>と<a href="subsidy-delivery-box.html">宅配ボックスの補助金・使い方</a>をご覧ください。申請は購入・設置の前が必要な場合が多い点に注意してください。</li>
+<li>対策の優先順位は「窓→玄関→ベランダ・庭」が基本です。どこから固めるかは<a href="goods.html">防犯グッズガイド</a>で解説しています。</li>
+</ul>
+</main>
+<footer class="container">
+    <p>&copy; くらし防犯ナビ</p>
+    <nav class="kurashinavi-network" aria-label="くらしナビの他のガイド" style="margin:1.5em 0;padding:1em;border-top:1px solid #cbd5e1;font-size:0.9em;line-height:1.9;"><strong>くらしナビの他のガイド：</strong> <a href="https://kurashinavi.dpdns.org/hitori/">一人暮らしの初期費用</a> ｜ <a href="https://kurashinavi.dpdns.org/bousai/">防災・備蓄</a> ｜ <a href="https://kurashinavi.dpdns.org/sougi/">葬儀の費用と手続き</a> ｜ <a href="https://kurashinavi.dpdns.org/furusato/">ふるさと納税</a> ｜ <a href="https://kurashinavi.dpdns.org/shaken/">車検の費用</a> ｜ <a href="https://kurashinavi.dpdns.org/mattress/">マットレスの選び方</a> ｜ <a href="https://kurashinavi.dpdns.org/kashitsuki/">加湿器の選び方</a></nav>
+    </footer>
+
+    <script>
+(function () {
+  "use strict";
+
+  const root = document.getElementById("bouhan-diagnosis");
+
+  if (!root || root.dataset.bdInitialized === "true") {
+    return;
+  }
+
+  root.dataset.bdInitialized = "true";
+
+  const form = root.querySelector("#bd-form");
+  const errorElement = root.querySelector("#bd-error");
+  const resultElement = root.querySelector("#bd-result");
+  const totalElement = root.querySelector("#bd-total");
+  const rangeElement = root.querySelector("#bd-range");
+  const breakdownBody = root.querySelector("#bd-breakdown-body");
+  const breakdownTotal = root.querySelector("#bd-breakdown-total");
+  const installationNote = root.querySelector("#bd-installation-note");
+
+  const items = Array.from(
+    root.querySelectorAll(".bd-item")
+  ).map(function (element) {
+    return {
+      element: element,
+      name: element.dataset.name,
+      average: Number(element.dataset.average),
+      min: Number(element.dataset.min),
+      max: Number(element.dataset.max),
+      maxQuantity: element.hasAttribute("data-max-qty")
+        ? Number(element.dataset.maxQty)
+        : 1,
+      checkbox: element.querySelector(".bd-checkbox"),
+      quantityInput: element.querySelector(".bd-quantity-input")
+    };
+  });
+
+  const numberFormatter = new Intl.NumberFormat("ja-JP", {
+    maximumFractionDigits: 0
+  });
+
+  function formatYen(value) {
+    return numberFormatter.format(value) + "円";
+  }
+
+  function showError(message) {
+    errorElement.textContent = message;
+    errorElement.hidden = false;
+    resultElement.hidden = true;
+  }
+
+  function clearError() {
+    errorElement.textContent = "";
+    errorElement.hidden = true;
+
+    items.forEach(function (item) {
+      item.element.classList.remove("bd-invalid");
+
+      if (item.quantityInput) {
+        item.quantityInput.removeAttribute("aria-invalid");
+        item.quantityInput.removeAttribute("aria-describedby");
+      }
+    });
+  }
+
+  function hideResult() {
+    resultElement.hidden = true;
+  }
+
+  function clearResult() {
+    hideResult();
+
+    totalElement.textContent = "0円";
+    rangeElement.textContent = "0円〜0円";
+    breakdownTotal.textContent = "0円";
+    breakdownBody.textContent = "";
+    installationNote.hidden = true;
+  }
+
+  function syncItemState(item) {
+    const isChecked = item.checkbox.checked;
+
+    item.element.classList.toggle("bd-selected", isChecked);
+
+    if (item.quantityInput) {
+      item.quantityInput.disabled = !isChecked;
+    }
+  }
+
+  function getQuantity(item) {
+    if (!item.checkbox.checked) {
+      return {
+        valid: true,
+        quantity: 0
+      };
+    }
+
+    if (!item.quantityInput) {
+      return {
+        valid: true,
+        quantity: 1
+      };
+    }
+
+    const input = item.quantityInput;
+    const rawValue = input.value.trim();
+    const quantity = input.valueAsNumber;
+
+    if (
+      rawValue === "" ||
+      input.validity.badInput ||
+      input.validity.rangeUnderflow ||
+      input.validity.rangeOverflow ||
+      input.validity.stepMismatch ||
+      !Number.isFinite(quantity) ||
+      !Number.isInteger(quantity) ||
+      quantity < 0 ||
+      quantity > item.maxQuantity
+    ) {
+      return {
+        valid: false,
+        quantity: 0
+      };
+    }
+
+    return {
+      valid: true,
+      quantity: quantity
+    };
+  }
+
+  function appendBreakdownRow(name, quantity, amount) {
+    const row = root.ownerDocument.createElement("tr");
+    const nameCell = root.ownerDocument.createElement("td");
+    const quantityCell = root.ownerDocument.createElement("td");
+    const amountCell = root.ownerDocument.createElement("td");
+
+    nameCell.textContent = name;
+    quantityCell.textContent = numberFormatter.format(quantity);
+    amountCell.textContent = formatYen(amount);
+
+    row.appendChild(nameCell);
+    row.appendChild(quantityCell);
+    row.appendChild(amountCell);
+
+    breakdownBody.appendChild(row);
+  }
+
+  function scrollToResult() {
+    resultElement.focus({
+      preventScroll: true
+    });
+
+    const reduceMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    resultElement.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start"
+    });
+  }
+
+  function calculate() {
+    clearError();
+    clearResult();
+
+    let totalAverage = 0;
+    let totalMin = 0;
+    let totalMax = 0;
+    let totalQuantity = 0;
+    let hasIntercom = false;
+
+    const selectedItems = [];
+
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      const quantityResult = getQuantity(item);
+
+      if (!quantityResult.valid) {
+        item.element.classList.add("bd-invalid");
+
+        item.quantityInput.setAttribute(
+          "aria-invalid",
+          "true"
+        );
+
+        item.quantityInput.setAttribute(
+          "aria-describedby",
+          "bd-error"
+        );
+
+        showError(
+          item.name +
+          "の数量は、0〜" +
+          item.maxQuantity +
+          "の整数で入力してください。"
+        );
+
+        item.quantityInput.focus();
+        return;
+      }
+
+      const quantity = quantityResult.quantity;
+
+      if (quantity === 0) {
+        continue;
+      }
+
+      const averageAmount = item.average * quantity;
+      const minAmount = item.min * quantity;
+      const maxAmount = item.max * quantity;
+
+      totalAverage += averageAmount;
+      totalMin += minAmount;
+      totalMax += maxAmount;
+      totalQuantity += quantity;
+
+      selectedItems.push({
+        name: item.name,
+        quantity: quantity,
+        amount: averageAmount
+      });
+
+      if (item.checkbox.id === "bd-intercom") {
+        hasIntercom = true;
+      }
+    }
+
+    if (totalQuantity === 0) {
+      showError("対策グッズを1つ以上選んでください");
+
+      const firstCheckedItem = items.find(function (item) {
+        return item.checkbox.checked && item.quantityInput;
+      });
+
+      if (firstCheckedItem) {
+        firstCheckedItem.quantityInput.focus();
+      } else if (items.length > 0) {
+        items[0].checkbox.focus();
+      }
+
+      return;
+    }
+
+    totalElement.textContent = formatYen(totalAverage);
+
+    rangeElement.textContent =
+      formatYen(totalMin) + " 〜 " + formatYen(totalMax);
+
+    selectedItems.forEach(function (item) {
+      if (item.amount > 0) {
+        appendBreakdownRow(
+          item.name,
+          item.quantity,
+          item.amount
+        );
+      }
+    });
+
+    breakdownTotal.textContent = formatYen(totalAverage);
+
+    installationNote.hidden = !hasIntercom;
+
+    resultElement.hidden = false;
+
+    scrollToResult();
+  }
+
+  items.forEach(function (item) {
+    syncItemState(item);
+
+    item.checkbox.addEventListener("change", function () {
+      syncItemState(item);
+      clearError();
+      hideResult();
+    });
+
+    if (item.quantityInput) {
+      item.quantityInput.addEventListener("input", function () {
+        clearError();
+        hideResult();
+      });
+    }
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    calculate();
+  });
+
+  form.addEventListener("reset", function (event) {
+    event.preventDefault();
+
+    items.forEach(function (item) {
+      item.checkbox.checked = false;
+
+      if (item.quantityInput) {
+        item.quantityInput.value = "1";
+      }
+
+      syncItemState(item);
+    });
+
+    clearError();
+    clearResult();
+  });
+
+  clearError();
+  clearResult();
+
+})();
+</script>
+
+</body>
+    </html>
+    
