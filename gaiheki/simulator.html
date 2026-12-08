@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外壁塗装の費用シミュレーター｜延床面積と塗料グレードで総額の目安を試算｜くらしナビ 外壁塗装費用ナビ</title>
+<meta name="description" content="延床面積（20〜50坪）と塗料グレード（ウレタン／シリコン／ラジカル制御／フッ素／無機）、屋根の同時塗装の有無から、外壁塗装の総額の目安を試算します。坪数別の費用相場をもとにした簡易シミュレーターです。">
+<link rel="canonical" href="https://kurashinavi.dpdns.org/gaiheki/simulator.html">
+<meta property="og:title" content="外壁塗装の費用シミュレーター｜延床面積と塗料グレードで総額の目安を試算｜くらしナビ 外壁塗装費用ナビ">
+<meta property="og:description" content="延床面積（20〜50坪）と塗料グレード（ウレタン／シリコン／ラジカル制御／フッ素／無機）、屋根の同時塗装の有無から、外壁塗装の総額の目安を試算します。坪数別の費用相場をもとにした簡易シミュレーターです。">
+<meta property="og:url" content="https://kurashinavi.dpdns.org/gaiheki/simulator.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="くらしナビ 外壁塗装費用ナビ">
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{"@type": "ListItem", "position": 1, "name": "くらしナビ 外壁塗装費用ナビ", "item": "https://kurashinavi.dpdns.org/gaiheki/"},
+{"@type": "ListItem", "position": 2, "name": "外壁塗装の費用シミュレーター", "item": "https://kurashinavi.dpdns.org/gaiheki/simulator.html"}
+]
+}
+</script>
+<style>
+:root {
+--primary: #1e40af;
+--primary-dark: #1e3a8a;
+--primary-light: #dbeafe;
+--bg-body: #f8fafc;
+--bg-card: #ffffff;
+--text-main: #1e293b;
+--text-muted: #475569;
+--border: #e2e8f0;
+--accent: #0d9488;
+--warn-bg: #fff7ed;
+--warn-border: #fdba74;
+}
+* { box-sizing: border-box;}
+body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif; line-height: 1.75; color: var(--text-main); background-color: var(--bg-body); -webkit-text-size-adjust: 100%;}
+a { color: var(--primary-dark); text-decoration: underline;}
+a:hover { color: var(--primary); text-decoration: none;}
+header { background-color: var(--bg-card); border-bottom: 1px solid var(--border); padding: 16px 0;}
+.container { width: 100%; max-width: 900px; margin: 0 auto; padding: 0 16px;}
+.site-title { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--primary-dark);}
+.site-title a { text-decoration: none; color: inherit;}
+.header-nav { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.9rem;}
+.header-nav a { text-decoration: none; color: var(--text-muted); font-weight: 500; padding: 4px 0;}
+.header-nav a:hover { color: var(--primary-dark); text-decoration: underline;}
+main { background-color: var(--bg-card); margin: 20px auto; padding: 24px 20px; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04);}
+@media (min-width: 640px) { main { padding: 36px 40px; margin: 28px auto;}}
+h1 { font-size: 1.5rem; line-height: 1.4; margin-top: 0; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 3px solid var(--primary); color: #0f172a;}
+@media (min-width: 640px) { h1 { font-size: 1.85rem;}}
+h2 { font-size: 1.3rem; line-height: 1.4; margin-top: 40px; margin-bottom: 16px; padding: 10px 14px; background-color: var(--primary-light); border-left: 5px solid var(--primary); border-radius: 0 4px 4px 0; color: #0f172a;}
+h3 { font-size: 1.1rem; line-height: 1.45; margin-top: 28px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--primary-dark);}
+p { margin-top: 0; margin-bottom: 16px;}
+ul, ol { margin-top: 0; margin-bottom: 18px; padding-left: 22px;}
+li { margin-bottom: 8px;}
+.ad-notice { font-size: 0.85rem; color: var(--text-muted); background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; margin-bottom: 20px;}
+.note-box { background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 16px 18px; margin: 18px 0; font-size: 0.95rem;}
+.note-box-title { font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; display: block;}
+.table-wrap { width: 100%; overflow-x: auto; margin: 20px 0; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 6px;}
+table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 0.94rem; background-color: #ffffff;}
+th, td { padding: 12px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); text-align: left; vertical-align: top;}
+th:last-child, td:last-child { border-right: none;}
+tr:last-child td { border-bottom: none;}
+th { background-color: #f1f5f9; font-weight: 700; color: #0f172a;}
+.btn-link { display: inline-block; background-color: var(--primary); color: #ffffff!important; text-decoration: none!important; padding: 10px 18px; border-radius: 5px; font-weight: 700; font-size: 0.92rem; margin-top: 6px; margin-right: 8px;}
+.btn-link:hover { background-color: var(--primary-dark);}
+.btn-outline { display: inline-block; background-color: #ffffff; color: var(--primary-dark)!important; border: 1px solid var(--primary); text-decoration: none!important; padding: 9px 16px; border-radius: 5px; font-weight: 700; font-size: 0.92rem; margin-top: 6px; margin-right: 8px;}
+.btn-outline:hover { background-color: var(--primary-light);}
+.sim-form { border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin: 20px 0; background-color: #fbfcfe;}
+.sim-form .fgroup { margin-bottom: 22px;}
+.sim-form .fgroup:last-of-type { margin-bottom: 6px;}
+.sim-form label.lab, .sim-form span.lab { display: block; font-weight: 700; margin-bottom: 8px; color: #0f172a;}
+.sim-form select { width: 100%; max-width: 420px; padding: 11px; font-size: 1rem; border: 1px solid #cbd5e1; border-radius: 6px; background-color: #ffffff; color: var(--text-main);}
+.pickrow { display: flex; flex-wrap: wrap; gap: 10px;}
+.pickrow label { border: 1px solid #cbd5e1; border-radius: 6px; padding: 9px 14px; background-color: #ffffff; cursor: pointer; font-size: 0.95rem;}
+.pickrow input { margin-right: 6px;}
+.fhint { font-size: 0.85rem; color: var(--text-muted); margin: 8px 0 0;}
+.calc-btn { display: block; width: 100%; max-width: 420px; background-color: var(--primary); color: #ffffff; border: 0; padding: 14px; font-size: 1rem; font-weight: 700; border-radius: 6px; cursor: pointer; margin-top: 10px;}
+.calc-btn:hover { background-color: var(--primary-dark);}
+.result-box { background-color: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 20px; margin: 20px 0;}
+.result-box .big { font-size: 1.45rem; font-weight: 700; color: #0f172a;}
+footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color: var(--text-muted);}
+
+.sim-form fieldset { border: 0; padding: 0; margin: 0 0 22px; }
+.sim-form legend { font-weight: 700; margin-bottom: 8px; color: #0f172a; padding: 0; }
+.sim-form .fgroup > label { display: block; font-weight: 700; margin-bottom: 8px; color: #0f172a; }
+#paintError { color: #b91c1c; font-weight: 700; margin-top: 12px; }
+</style>
+</head>
+<body>
+<header>
+<div class="container">
+<p class="site-title"><a href="index.html">くらしナビ 外壁塗装費用ナビ</a></p>
+<nav class="header-nav" aria-label="メインナビゲーション">
+<a href="index.html">トップページ</a>
+<a href="simulator.html">費用シミュレーター</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<p class="ad-notice">当サイトはアフィリエイト広告を利用しています。ページ内の表記のあるリンクは広告リンクで、リンク先での申込み等により運営者が報酬を受け取る場合があります。</p>
+<h1>外壁塗装の費用シミュレーター｜延床面積と塗料グレードで総額の目安を試算</h1>
+<p>延床面積（坪数）と塗料グレードを選ぶだけで、外壁塗装にかかる総額の目安を試算します。基礎額は坪数別の費用相場（シリコン系塗料の場合）をもとに、グレードごとの価格差を係数で調整した簡易試算です。<strong>実際の金額は外壁の状態や建物の形状、業者によって異なります。</strong>相場の全体像は<a href="index.html">外壁塗装の費用相場トップページ</a>にまとめています。</p>
+<section>
+<h2>試算フォーム</h2>
+<form class="sim-form" id="paintSimForm">
+  <div class="fgroup">
+    <label class="lab" for="paintArea">延床面積</label>
+    <select id="paintArea" name="area" required>
+      <option value="20">20坪</option>
+      <option value="25">25坪</option>
+      <option value="30" selected>30坪</option>
+      <option value="35">35坪</option>
+      <option value="40">40坪</option>
+      <option value="50">50坪</option>
+    </select>
+  </div>
+  <fieldset class="fgroup">
+    <legend>塗料グレード</legend>
+    <div class="pickrow">
+      <label><input type="radio" name="grade" value="urethane" required> ウレタン</label>
+      <label><input type="radio" name="grade" value="silicon" checked> シリコン</label>
+      <label><input type="radio" name="grade" value="radical"> ラジカル制御</label>
+      <label><input type="radio" name="grade" value="fluorine"> フッ素</label>
+      <label><input type="radio" name="grade" value="inorganic"> 無機</label>
+    </div>
+  </fieldset>
+  <div class="fgroup">
+    <div class="pickrow">
+      <label><input type="checkbox" name="roof" value="1"> 屋根も同時塗装</label>
+    </div>
+  </div>
+  <button type="submit" class="calc-btn">費用を計算する</button>
+  <p id="paintError" role="alert" hidden></p>
+</form>
+<div id="resultBox" class="result-box" hidden aria-live="polite" aria-atomic="true">
+  <h3>外壁塗装の費用目安</h3>
+  <p><strong id="paintRange" class="big"></strong></p>
+  <p><small id="paintBreakdown"></small></p>
+  <p><small>この試算は一般的な費用相場をもとにした目安です。実際の金額は外壁の状態・立地・業者により異なります。</small></p>
+</div>
+<script>
+(() => {
+  'use strict';
+  const form = document.getElementById('paintSimForm');
+  const result = document.getElementById('resultBox');
+  const range = document.getElementById('paintRange');
+  const breakdown = document.getElementById('paintBreakdown');
+  const error = document.getElementById('paintError');
+  const base = new Map([[20,70],[25,82.5],[30,102.5],[35,117.5],[40,135],[50,165]]);
+  const grades = new Map([
+    ['urethane', {label:'ウレタン', factor:0.85}],
+    ['silicon', {label:'シリコン', factor:1.0}],
+    ['radical', {label:'ラジカル制御', factor:1.05}],
+    ['fluorine', {label:'フッ素', factor:1.25}],
+    ['inorganic', {label:'無機', factor:1.35}]
+  ]);
+  const format = new Intl.NumberFormat('ja-JP', {maximumFractionDigits:1});
+  function hideResult() {
+    result.hidden = true;
+    result.style.display = 'none';
+    range.textContent = '';
+    breakdown.textContent = '';
+  }
+  function clear() {
+    hideResult();
+    error.hidden = true;
+    error.textContent = '';
+  }
+  function showError() {
+    hideResult();
+    error.textContent = '延床面積と塗料グレードを選択してください。';
+    error.hidden = false;
+  }
+  clear();
+  form.addEventListener('change', clear);
+  form.addEventListener('invalid', showError, true);
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    clear();
+    const data = new FormData(form);
+    const area = Number(data.get('area'));
+    const grade = grades.get(data.get('grade'));
+    if (!form.checkValidity() || !base.has(area) || !grade) {
+      showError();
+      return;
+    }
+    const hasRoof = data.has('roof');
+    const baseAmount = base.get(area);
+    // 0.01万円単位の整数で計算し、浮動小数点の丸め誤差を回避
+    const baseHundred = Math.round(baseAmount * 100);
+    const factorHundred = Math.round(grade.factor * 100);
+    const roofAmount = hasRoof ? area : 0;
+    // 0.0001万円単位の整数（途中では丸めない）
+    const total = baseHundred * factorHundred + roofAmount * 10000;
+    const low = Math.round(total * 85 / 1000000);
+    const high = Math.round(total * 115 / 1000000);
+    range.textContent = format.format(low) + '万円〜' + format.format(high) + '万円';
+    breakdown.textContent = '基礎額：' + format.format(baseAmount) + '万円 ／ グレード：' + grade.label + '（×' + grade.factor.toFixed(2) + '） ／ 屋根加算：' + (hasRoof ? 'あり（+' + format.format(roofAmount) + '万円）' : 'なし（0万円）');
+    result.hidden = false;
+    result.style.removeProperty('display');
+  });
+})();
+</script>
+
+</section>
+<section>
+<h2>試算の前提</h2>
+<ul>
+<li>基礎額（シリコン系）：20坪70万円／25坪82.5万円／30坪102.5万円／35坪117.5万円／40坪135万円／50坪165万円を中央値とし、±15%の幅で表示します。</li>
+<li>塗料グレードの係数は、塗料の平米単価の相場差（ウレタン1,700〜2,500円・シリコン2,300〜3,500円・フッ素3,500〜4,800円・無機3,500〜5,500円／㎡）をもとに設定しています。</li>
+<li>屋根の同時塗装は、延床1坪あたり約1万円の追加を目安として加算します。</li>
+<li>足場・高圧洗浄・養生などの付帯工事は基礎額に含めた前提です。シーリングの打ち替え範囲や下地補修の量によっては追加費用がかかります。</li>
+</ul>
+</section>
+<section>
+<h2>このサイトについて・免責事項</h2>
+<p>掲載している費用は、一般に公開されている外壁塗装の費用相場（坪数別・塗料グレード別）をもとにした目安です。実際の金額は建物の状態・形状・立地・業者によって大きく異なります。契約前に、必ず複数の業者から見積もりを取り、内訳と条件をご確認ください。最終更新：2026年12月8日。</p>
+</section>
+</main>
+<footer class="container">
+<p>&copy; くらしナビ 外壁塗装費用ナビ</p>
+<nav class="kurashinavi-network" aria-label="くらしナビの他のガイド" style="margin:1.5em 0;padding:1em;border-top:1px solid #cbd5e1;font-size:0.9em;line-height:1.9;"><strong>くらしナビの他のガイド：</strong> <a href="https://kurashinavi.dpdns.org/ihin/">遺品整理・生前整理</a> ｜ <a href="https://kurashinavi.dpdns.org/fuyouhin/">不用品回収の費用</a> ｜ <a href="https://kurashinavi.dpdns.org/amamori/">雨漏り修理の費用</a> ｜ <a href="https://kurashinavi.dpdns.org/kyutoki/">給湯器の交換費用</a> ｜ <a href="https://kurashinavi.dpdns.org/souzoku/">相続の手続きと費用</a> ｜ <a href="https://kurashinavi.dpdns.org/furusato/">ふるさと納税</a> ｜ <a href="https://kurashinavi.dpdns.org/shaken/">車検の費用</a></nav>
+</footer>
+</body>
+</html>
