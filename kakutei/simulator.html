@@ -3,24 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>還付金シミュレーター｜2026年分（令和8年分）の還付見込み額を簡易試算｜くらしナビ 確定申告ガイド</title>
-<meta name="description" content="給与収入・源泉徴収額・医療費・ふるさと納税・副業所得を入力すると、2026年分（令和8年分）の確定申告の還付見込み額を簡易試算します。令和8年分の基礎控除（最高104万円）と給与所得控除（最低74万円）を反映。">
+<title>2026年分の還付金シミュレーター｜給与所得者の所得税を簡易試算｜くらしナビ</title>
+<meta name="description" content="給与・源泉徴収税額などから、2026年分（令和8年分）の所得税と復興特別所得税の概算差額を試算。医療費控除などの計算内訳、対象外のケースと国税庁の確認先も案内します。">
 <link rel="canonical" href="https://kurashinavi.dpdns.org/kakutei/simulator.html">
-<meta property="og:title" content="還付金シミュレーター｜2026年分（令和8年分）">
-<meta property="og:description" content="還付見込み額を簡易試算。令和8年分の基礎控除・給与所得控除を反映した計算式で試算します。">
+<meta property="og:title" content="2026年分の還付金シミュレーター｜給与所得者の所得税を簡易試算｜くらしナビ">
+<meta property="og:description" content="給与・源泉徴収税額などから、2026年分（令和8年分）の所得税と復興特別所得税の概算差額を試算します。">
 <meta property="og:url" content="https://kurashinavi.dpdns.org/kakutei/simulator.html">
 <meta property="og:type" content="article">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "還付金シミュレーター｜2026年分（令和8年分）の還付見込み額を簡易試算", "dateModified": "2026-12-07", "url": "https://kurashinavi.dpdns.org/kakutei/simulator.html", "publisher": {"@type": "Organization", "name": "くらしナビ編集部"}}
+{"@context": "https://schema.org", "@type": "Article", "headline": "2026年分の還付金シミュレーター｜給与所得者の所得税を簡易試算", "dateModified": "2026-12-09", "url": "https://kurashinavi.dpdns.org/kakutei/simulator.html", "publisher": {"@type": "Organization", "name": "くらしナビ編集部"}}
 </script>
 <script type="application/ld+json">
 {
- "@context": "https://schema.org",
- "@type": "BreadcrumbList",
- "itemListElement": [
-  {"@type": "ListItem", "position": 1, "name": "くらしナビ 確定申告ガイド", "item": "https://kurashinavi.dpdns.org/kakutei/"},
-  {"@type": "ListItem", "position": 2, "name": "還付金シミュレーター", "item": "https://kurashinavi.dpdns.org/kakutei/simulator.html"}
- ]
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{"@type": "ListItem", "position": 1, "name": "くらしナビ 確定申告ガイド", "item": "https://kurashinavi.dpdns.org/kakutei/"},
+{"@type": "ListItem", "position": 2, "name": "還付金シミュレーター", "item": "https://kurashinavi.dpdns.org/kakutei/simulator.html"}
+]
 }
 </script>
 <style>
@@ -91,51 +91,65 @@ th { background-color: #f1f5f9; font-weight: 700; color: #0f172a;}
 .btn-outline:hover { background-color: var(--primary-light);}
 .operator-notice { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-muted);}
 footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color: var(--text-muted);}
- 
+
 .simform{background:#fff;border:1px solid var(--border);border-radius:8px;padding:20px;margin:24px 0}
-.simform .field{display:grid;gap:6px;margin:0 0 18px}
+.simform.field{display:grid;gap:6px;margin:0 0 18px}
 .simform label{font-weight:700}
-.simform .hint{color:var(--text-muted);font-size:.88rem}
-.simform .optional{color:var(--text-muted);font-size:.85rem;font-weight:400}
+.simform.hint{color:var(--text-muted);font-size:.88rem}
+.simform.optional{color:var(--text-muted);font-size:.85rem;font-weight:400}
 .simform input[type=number]{width:100%;max-width:440px;min-height:48px;border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;font:inherit;background:#fff}
 .simform input[type=number]:focus{outline:3px solid rgba(30,64,175,.25);border-color:var(--primary)}
+.simform fieldset{border:1px solid #cbd5e1;border-radius:8px;padding:12px 16px;margin:0 0 18px}
+.simform legend{font-weight:700;padding:0 6px}
+.simform.check{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:8px 0}
+.simform.check input{margin-top:6px}
 .simform button{display:block;width:100%;max-width:440px;background:var(--primary);color:#fff;border:0;border-radius:8px;padding:14px;font:inherit;font-weight:700;cursor:pointer}
 .simform button:hover{background:var(--primary-dark)}
 .sim-error{display:none;background:#fef2f2;color:#b42318;border:1px solid #f0b8b3;border-radius:8px;padding:12px 14px;font-weight:700;margin:0 0 16px}
 .sim-error.show{display:block}
 .resultbox{display:none;background:#eff6ff;border-left:5px solid var(--primary);padding:20px 24px;margin:24px 0}
 .resultbox.show{display:block}
-.resultbox .amount{font-size:clamp(1.7rem,6vw,2.4rem);font-weight:900;line-height:1.25;margin:6px 0 10px}
+.resultbox.amount{font-size:clamp(1.7rem,6vw,2.4rem);font-weight:900;line-height:1.25;margin:6px 0 10px}
 .resultbox dl{display:grid;gap:8px;margin:12px 0 0}
-.resultbox .row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #dbeafe;padding-bottom:7px}
-.resultbox .row:last-child{border-bottom:0}
+.resultbox.row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #dbeafe;padding-bottom:7px}
+.resultbox.row:last-child{border-bottom:0}
 .resultbox dt{color:var(--text-muted)}
 .resultbox dd{margin:0;font-weight:700;text-align:right}
+.scopebox{display:none;background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:8px;padding:20px 24px;margin:24px 0}
+.scopebox.show{display:block}
 .note-small{font-size:.88rem;color:var(--text-muted)}
 </style>
 </head>
 <body>
 <header>
 <div class="container">
-<p class="site-title"><a href="index.html">くらしナビ 確定申告ガイド</a></p>
+<p class="site-title"><a href="./">くらしナビ 確定申告ガイド</a></p>
 <nav class="header-nav" aria-label="メインナビゲーション">
- <a href="index.html">トップページ</a>
- <a href="fukugyo.html">副業の確定申告</a>
- <a href="iryouhi.html">医療費控除</a>
- <a href="simulator.html" aria-current="page">還付金シミュレーター</a>
- <a href="shorui.html">必要書類チェックリスト</a>
- <a href="etax.html">e-Tax・スマホ申告</a>
- <a href="software.html">会計ソフト比較</a>
+<a href="./">トップページ</a>
+<a href="fukugyo.html">副業の確定申告</a>
+<a href="iryouhi.html">医療費控除</a>
+<a href="simulator.html" aria-current="page">還付金シミュレーター</a>
+<a href="shorui.html">必要書類チェックリスト</a>
+<a href="etax.html">e-Tax・スマホ申告</a>
+<a href="software.html">会計ソフト比較</a>
 </nav>
 </div>
 </header>
 <main class="container">
 
-<p class="breadcrumb"><a href="https://kurashinavi.dpdns.org/">くらしナビ</a> ＞ <a href="index.html">確定申告ガイド</a> ＞ 還付金シミュレーター</p>
-<h1>還付金シミュレーター｜2026年分（令和8年分）の還付見込み額を簡易試算</h1>
-<p>給与収入と源泉徴収された所得税額、医療費、ふるさと納税、副業の所得などを入力すると、2026年分（令和8年分）の確定申告で戻ってくる還付金の見込み額を簡易計算します。令和8年分の改正（基礎控除の最高104万円、給与所得控除の最低保障額74万円）を反映しています。運営者は税理士ではないため、個別の税務判断は税務署または税理士にご相談ください。</p>
-<div class="answer" style="background:var(--primary-light);border-left:5px solid var(--primary);padding:16px 20px;margin:20px 0">
-<p style="margin:0"><strong>このツールの位置づけ：</strong>あくまで<strong>簡易計算による目安</strong>です。社会保険料控除・扶養控除・配偶者控除などは計算に含めていないため、実際の還付額とは差が出ます。正確な金額は国税庁の「確定申告書等作成コーナー」かe-Taxでご確認ください。</p>
+<p class="breadcrumb"><a href="https://kurashinavi.dpdns.org/">くらしナビ</a> ＞ <a href="./">確定申告ガイド</a> ＞ 還付金シミュレーター</p>
+<h1>2026年分の還付金シミュレーター｜給与所得者向け</h1>
+<p>給与収入と源泉徴収税額、社会保険料額などから、2026年分（令和8年分）の所得税と復興特別所得税の概算の差額（還付方向か、追加納付方向か）を試算する、給与所得者向けの簡易シミュレーターです。</p>
+
+<section>
+<h2>このシミュレーターの対象</h2>
+<p>対象は、日本国内に住所などがある居住者で、所得が<strong>給与所得と、総合課税の雑所得（副業など）のみ</strong>の人です。計算に含める控除は、社会保険料控除・基礎控除・医療費控除・寄附金控除（ふるさと納税など）のみです。</p>
+<p>次のケースは対象外です。事業所得・年金所得・分離課税の所得がある人、予定納税をした人、住宅ローン控除を受ける人、扶養控除・配偶者控除・所得金額調整控除など本ツール未対応の控除を受ける人は、計算値を出さず、国税庁の確定申告書等作成コーナーをご案内します。このチェックは、申告が必要かどうかや控除が使えるかどうかを判定するものではありません。</p>
+</section>
+
+<div class="note-box">
+<span class="note-box-title">ご利用の前に</span>
+<p style="margin-bottom:0">本シミュレーターは簡易計算による目安です。住民税や、住宅ローン控除・扶養控除など未対応の控除は反映しません。申告の要否や実際の還付・納付額は判定できません。正確な金額は国税庁の確定申告書等作成コーナーまたは税理士でご確認ください。</p>
 </div>
 
 <form class="simform" id="simForm" novalidate>
@@ -145,70 +159,102 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
 <span class="hint">源泉徴収票の「支払金額」です。単位は円。</span>
 </div>
 <div class="field">
-<label for="withholding">源泉徴収された所得税額</label>
+<label for="withholding">源泉徴収税額</label>
 <input id="withholding" type="number" inputmode="numeric" min="0" step="1" placeholder="例：150000" required>
 <span class="hint">源泉徴収票の「源泉徴収税額」です。</span>
 </div>
 <div class="field">
-<label for="medical">医療費の自己負担総額</label>
-<input id="medical" type="number" inputmode="numeric" min="0" step="1" placeholder="例：150000">
-<span class="hint">保険金などで補填された分を差し引いた金額。医療費控除は10万円（所得の5%の方が低い場合はその額）を超えた分が対象です。</span>
+<label for="social">社会保険料の金額</label>
+<input id="social" type="number" inputmode="numeric" min="0" step="1" placeholder="例：700000" required>
+<span class="hint">源泉徴収票の「社会保険料等の金額」です。ない場合は0を入力してください。</span>
 </div>
 <div class="field">
-<label for="donation">ふるさと納税の寄付総額</label>
-<input id="donation" type="number" inputmode="numeric" min="0" step="1" placeholder="例：50000">
-<span class="hint">所得税分の寄付金控除として計算します（住民税分の控除は翌年度の住民税で調整され、この試算には含みません）。</span>
-</div>
-<div class="field">
-<label for="sideIncome">副業の所得（収入−経費）</label>
+<label for="sideIncome">副業の雑所得（収入−経費） <span class="optional">（任意）</span></label>
 <input id="sideIncome" type="number" inputmode="numeric" step="1" placeholder="例：200000">
-<span class="hint">損失の場合はマイナスで入力してください。</span>
+<span class="hint">赤字の場合はマイナスで入力してください。雑所得の赤字は、給与所得からは差し引かれません（合計所得には0として扱います）。</span>
 </div>
 <div class="field">
-<label for="mortgage">住宅ローン年末残高 <span class="optional">（任意）</span></label>
-<input id="mortgage" type="number" inputmode="numeric" min="0" step="1" placeholder="例：20000000">
-<span class="hint">住宅ローン控除は残高×0.7%で簡易計算します（借入限度額の区分などは反映していません）。</span>
+<label for="medical">医療費控除の対象になる医療費 <span class="optional">（任意）</span></label>
+<input id="medical" type="number" inputmode="numeric" min="0" step="1" placeholder="例：120000">
+<span class="hint">保険金などで補てんされた金額を差し引いた後の金額を入力してください。控除額は、対象医療費から10万円（総所得金額等の5%の方が低い場合はその額）を差し引いた金額で、上限は200万円です。</span>
 </div>
+<div class="field">
+<label for="donation">ふるさと納税などの寄附金の額 <span class="optional">（任意）</span></label>
+<input id="donation" type="number" inputmode="numeric" min="0" step="1" placeholder="例：50000">
+<span class="hint">所得税の寄附金控除として計算します。控除額は、寄附金の額（総所得金額等の40%が上限）から2,000円を差し引いた金額です。住民税分の控除はこの試算には含みません。</span>
+</div>
+<fieldset>
+<legend>対象外のケースに当てはまるものがあればチェックしてください</legend>
+<label class="check"><input type="checkbox" class="outscope" value="housing"> 住宅ローン控除を受ける（受ける見込みがある）</label>
+<label class="check"><input type="checkbox" class="outscope" value="othertype"> 事業所得・年金所得・分離課税の所得がある、または予定納税をした</label>
+<label class="check"><input type="checkbox" class="outscope" value="otherded"> 扶養控除・配偶者控除・所得金額調整控除など、本ツール未対応の控除を受ける</label>
+</fieldset>
 <p class="sim-error" id="simError" role="alert" tabindex="-1"></p>
-<button type="submit">還付見込み額を計算する</button>
+<button type="submit">概算の差額を試算する</button>
 <p style="margin:12px 0 0"><button type="reset" style="background:#edf1f4;color:var(--text-main)">入力をリセット</button></p>
 </form>
 
+<div class="scopebox" id="scopeBox" aria-live="polite">
+<strong>このシミュレーターでは計算できません</strong>
+<p>チェックしたケースは本ツールの対象外のため、計算値は表示しません。正確な金額は、国税庁の「確定申告書等作成コーナー」でご確認ください。この案内は、申告の要否や控除の適用を判定するものではありません。</p>
+<p style="margin-bottom:0"><a class="btn-link" href="https://www.keisan.nta.go.jp/" target="_blank" rel="noopener">国税庁「確定申告書等作成コーナー」</a></p>
+</div>
+
 <div class="resultbox" id="resultBox" aria-live="polite">
-<strong id="resultMsg">還付見込み額（目安）</strong>
+<strong id="resultMsg">試算結果</strong>
 <p class="amount" id="amount"></p>
-<details>
+<details open>
 <summary style="font-weight:700;cursor:pointer">計算の内訳</summary>
 <dl>
 <div class="row"><dt>給与所得</dt><dd id="outSalaryIncome"></dd></div>
-<div class="row"><dt>副業の所得</dt><dd id="outSideIncome"></dd></div>
-<div class="row"><dt>所得合計</dt><dd id="outTotalIncome"></dd></div>
+<div class="row"><dt>雑所得（合計所得に含める額）</dt><dd id="outSideIncome"></dd></div>
+<div class="row"><dt>合計所得金額</dt><dd id="outTotalIncome"></dd></div>
+<div class="row"><dt>社会保険料控除</dt><dd id="outSocial"></dd></div>
 <div class="row"><dt>基礎控除</dt><dd id="outBasic"></dd></div>
 <div class="row"><dt>医療費控除額</dt><dd id="outMedical"></dd></div>
-<div class="row"><dt>寄付金控除額</dt><dd id="outDonation"></dd></div>
-<div class="row"><dt>課税所得</dt><dd id="outTaxable"></dd></div>
-<div class="row"><dt>所得税額（復興特別所得税を含む・住宅ローン控除後）</dt><dd id="outTax"></dd></div>
-<div class="row"><dt>住宅ローン控除額</dt><dd id="outMortgage"></dd></div>
-<div class="row"><dt>源泉徴収額</dt><dd id="outWithholding"></dd></div>
+<div class="row"><dt>寄附金控除額</dt><dd id="outDonation"></dd></div>
+<div class="row"><dt>課税所得金額</dt><dd id="outTaxable"></dd></div>
+<div class="row"><dt>所得税額</dt><dd id="outTax"></dd></div>
+<div class="row"><dt>復興特別所得税額</dt><dd id="outRecon"></dd></div>
+<div class="row"><dt>所得税と復興特別所得税の合計</dt><dd id="outTaxTotal"></dd></div>
+<div class="row"><dt>源泉徴収税額</dt><dd id="outWithholding"></dd></div>
 </dl>
 </details>
-<p class="note-small">社会保険料控除などを入れていないため、実際の税額はこの試算より低くなる（還付は多くなる）傾向があります。</p>
+<p style="margin-top:16px;margin-bottom:0"><a class="btn-link" href="https://www.keisan.nta.go.jp/" target="_blank" rel="noopener">国税庁「確定申告書等作成コーナー」で正確な金額を確認する</a></p>
+<p class="note-small" style="margin-top:12px">本シミュレーターは簡易計算による目安です。住民税や、住宅ローン控除・扶養控除など未対応の控除は反映しません。申告の要否や実際の還付・納付額は判定できません。正確な金額は国税庁の確定申告書等作成コーナーまたは税理士でご確認ください。</p>
 </div>
 
 <section>
-<h2>計算の前提（令和8年分の控除額）</h2>
-<p>・給与所得控除：給与収入220万円以下は74万円、220万円超360万円以下は収入×30%＋8万円、360万円超660万円以下は収入×20%＋44万円、660万円超850万円以下は収入×10%＋110万円、850万円超は195万円（上限）。本ツールは速算式で計算しており、年末調整で使う別表第五（4,000円刻みの表）とはわずかに差が出る場合があります。<br>
-・基礎控除：合計所得金額489万円以下は104万円、489万円超655万円以下は67万円、655万円超2,350万円以下は62万円、2,350万円超は48万円・32万円・16万円と段階的に下がり、2,500万円超は0円。<br>
-・所得税率：課税所得195万円以下5%から、段階的に最大45%までの超過累進税率。復興特別所得税2.1%を加算しています。<br>
-・課税所得は1,000円未満を切り捨てています。</p>
-<p class="note-small">出典：国税庁タックスアンサー <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm">No.1199 基礎控除</a>、国税庁「令和8年度税制改正（所得税の基礎控除の引上げ等関係）Q&amp;A」等の公表情報（2026年12月確認）。</p>
+<h2>計算の前提（令和8年分）</h2>
+<p>・給与所得：国税庁「令和8年分の年末調整等のための給与所得控除後の給与等の金額の表」（所得税法別表第五）で計算しています。給与収入が220万円以上660万円未満の場合は、表の階級に合わせた年調給与額に置き換えてから計算します。一律の速算式は使っていません。<br>
+・基礎控除：合計所得金額が489万円以下は104万円、489万円超655万円以下は67万円、655万円超2,350万円以下は62万円、2,350万円超は48万円・32万円・16万円と段階的に下がり、2,500万円超は0円です。<br>
+・医療費控除：対象医療費（補てん調整後）から、10万円または総所得金額等の5%のいずれか低い方を差し引いた額（上限200万円）です。<br>
+・寄附金控除：寄附金の額（総所得金額等の40%が上限）から2,000円を差し引いた額です。<br>
+・所得税：課税所得金額（1,000円未満切捨て）に、国税庁タックスアンサー No.2260 の速算表（5%〜45%の7段階）を適用します。<br>
+・復興特別所得税：基準所得税額（所得税額）の2.1%（1円未満切捨て）で、所得税額とは分けて表示します。</p>
 </section>
 
 <section>
 <h2>還付金を受け取るまでの流れ</h2>
-<p>還付申告は2027年1月1日から提出でき、期限は5年間です。振込までの期間の目安は<a href="kanpu.html">還付金はいつ振り込まれる？</a>、医療費控除の対象範囲は<a href="iryouhi.html">医療費控除</a>、副業がある場合の申告要否は<a href="fukugyo.html">副業の確定申告</a>で解説しています。申告方法は<a href="etax.html">e-Tax・スマホ申告</a>が自宅で完結します。</p>
+<p>還付申告は、対象年分の翌年1月1日から5年間提出できます。振込までの期間の目安は<a href="kanpu.html">還付金はいつ振り込まれる？</a>、医療費控除の対象範囲は<a href="iryouhi.html">医療費控除</a>、副業がある場合の申告要否は<a href="fukugyo.html">副業の確定申告</a>で解説しています。申告方法は<a href="etax.html">e-Tax・スマホ申告</a>が自宅で完結します。</p>
 </section>
 
+<section>
+<h2>出典・公式情報</h2>
+<p>・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm" target="_blank" rel="noopener">国税庁タックスアンサー No.1410「給与所得控除」</a><br>
+・<a href="https://www.nta.go.jp/publication/pamph/gensen/nencho2026/01.htm" target="_blank" rel="noopener">国税庁「令和8年分 年末調整のしかた」（給与所得控除後の給与等の金額の表）</a><br>
+・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm" target="_blank" rel="noopener">国税庁タックスアンサー No.1199「基礎控除」</a><br>
+・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1130.htm" target="_blank" rel="noopener">国税庁タックスアンサー No.1130「医療費控除」</a><br>
+・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1150.htm" target="_blank" rel="noopener">国税庁タックスアンサー No.1150「寄附金控除」</a><br>
+・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm" target="_blank" rel="noopener">国税庁タックスアンサー No.2260「所得税の税率」</a><br>
+・<a href="https://www.keisan.nta.go.jp/" target="_blank" rel="noopener">国税庁「確定申告書等作成コーナー」</a></p>
+</section>
+
+<section>
+<h2>このページの対象と注意事項</h2>
+<p>このページは一般的な情報です。個別の申告要否や控除の適用は、税務署または税理士にご確認ください。本シミュレーターは簡易計算による目安であり、税額の確定や申告の要否の判定は行いません。運営者は税理士ではありません。</p>
+<p>本サイトにはアフィリエイト広告が含まれる場合があります。最終更新：2026年12月9日</p>
+</section>
 </main>
 <footer class="container">
 <p>&copy; くらしナビ 確定申告ガイド</p>
@@ -216,78 +262,112 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
 </footer>
 
 <script>
+var KakuteiSim = (function(){
+"use strict";
+// 給与所得：令和8年分「年末調整等のための給与所得控除後の給与等の金額の表」（所得税法別表第五）
+// 出典：国税庁「電子計算機等による年末調整（令和8年分）」「令和8年分 年末調整のしかた」47〜54ページ
+function salaryIncome(salary){
+  var A;
+  if(salary<=2199999){ A=salary; }
+  else if(salary<=6599999){ A=salary-((salary-2200000)%4000); }
+  else { A=salary; }
+  if(A<=740999) return 0;
+  if(A<=2190999) return A-740000;
+  if(A<=2192999) return 1451000;
+  if(A<=2195999) return 1453000;
+  if(A<=2199999) return 1456000;
+  if(A<=3599999) return Math.floor(A*70/100)-80000;
+  if(A<=6599999) return Math.floor(A*80/100)-440000;
+  if(A<=8499999) return Math.floor(A*90/100)-1100000;
+  return A-1950000;
+}
+// 基礎控除：国税庁タックスアンサー No.1199（令和8年分）
+function basicDeduction(total){
+  if(total<=4890000) return 1040000;
+  if(total<=6550000) return 670000;
+  if(total<=23500000) return 620000;
+  if(total<=24000000) return 480000;
+  if(total<=24500000) return 320000;
+  if(total<=25000000) return 160000;
+  return 0;
+}
+// 所得税：国税庁タックスアンサー No.2260 の速算表（課税所得は1,000円未満切捨て済みの額を渡す）
+function incomeTax(taxable){
+  var b=[[1949000,5,0],[3299000,10,97500],[6949000,20,427500],[8999000,23,636000],[17999000,33,1536000],[39999000,40,2796000],[Infinity,45,4796000]];
+  for(var i=0;i<b.length;i++){
+    if(taxable<=b[i][0]) return Math.max(0, Math.floor(taxable*b[i][1]/100)-b[i][2]);
+  }
+  return 0;
+}
+function compute(input){
+  var sInc=salaryIncome(input.salary);
+  var sideUsed=Math.max(0, input.side);
+  var total=sInc+sideUsed;
+  var basic=basicDeduction(total);
+  var medThr=Math.min(100000, Math.floor(total*5/100));
+  var medDed=Math.max(0, Math.min(2000000, input.medical-medThr));
+  var donDed=Math.max(0, Math.min(input.donation, Math.floor(total*40/100))-2000);
+  var taxableRaw=Math.max(0, total-input.social-basic-medDed-donDed);
+  var taxable=Math.floor(taxableRaw/1000)*1000;
+  var tax=incomeTax(taxable);
+  var recon=Math.floor(tax*21/1000);
+  var taxTotal=tax+recon;
+  var diff=input.withholding-taxTotal;
+  return {
+    salaryIncome:sInc, sideUsed:sideUsed, total:total, social:input.social,
+    basic:basic, medical:medDed, donation:donDed, taxable:taxable,
+    tax:tax, recon:recon, taxTotal:taxTotal, withholding:input.withholding, diff:diff
+  };
+}
+return { salaryIncome:salaryIncome, basicDeduction:basicDeduction, incomeTax:incomeTax, compute:compute };
+})();
+</script>
+<script>
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id);};
 var yen=new Intl.NumberFormat("ja-JP",{style:"currency",currency:"JPY",maximumFractionDigits:0});
 function num(id){var v=$(id).value.trim();return v===""?0:Number(v);}
-function salaryIncome(salary){
-  var ded;
-  if(salary<=2200000)ded=740000;
-  else if(salary<=3600000)ded=Math.floor(salary*0.3)+80000;
-  else if(salary<=6600000)ded=Math.floor(salary*0.2)+440000;
-  else if(salary<=8500000)ded=Math.floor(salary*0.1)+1100000;
-  else ded=1950000;
-  return Math.max(0,salary-ded);
-}
-function basicDeduction(income){
-  if(income<=4890000)return 1040000;
-  if(income<=6550000)return 670000;
-  if(income<=23500000)return 620000;
-  if(income<=24000000)return 480000;
-  if(income<=24500000)return 320000;
-  if(income<=25000000)return 160000;
-  return 0;
-}
-function incomeTax(taxable){
-  var b=[[1950000,0.05,0],[3300000,0.10,97500],[6950000,0.20,427500],[9000000,0.23,636000],[18000000,0.33,1536000],[40000000,0.40,2796000],[Infinity,0.45,4796000]];
-  for(var i=0;i<b.length;i++){if(taxable<=b[i][0])return Math.max(0,Math.floor(taxable*b[i][1]-b[i][2]));}
-  return 0;
-}
 function showError(msg){
   var e=$("simError");e.textContent=msg;e.classList.add("show");e.focus();
 }
 $("simForm").addEventListener("submit",function(ev){
   ev.preventDefault();
   $("simError").classList.remove("show");
-  var salary=num("salary"),withholding=num("withholding"),medical=num("medical"),
-      donation=num("donation"),side=num("sideIncome"),mortgage=num("mortgage");
-  if($("salary").value.trim()===""||!(salary>=0)||$("withholding").value.trim()===""||!(withholding>=0)){
-    showError("給与収入と源泉徴収された所得税額は、0円以上の数値で入力してください。");return;
+  $("resultBox").classList.remove("show");
+  $("scopeBox").classList.remove("show");
+  var checks=document.querySelectorAll(".outscope");
+  for(var i=0;i<checks.length;i++){
+    if(checks[i].checked){ $("scopeBox").classList.add("show"); $("scopeBox").scrollIntoView({behavior:"smooth",block:"start"}); return; }
   }
-  if(!(medical>=0)||!(donation>=0)||!(mortgage>=0)||!isFinite(side)){
-    showError("金額は数値で入力してください（副業の所得のみマイナス入力ができます）。");return;
+  if($("salary").value.trim()===""||$("withholding").value.trim()===""||$("social").value.trim()===""){
+    showError("給与収入・源泉徴収税額・社会保険料の金額は必須です。0円の場合は0を入力してください。");return;
   }
-  var sInc=salaryIncome(salary);
-  var total=Math.max(0,sInc+side);
-  var basic=total>0?basicDeduction(total):0;
-  var medThr=Math.min(100000,Math.floor(total*0.05));
-  var medDed=Math.max(0,Math.min(2000000,medical-medThr));
-  var donDed=Math.max(0,donation-2000);
-  var taxableRaw=Math.max(0,total-basic-medDed-donDed);
-  var taxable=Math.floor(taxableRaw/1000)*1000;
-  var taxBase=incomeTax(taxable);
-  var tax=taxBase+Math.floor(taxBase*21/1000);
-  var loanCredit=Math.min(tax,Math.floor(mortgage*0.007));
-  var finalTax=Math.max(0,tax-loanCredit);
-  var refund=withholding-finalTax;
-  $("outSalaryIncome").textContent=yen.format(sInc);
-  $("outSideIncome").textContent=yen.format(side);
-  $("outTotalIncome").textContent=yen.format(total);
-  $("outBasic").textContent=yen.format(basic);
-  $("outMedical").textContent=yen.format(medDed);
-  $("outDonation").textContent=yen.format(donDed);
-  $("outTaxable").textContent=yen.format(taxable);
-  $("outTax").textContent=yen.format(finalTax);
-  $("outMortgage").textContent=yen.format(loanCredit);
-  $("outWithholding").textContent=yen.format(withholding);
-  if(refund>0){$("resultMsg").textContent="還付見込み額（目安）";$("amount").textContent=yen.format(refund);}
-  else if(refund===0){$("resultMsg").textContent="計算上の所得税額と源泉徴収額が同額のため、還付・追加納付の目安は0円です";$("amount").textContent=yen.format(0);}
-  else{$("resultMsg").textContent="還付ではなく、追加で納める可能性がある金額（目安）";$("amount").textContent=yen.format(Math.abs(refund));}
+  var salary=num("salary"),withholding=num("withholding"),social=num("social"),
+      medical=num("medical"),donation=num("donation"),side=num("sideIncome");
+  if(!(salary>=0)||!(withholding>=0)||!(social>=0)||!(medical>=0)||!(donation>=0)||!isFinite(side)){
+    showError("金額は0円以上の数値で入力してください（副業の雑所得のみマイナス入力ができます）。");return;
+  }
+  var r=KakuteiSim.compute({salary:salary,withholding:withholding,social:social,medical:medical,donation:donation,side:side});
+  $("outSalaryIncome").textContent=yen.format(r.salaryIncome);
+  $("outSideIncome").textContent=yen.format(r.sideUsed);
+  $("outTotalIncome").textContent=yen.format(r.total);
+  $("outSocial").textContent=yen.format(r.social);
+  $("outBasic").textContent=yen.format(r.basic);
+  $("outMedical").textContent=yen.format(r.medical);
+  $("outDonation").textContent=yen.format(r.donation);
+  $("outTaxable").textContent=yen.format(r.taxable);
+  $("outTax").textContent=yen.format(r.tax);
+  $("outRecon").textContent=yen.format(r.recon);
+  $("outTaxTotal").textContent=yen.format(r.taxTotal);
+  $("outWithholding").textContent=yen.format(r.withholding);
+  if(r.diff>0){$("resultMsg").textContent="還付方向の概算";$("amount").textContent=yen.format(r.diff);}
+  else if(r.diff<0){$("resultMsg").textContent="追加納付方向の概算";$("amount").textContent=yen.format(Math.abs(r.diff));}
+  else{$("resultMsg").textContent="差額なし（試算上）";$("amount").textContent=yen.format(0);}
   var rb=$("resultBox");rb.classList.add("show");rb.scrollIntoView({behavior:"smooth",block:"start"});
 });
 $("simForm").addEventListener("reset",function(){
-  $("simError").classList.remove("show");$("resultBox").classList.remove("show");
+  $("simError").classList.remove("show");$("resultBox").classList.remove("show");$("scopeBox").classList.remove("show");
 });
 })();
 </script>
