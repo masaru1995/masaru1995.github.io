@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>外壁塗装の費用シミュレーター｜延床面積と塗料グレードで総額の目安を試算｜くらしナビ 外壁塗装費用ナビ</title>
-<meta name="description" content="延床面積（20〜50坪）と塗料グレード（ウレタン／シリコン／ラジカル制御／フッ素／無機）、屋根の同時塗装の有無から、外壁塗装の総額の目安を試算します。坪数別の費用相場をもとにした簡易シミュレーターです。">
+<title>外壁塗装の費用シミュレーター｜坪数・塗料・屋根あり／なしで試算｜くらしナビ</title>
+<meta name="description" content="延床面積20〜50坪・塗料5種類・屋根の同時塗装の有無から、外壁塗装の費用目安を試算。結果の前提と、見積書で追加費用や工事範囲を確認するポイントもわかります。">
 <link rel="canonical" href="https://kurashinavi.dpdns.org/gaiheki/simulator.html">
-<meta property="og:title" content="外壁塗装の費用シミュレーター｜延床面積と塗料グレードで総額の目安を試算｜くらしナビ 外壁塗装費用ナビ">
-<meta property="og:description" content="延床面積（20〜50坪）と塗料グレード（ウレタン／シリコン／ラジカル制御／フッ素／無機）、屋根の同時塗装の有無から、外壁塗装の総額の目安を試算します。坪数別の費用相場をもとにした簡易シミュレーターです。">
+<meta property="og:title" content="外壁塗装の費用シミュレーター｜坪数・塗料・屋根あり／なしで試算｜くらしナビ">
+<meta property="og:description" content="延床面積20〜50坪・塗料5種類・屋根の同時塗装の有無から、外壁塗装の費用目安を試算。結果の前提と、見積書で追加費用や工事範囲を確認するポイントもわかります。">
 <meta property="og:url" content="https://kurashinavi.dpdns.org/gaiheki/simulator.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="くらしナビ 外壁塗装費用ナビ">
@@ -16,8 +16,9 @@
 "@context": "https://schema.org",
 "@type": "BreadcrumbList",
 "itemListElement": [
-{"@type": "ListItem", "position": 1, "name": "くらしナビ 外壁塗装費用ナビ", "item": "https://kurashinavi.dpdns.org/gaiheki/"},
-{"@type": "ListItem", "position": 2, "name": "外壁塗装の費用シミュレーター", "item": "https://kurashinavi.dpdns.org/gaiheki/simulator.html"}
+{"@type": "ListItem", "position": 1, "name": "くらしナビ", "item": "https://kurashinavi.dpdns.org/"},
+{"@type": "ListItem", "position": 2, "name": "外壁塗装の費用相場", "item": "https://kurashinavi.dpdns.org/gaiheki/"},
+{"@type": "ListItem", "position": 3, "name": "外壁塗装の費用シミュレーター", "item": "https://kurashinavi.dpdns.org/gaiheki/simulator.html"}
 ]
 }
 </script>
@@ -92,19 +93,19 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
 <body>
 <header>
 <div class="container">
-<p class="site-title"><a href="index.html">くらしナビ 外壁塗装費用ナビ</a></p>
+<p class="site-title"><a href="/gaiheki/">くらしナビ 外壁塗装費用ナビ</a></p>
 <nav class="header-nav" aria-label="メインナビゲーション">
-<a href="index.html">トップページ</a>
-<a href="simulator.html">費用シミュレーター</a>
+<a href="/gaiheki/">外壁塗装の費用相場</a>
+<a href="/gaiheki/simulator.html">費用シミュレーター</a>
 </nav>
 </div>
 </header>
 <main class="container">
 <p class="ad-notice">当サイトはアフィリエイト広告を利用しています。ページ内の表記のあるリンクは広告リンクで、リンク先での申込み等により運営者が報酬を受け取る場合があります。</p>
-<h1>外壁塗装の費用シミュレーター｜延床面積と塗料グレードで総額の目安を試算</h1>
-<p>延床面積（坪数）と塗料グレードを選ぶだけで、外壁塗装にかかる総額の目安を試算します。基礎額は坪数別の費用相場（シリコン系塗料の場合）をもとに、グレードごとの価格差を係数で調整した簡易試算です。<strong>実際の金額は外壁の状態や建物の形状、業者によって異なります。</strong>相場の全体像は<a href="index.html">外壁塗装の費用相場トップページ</a>にまとめています。</p>
+<h1>外壁塗装の費用シミュレーター</h1>
+<p>延床面積、塗料、屋根の同時塗装の有無を選んで、費用の幅を確認できます。住所・連絡先は不要です。正式な見積額や助成金を計算するものではありません。</p>
 <section>
-<h2>試算フォーム</h2>
+<h2 id="calculator">外壁塗装の費用を試算する</h2>
 <form class="sim-form" id="paintSimForm">
   <div class="fgroup">
     <label class="lab" for="paintArea">延床面積</label>
@@ -116,6 +117,7 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
       <option value="40">40坪</option>
       <option value="50">50坪</option>
     </select>
+    <p class="fhint">換算の目安：99㎡は約30坪。各階を足した床面積で、外壁を塗る面積ではありません。</p>
   </div>
   <fieldset class="fgroup">
     <legend>塗料グレード</legend>
@@ -131,6 +133,7 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
     <div class="pickrow">
       <label><input type="checkbox" name="roof" value="1"> 屋根も同時塗装</label>
     </div>
+    <p class="fhint">屋根のみは試算できません。</p>
   </div>
   <button type="submit" class="calc-btn">費用を計算する</button>
   <p id="paintError" role="alert" hidden></p>
@@ -139,7 +142,7 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
   <h3>外壁塗装の費用目安</h3>
   <p><strong id="paintRange" class="big"></strong></p>
   <p><small id="paintBreakdown"></small></p>
-  <p><small>この試算は一般的な費用相場をもとにした目安です。実際の金額は外壁の状態・立地・業者により異なります。</small></p>
+  <p><small>足場・洗浄・養生を基礎額に含む想定です。下地補修、シーリングや付帯部、現場条件の差は別途ご確認ください。税区分は未設定で、助成金は差し引いていません。</small></p>
 </div>
 <script>
 (() => {
@@ -207,17 +210,46 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
 
 </section>
 <section>
-<h2>試算の前提</h2>
+<h2 id="assumptions">この試算に含まれるもの・含まれないもの</h2>
+<h3>計算式と6つの基礎額</h3>
+<p>基礎額は、レンジ計算の基準として当サイトが設定した値です（成約データの中央値ではありません）。</p>
+<div class="table-wrap">
+<table>
+<tr><th>延床面積</th><th>基礎額</th></tr>
+<tr><td>20坪</td><td>70万円</td></tr>
+<tr><td>25坪</td><td>82.5万円</td></tr>
+<tr><td>30坪</td><td>102.5万円</td></tr>
+<tr><td>35坪</td><td>117.5万円</td></tr>
+<tr><td>40坪</td><td>135万円</td></tr>
+<tr><td>50坪</td><td>165万円</td></tr>
+</table>
+</div>
 <ul>
-<li>基礎額（シリコン系）：20坪70万円／25坪82.5万円／30坪102.5万円／35坪117.5万円／40坪135万円／50坪165万円を中央値とし、±15%の幅で表示します。</li>
-<li>塗料グレードの係数は、塗料の平米単価の相場差（ウレタン1,700〜2,500円・シリコン2,300〜3,500円・フッ素3,500〜4,800円・無機3,500〜5,500円／㎡）をもとに設定しています。</li>
-<li>屋根の同時塗装は、延床1坪あたり約1万円の追加を目安として加算します。</li>
-<li>足場・高圧洗浄・養生などの付帯工事は基礎額に含めた前提です。シーリングの打ち替え範囲や下地補修の量によっては追加費用がかかります。</li>
+<li>計算式：（基礎額 × グレード係数 ＋ 屋根加算）の合計に85%と115%を掛け、1万円単位に丸めて幅を表示します。</li>
+<li>グレード係数：ウレタン0.85／シリコン1.0／ラジカル制御1.05／フッ素1.25／無機1.35。係数には外部の出典はなく、当サイトが設定した仮定です。</li>
+<li>屋根加算：屋根も同時に塗装する場合、延床1坪あたり1万円を加算します（レンジを取る前の値に加えます）。</li>
+<li>例：30坪・シリコン・屋根ありでは、基礎額102.5万円＋屋根加算30万円＝132.5万円を基準に、113万〜152万円と表示します。</li>
+<li>基礎額には、足場・高圧洗浄・養生を含む想定です。価格の税区分は未設定で、助成金は差し引いていません。</li>
+</ul>
+<h3>現地見積もりが必要になる項目</h3>
+<ul>
+<li>下地補修（ひび割れ・浮き・傷みの補修範囲）</li>
+<li>シーリングの打ち替え範囲や、雨樋・軒天などの付帯部の扱い</li>
+<li>建物の階数・形状、足場の条件など現場条件の差</li>
+</ul>
+<p>これらは現地調査をしないと金額が確定しません。試算結果は、見積書で確認する項目を洗い出すための目安として使ってください。</p>
+</section>
+<section>
+<h2 id="next-steps">試算のあとに確認すること</h2>
+<ul>
+<li><a href="/gaiheki/#estimate-check">見積書の内訳を同じ条件で比べる</a></li>
+<li><a href="/gaiheki/#subsidy">契約前に助成金の確認手順を見る</a></li>
+<li><a href="/gaiheki/#cost-by-size">坪数別の費用目安を見る</a></li>
 </ul>
 </section>
 <section>
-<h2>このサイトについて・免責事項</h2>
-<p>掲載している費用は、一般に公開されている外壁塗装の費用相場（坪数別・塗料グレード別）をもとにした目安です。実際の金額は建物の状態・形状・立地・業者によって大きく異なります。契約前に、必ず複数の業者から見積もりを取り、内訳と条件をご確認ください。最終更新：2026年12月8日。</p>
+<h2 id="disclaimer">この試算について・免責事項</h2>
+<p>このシミュレーターの結果は、当サイトが設定した仮定にもとづく簡易試算です。見積もりの確定額、施工の可否、助成金の受給、保険の適用を保証するものではありません。実際の金額は建物の状態・形状・立地・業者によって異なります。契約前に、必ず複数の業者から見積もりを取り、内訳と条件をご確認ください。更新日：2026年12月9日。</p>
 </section>
 </main>
 <footer class="container">
