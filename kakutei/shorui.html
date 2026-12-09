@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>確定申告の必要書類チェックリスト｜会社員・副業・個人事業主別｜くらしナビ 確定申告ガイド</title>
-<meta name="description" content="確定申告に必要な書類を、会社員・副業・個人事業主・控除を受ける場合・e-Taxの場合に分けてチェックリスト化。提出する書類と保存する書類の違いも解説。">
+<meta name="description" content="2026年分の確定申告で準備する書類を、会社員・副業・個人事業主と控除の種類別に確認。入力に使うもの、提出するもの、手元に保存するものを分けたチェックリストです。">
 <link rel="canonical" href="https://kurashinavi.dpdns.org/kakutei/shorui.html">
 <script type="application/ld+json">
 {
@@ -126,6 +126,10 @@ th { background-color: #f1f5f9; font-weight: 700; color: #0f172a;}
 .btn-outline:hover { background-color: var(--primary-light);}
 .operator-notice { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-muted);}
 footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color: var(--text-muted);}
+@media print {
+header, footer, .header-nav, .no-print, .ad-notice { display: none!important;}
+main { border: none; box-shadow: none; margin: 0; padding: 0;}
+}
  </style>
 </head>
 <body>
@@ -146,44 +150,79 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
 <h1>確定申告の必要書類チェックリスト｜会社員・副業・個人事業主別</h1>
 <p>確定申告の準備で迷いやすい「何をそろえるか」を、ケース別のチェックリストにしました。</p>
 
-<section>
-<h2>確定申告に必要なもの一覧（チェックリスト）</h2>
-<p>申告の内容によって必要なものは変わります。自分のケースに当てはまる項目を確認してください。チェックはこの端末のブラウザに保存されます。</p>
+<section id="checklist">
+<h2>ケース別チェックリスト</h2>
+<p>申告の内容によって必要なものは変わります。自分のケースに当てはまる項目を確認してください。このチェックリストで保存されるのは<strong>チェックの状態だけ</strong>で、この端末のブラウザ内（ローカルストレージ）に保存されます。金額やマイナンバー、パスワードなどを入力・保存する欄はありません。</p>
 <h3>全員に共通するもの</h3>
 <p><label><input type="checkbox" class="doc-check" data-id="d1"> マイナンバーカードなど、本人確認に必要なもの</label><br>
 <label><input type="checkbox" class="doc-check" data-id="d2"> 還付金の受取口座（還付を受ける場合）</label><br>
 <label><input type="checkbox" class="doc-check" data-id="d3"> 申告書の控えを保管する場所（紙・データ）</label></p>
-<h3>会社員（給与がある人）</h3>
-<p><label><input type="checkbox" class="doc-check" data-id="d4"> 源泉徴収票（申告書への添付は不要ですが、作成時に必要です）</label></p>
-<h3>副業・個人事業主</h3>
-<p><label><input type="checkbox" class="doc-check" data-id="d5"> 売上（収入）の記録：請求書・入金明細など</label><br>
-<label><input type="checkbox" class="doc-check" data-id="d6"> 経費の領収書・明細と、その記録</label><br>
-<label><input type="checkbox" class="doc-check" data-id="d7"> 帳簿（事業所得・青色申告の場合）</label></p>
-<h3>控除を受ける場合の追加書類</h3>
-<p><label><input type="checkbox" class="doc-check" data-id="d8"> 医療費控除の明細書、または医療費通知（医療費控除を受ける場合）</label><br>
-<label><input type="checkbox" class="doc-check" data-id="d9"> 社会保険料・生命保険料・地震保険料などの控除証明書（該当する場合）</label><br>
-<label><input type="checkbox" class="doc-check" data-id="d10"> ふるさと納税の寄附金受領証明書（ワンストップ特例を使わない場合）</label><br>
-<label><input type="checkbox" class="doc-check" data-id="d11"> 住宅ローン控除の書類（初年度の場合）</label></p>
-<p>扶養控除を受ける場合は、対象になる家族の所得が基準以下かどうかを事前に確認しておきます。対象条件は<a href="fuyou.html">扶養控除のページ</a>で整理しています。</p>
-<h3>e-Taxで提出する場合</h3>
-<p><label><input type="checkbox" class="doc-check" data-id="d12"> マイナンバーカードと、発行時に設定したパスワード2種</label><br>
-<label><input type="checkbox" class="doc-check" data-id="d13"> マイナンバーカード読取対応のスマートフォン、またはICカードリーダライタ</label></p>
+<h3 id="salary-docs">会社員（給与がある人）</h3>
+<p><label><input type="checkbox" class="doc-check" data-id="d4"> 源泉徴収票（申告書への添付・提示は不要ですが、金額を入力するために必要です）</label></p>
+<h3 id="side-docs">副業がある人</h3>
+<p><label><input type="checkbox" class="doc-check" data-id="d14"> 副業先からの源泉徴収票（副業が給与の場合）</label><br>
+<label><input type="checkbox" class="doc-check" data-id="d5"> 売上（収入）の記録：請求書・入金明細など（副業が業務委託などの場合）</label><br>
+<label><input type="checkbox" class="doc-check" data-id="d6"> 経費の領収書・明細と、その記録（副業が業務委託などの場合）</label></p>
+<p>副業の所得の整理のしかたは<a href="fukugyo.html#income">副業の確定申告（売上・必要経費・所得を分ける）</a>で解説しています。</p>
+<h3 id="business-docs">個人事業主</h3>
+<p><label><input type="checkbox" class="doc-check" data-id="d7"> 帳簿（事業所得・青色申告の場合）</label><br>
+<label><input type="checkbox" class="doc-check" data-id="d15"> 青色申告決算書または収支内訳書を作るための売上・経費の記録</label></p>
+<p>青色と白色で必要な決算書類の違いは<a href="aoiro.html#compare">青色申告と白色申告の違い</a>で整理しています。</p>
 </section>
-<section>
-<h2>書類の「提出」と「保存」の違い</h2>
-<p>確定申告では、申告書に添付して提出する書類と、手元に保存しておく書類があります。たとえば医療費の領収書は提出不要ですが、5年間の保存が必要です。源泉徴収票も申告書への添付は不要になりましたが、申告書を作るときに数字が必要なので、手元に用意しておきます。</p>
-<p>事業の帳簿や領収書には保存期間の定めがあります。期間や方法は国税庁の案内で確認してください。</p>
+<section id="additional">
+<h2>控除と提出方法に応じて追加</h2>
+<h3 id="medical-docs">医療費控除・ふるさと納税を受ける場合</h3>
+<p><label><input type="checkbox" class="doc-check" data-id="d8"> 医療費控除の明細書、または医療費通知（医療費控除を受ける場合）</label><br>
+<label><input type="checkbox" class="doc-check" data-id="d16"> 医療費の領収書（明細書の作成に使い、提出はせず5年間保存します）</label><br>
+<label><input type="checkbox" class="doc-check" data-id="d10"> ふるさと納税の寄附金受領証明書（ワンストップ特例を使わない場合）</label></p>
+<p>明細書と領収書の扱いの違いは<a href="iryouhi.html#documents">医療費控除の明細書・医療費通知・領収書の扱い</a>で解説しています。</p>
+<h3>その他の控除を受ける場合</h3>
+<p><label><input type="checkbox" class="doc-check" data-id="d9"> 社会保険料・生命保険料・地震保険料などの控除証明書（該当する場合）</label><br>
+<label><input type="checkbox" class="doc-check" data-id="d11"> 住宅ローン控除の書類（初年度の場合）</label></p>
+<p>扶養控除を受ける場合は、対象になる家族の所得が基準以下かどうかを事前に確認しておきます。対象条件は<a href="fuyou.html#requirements">扶養控除の対象になる条件</a>で整理しています。</p>
+<h3 id="filing-docs">e-Tax・書面提出の違い</h3>
+<p><label><input type="checkbox" class="doc-check" data-id="d12"> マイナンバーカードと、発行時に設定したパスワード2種（e-Taxで提出する場合）</label><br>
+<label><input type="checkbox" class="doc-check" data-id="d13"> マイナンバーカード読取対応のスマートフォン、またはICカードリーダライタ（e-Taxで提出する場合）</label><br>
+<label><input type="checkbox" class="doc-check" data-id="d17"> 本人確認書類の提示または写しの添付（書面で提出する場合）</label></p>
+<p>e-Taxでは、書類の種類によって申告書への添付を省略できるものがあります（省略できる範囲は書類・手続ごとに異なります）。書面で提出する場合は、申告書へのマイナンバーの記載と、本人確認書類の提示または写しの添付が必要です。提出先が税務署の窓口か郵送かでも案内が異なるため、国税庁の案内で確認してください。このページにマイナンバーなどの番号を入力する欄はありません。スマホ申告の事前準備は<a href="etax.html#prepare">e-Tax・スマホ申告</a>にまとめています。</p>
+</section>
+<section id="retention">
+<h2>提出・入力・保存の早見表</h2>
+<p>確定申告の書類には、申告書の作成（入力）に使うもの、申告書に添付して提出・送信するもの、手元に保存しておくものがあります。代表的な書類の扱いは次のとおりです。</p>
+<div class="table-wrap">
+<table>
+<tr><th>書類</th><th>入力に使う</th><th>提出・送信する</th><th>手元に保存する</th></tr>
+<tr><td>源泉徴収票</td><td>使う（金額・税額の入力）</td><td>しない（添付・提示は不要）</td><td>手元に保管</td></tr>
+<tr><td>医療費控除の明細書</td><td>—</td><td>する（申告書に添付）</td><td>控えを保管</td></tr>
+<tr><td>医療費の領収書</td><td>使う（明細書の作成）</td><td>しない</td><td>する（原則5年間。医療費通知に記載され、明細書に転記した分は保存が不要になる場合があります）</td></tr>
+<tr><td>控除証明書（社会保険料・生命保険料など）</td><td>使う（控除額の入力）</td><td>書面提出では添付。e-Taxでは提出を省略できる場合があります</td><td>手元に保管</td></tr>
+<tr><td>寄附金受領証明書（ふるさと納税など）</td><td>使う（寄附額の入力）</td><td>書面提出では添付。e-Taxでは提出を省略できる場合があります</td><td>手元に保管</td></tr>
+<tr><td>事業の帳簿・領収書</td><td>使う（決算書の作成）</td><td>しない（青色申告決算書・収支内訳書は提出します）</td><td>する（保存期間は帳簿・書類の種類によって異なるため、年数を一律には表示していません。国税庁の案内で確認してください）</td></tr>
+</table>
+</div>
+</section>
+<section id="print">
+<h2>チェックの保存と印刷</h2>
+<p>チェックの状態は、この端末のブラウザにのみ保存されます（サーバーへ送信されることはありません）。別の端末やブラウザでは引き継がれません。ブラウザの設定で保存が拒否されている環境では、ページを開いている間のチェックだけが機能します。</p>
+<p class="no-print"><button type="button" id="check-clear" class="btn-outline">チェックをすべて解除</button> <button type="button" id="check-print" class="btn-outline">このページを印刷</button></p>
+<p>印刷すると、チェックリストの項目とチェック状態が残り、ナビゲーションやボタン類は印刷されません。</p>
 </section>
 <section>
 <h2>書類整理に便利なアイテム</h2>
 <p>楽天市場の検索ページへのリンクです（アフィリエイトリンクを含みます）。価格や在庫はリンク先でご確認ください。</p>
 <p>・<a href="https://hb.afl.rakuten.co.jp/hgc/11e7c15e.43b4d992.11e7c15f.7b1e602a/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E9%25A0%2598%25E5%258F%258E%25E6%259B%25B8%2520%25E6%2595%25B4%25E7%2590%2586%2520%25E3%2583%2595%25E3%2582%25A1%25E3%2582%25A4%25E3%2583%25AB%2F&link_type=text&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9" rel="nofollow sponsored noopener" target="_blank">領収書の整理ファイル・ケースを探す</a>：月別に仕分けできるファイルがあると、明細書の作成が楽になります<br>
 ・<a href="https://hb.afl.rakuten.co.jp/hgc/11e7c15e.43b4d992.11e7c15f.7b1e602a/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FIC%25E3%2582%25AB%25E3%2583%25BC%25E3%2583%2589%25E3%2583%25AA%25E3%2583%25BC%25E3%2583%2580%25E3%2583%25BC%2520%25E3%2583%259E%25E3%2582%25A4%25E3%2583%258A%25E3%2583%25B3%25E3%2583%2590%25E3%2583%25BC%25E3%2582%25AB%25E3%2583%25BC%25E3%2583%2589%25E5%25AF%25BE%25E5%25BF%259C%2F&link_type=text&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9" rel="nofollow sponsored noopener" target="_blank">マイナンバーカード対応ICカードリーダライタを探す</a>：パソコンでe-Tax送信をする場合に使います。対応機種は公的個人認証サービスの案内で確認してください</p>
-<p>売上と経費の記録そのものを楽にしたい場合は、<a href="software.html">会計ソフト比較</a>も参考にしてください。書類がそろったあとの提出手順は<a href="etax.html">e-Tax・スマホ申告</a>にまとめています。</p>
+<p>売上と経費の記録そのものを楽にしたい場合は、<a href="software.html#compare">会計ソフト比較</a>も参考にしてください。書類がそろったあとの提出手順は<a href="etax.html#steps">e-Tax・スマホ申告</a>にまとめています。</p>
 </section>
 <script>
 (function(){var KEY='kakutei-shorui';var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-document.querySelectorAll('.doc-check').forEach(function(cb){var id=cb.getAttribute('data-id');cb.checked=!!saved[id];cb.addEventListener('change',function(){saved[id]=cb.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}});});})();
+var boxes=document.querySelectorAll('.doc-check');
+boxes.forEach(function(cb){var id=cb.getAttribute('data-id');cb.checked=!!saved[id];cb.addEventListener('change',function(){saved[id]=cb.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}});});
+var clearBtn=document.getElementById('check-clear');
+if(clearBtn){clearBtn.addEventListener('click',function(){saved={};boxes.forEach(function(cb){cb.checked=false;});try{localStorage.removeItem(KEY)}catch(e){}});}
+var printBtn=document.getElementById('check-print');
+if(printBtn){printBtn.addEventListener('click',function(){window.print();});}
+})();
 </script>
 <section>
 <h2>よくある質問</h2>
@@ -200,13 +239,15 @@ document.querySelectorAll('.doc-check').forEach(function(cb){var id=cb.getAttrib
 <p>・<a href="https://www.nta.go.jp" target="_blank" rel="noopener">国税庁ホームページ</a><br>
 ・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2020.htm" target="_blank" rel="noopener">国税庁タックスアンサー No.2020「確定申告」</a><br>
 ・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm" target="_blank" rel="noopener">国税庁タックスアンサー No.1120「医療費を支払ったとき（医療費控除）」</a><br>
+・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1155.htm" target="_blank" rel="noopener">国税庁タックスアンサー No.1155「ふるさと納税」</a><br>
+・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm" target="_blank" rel="noopener">国税庁タックスアンサー No.2080「白色申告者の記帳・記録保存制度」</a><br>
 ・<a href="https://www.keisan.nta.go.jp/kyoutu/ky/st/guide/use/taxchoice_etax" target="_blank" rel="noopener">国税庁「確定申告書等作成コーナー」ご利用ガイド</a></p>
 </section>
 
 <section>
-<h2>このサイトについて・免責事項</h2>
-<p>本サイトは、国税庁等の公表情報に基づき、確定申告に関する一般的な情報を提供しています。運営者は税理士ではなく、個別の税務相談、税額の確定、申告書の作成代行は行っておりません。税制や申告手続きは変更される場合があります。最新情報は国税庁の公式サイトをご確認ください。個別の申告義務や所得区分、必要経費の判断などについては、税務署または税理士にご相談ください。</p>
-<p>本サイトにはアフィリエイト広告が含まれる場合があります。最終更新：2026年11月28日（一次情報の確認日：2026年11月28日）</p>
+<h2>このページの対象と注意事項</h2>
+<p>このページは一般的な情報です。個別の申告要否や控除の適用は、税務署または税理士にご確認ください。本サイトは、国税庁等の公表情報に基づき、確定申告に関する一般的な情報を提供しています。運営者は税理士ではなく、個別の税務相談、税額の確定、申告書の作成代行は行っておりません。税制や申告手続きは変更される場合があります。最新情報は国税庁の公式サイトをご確認ください。</p>
+<p>本サイトにはアフィリエイト広告が含まれる場合があります。最終更新：2026年12月9日（一次情報の確認日：2026年12月9日）</p>
 </section>
 </main>
 <footer class="container">
