@@ -1,23 +1,26 @@
 # くらしナビ（kurashinavi）
-> 一人暮らし・葬儀・ふるさと納税・車検・防災・防犯・加湿器・マットレス・車買取・不用品回収・遺品整理・生前整理・相続相談・訪問マッサージの13テーマについて、公的機関や公式調査の一次数値に基づいて費用と手続きを解説する情報サイト群。運営：くらしナビ編集部。
+> 一人暮らし・葬儀・ふるさと納税・車検・防災・加湿器・マットレス・車買取・不用品回収・遺品整理・相続・訪問マッサージ・防犯・確定申告・布団クリーニング・給湯器・害獣駆除・シロアリ駆除・雨漏り修理・外壁塗装の20テーマについて、公的機関や事業者の公式情報に基づいて費用と手続きを解説する情報サイト群。運営：くらしナビ編集部。ほかに、ゲーム攻略の非公式ファンメディアと、クリエイターマッチングサービスの紹介ページがあります。
 
 ## サイト一覧
-- [一人暮らしの初期費用と暮らし最適化](https://kurashinavi.dpdns.org/hitori/)
-- [葬儀の費用と手続き](https://kurashinavi.dpdns.org/sougi/)
-- [ふるさと納税の限度額と返礼品](https://kurashinavi.dpdns.org/furusato/)
-- [車検の費用と手続き](https://kurashinavi.dpdns.org/shaken/)
-- [防災・備蓄の備え](https://kurashinavi.dpdns.org/bousai/)
-- [加湿器の選び方ナビ](https://kurashinavi.dpdns.org/kashitsuki/)
-- [マットレスの選び方ナビ](https://kurashinavi.dpdns.org/mattress/)
-- [車買取の選び方ナビ](https://kurashinavi.dpdns.org/kaitori/)
-- [不用品回収の選び方ナビ](https://kurashinavi.dpdns.org/fuyouhin/)
-- [遺品整理・生前整理ナビ](https://kurashinavi.dpdns.org/ihin/)
-- [相続相談ナビ](https://kurashinavi.dpdns.org/souzoku/)
-- [訪問マッサージ・リハビリデイサービス](https://kurashinavi.dpdns.org/houmon/)
-- [くらし防犯ナビ](https://kurashinavi.dpdns.org/bouhan/)
-- [くらしナビ 確定申告ガイド](https://kurashinavi.dpdns.org/kakutei/): 2026年分（令和8年分）の確定申告ガイド。副業の確定申告（20万円の基準）、医療費控除、必要書類チェックリスト、e-Tax・スマホ申告、会計ソフト比較。国税庁の公式情報を出典に整理。
-- [くらしナビ 布団クリーニングガイド](https://kurashinavi.dpdns.org/futon/): 宅配布団クリーニングの料金と選び方。公式確認済みの料金（1枚10,400円〜）、羽毛布団の出し方、保管サービス、各社比較。
-- [くらしナビ 給湯器ガイド](https://kurashinavi.dpdns.org/kyutoki/): 給湯器の交換費用と選び方。東京ガスの公式販売価格に基づく号数別・種類別の工事費込み価格、エコキュートの費用、修理か交換かの判断、給湯省エネ2026事業の補助金。
-- [くらしナビ 害獣・害虫駆除ガイド](https://kurashinavi.dpdns.org/gaiju/): ネズミ・ハクビシンなど害獣駆除の費用相場と業者の選び方。ダスキン公式の料金例に基づく費用の目安、天井裏の足音の見分け方、鳥獣保護管理法の許可の仕組み、自分でできる対策と業者に頼むライン。
-- [くらしナビ シロアリ駆除ガイド](https://kurashinavi.dpdns.org/shiroari/): シロアリ駆除の費用相場と業者の選び方。シロアリ110番とダスキンの公式料金に基づく床面積別・外周別の費用の目安、被害の自己診断、予防と自分でできる対策。
-- [くらしナビ 雨漏り修理ガイド](https://kurashinavi.dpdns.org/amamori/): 雨漏り修理の費用相場と業者の選び方。雨漏り修理110番の公式料金（屋根の雨漏り修理27,500円〜）と施工事例の実績価格、原因の切り分け、火災保険・助成金の考え方、自分でできる対策。
+- [一人暮らしの初期費用と生活費](https://kurashinavi.dpdns.org/hitori/): 賃貸契約・引越し・家具家電の初期費用の内訳と、家計調査に基づく単身世帯の生活費、見積書で確認する項目。
+- [家族葬の費用と手続き](https://kurashinavi.dpdns.org/sougi/): 家族葬の費用相場（全国調査の中央値）、見積書で分けて確認する項目、流れ・準備・給付の案内。
+- [ふるさと納税の控除上限額](https://kurashinavi.dpdns.org/furusato/): 年収・家族構成・控除から限度額を調べる総合ガイド。年収600万円の計算例、早見表、申請方法。
+- [車検費用](https://kurashinavi.dpdns.org/shaken/): 法定費用・車検基本料・整備費の内訳と、車両重量・経過年数などの条件付きの金額例、見積もりの比べ方。
+- [防災備蓄](https://kurashinavi.dpdns.org/bousai/): 最低3日分・できれば1週間分を目安に、水・食料・携帯トイレ・調理用熱源の必要量を世帯人数と日数で算出するガイド。
+- [加湿器の選び方ナビ](https://kurashinavi.dpdns.org/kashitsuki/): スチーム式・気化式・超音波式・ハイブリッド式の違い、適用床面積、電気代、手入れ、目的別の選び方。
+- [マットレスの選び方ナビ](https://kurashinavi.dpdns.org/mattress/): コイル・ウレタン・ファイバーなどタイプ別の違い、硬さ・サイズ・素材の選び方と重視条件別の目安。
+- [車買取の選び方ナビ](https://kurashinavi.dpdns.org/kaitori/): 一括査定・オークション式・出張査定・店頭持込・下取りの比較、相場の調べ方、目的別の選び方。
+- [GTA6攻略ラボ](https://kurashinavi.dpdns.org/gta6/): 『Grand Theft Auto VI』の攻略・最新情報を発信する非公式ファンメディア。
+- [不用品回収の料金と処分方法](https://kurashinavi.dpdns.org/fuyouhin/): 車両別の成約料金帯、品目別の見積もり目安、自治体の粗大ごみ手数料、依頼前の確認項目。
+- [遺品整理・生前整理ナビ](https://kurashinavi.dpdns.org/ihin/): 遺品整理業者の選び方。回収の許可、見積書の税込総額、追加料金の条件、相見積もりの手順。
+- [相続相談ナビ](https://kurashinavi.dpdns.org/souzoku/): 相続相談の相談先の選び方。弁護士・税理士・司法書士・行政書士の使い分けと、自治体などの相談窓口の案内。
+- [訪問マッサージの選び方](https://kurashinavi.dpdns.org/houmon/): 医療保険適用の仕組み、主治医への相談、事業者の資格・料金・連携体制の見分け方、通所系サービスとの違い。
+- [くらし防犯ナビ](https://kurashinavi.dpdns.org/bouhan/): 住居タイプ別の防犯対策と防犯グッズ、自治体の補助金・助成金の確認方法、防犯チェックリスト。
+- [くらしナビ 確定申告ガイド](https://kurashinavi.dpdns.org/kakutei/): 2026年分（令和8年分）の確定申告ガイド。2027年の申告期限、副業の確定申告、医療費控除、必要書類、e-Taxの流れを国税庁の案内をもとに整理。
+- [くらしナビ 布団クリーニングガイド](https://kurashinavi.dpdns.org/futon/): 宅配布団クリーニングの料金と選び方。1・2・3枚の通常料金早見表、送料・集荷キット・保管料を含めた費用の見方と申込の流れ。
+- [くらしナビ 給湯器ガイド](https://kurashinavi.dpdns.org/kyutoki/): 給湯器の交換費用と選び方。本体・リモコン・基本工事の内訳と追加工事の確認、修理か交換かの判断、号数の選び方、国の補助金。
+- [くらしナビ 害獣・害虫駆除ガイド](https://kurashinavi.dpdns.org/gaiju/): ネズミ・ハクビシンなど害獣駆除の費用と業者の選び方。公式料金例に基づく費用の目安、天井裏の足音の見分け方、捕獲許可の仕組み、自分でできる対策と業者に頼むライン。
+- [くらしナビ シロアリ駆除ガイド](https://kurashinavi.dpdns.org/shiroari/): シロアリ駆除の費用と業者の選び方。シロアリ110番とダスキンの公式料金に基づく費用の目安、被害の見分け方、予防の方法。
+- [くらしナビ 雨漏り修理ガイド](https://kurashinavi.dpdns.org/amamori/): 雨漏り修理の費用と業者の選び方。雨漏り修理110番の公式料金と施工事例に基づく費用、原因の切り分け、自分でできる応急処置。
+- [くらしナビ 外壁塗装ガイド](https://kurashinavi.dpdns.org/gaiheki/): 外壁塗装の費用相場。20〜50坪の当サイト試算による目安、見積もりの内訳、契約前に自治体の助成金を確認する手順。
+- [マッチキャスト](https://kurashinavi.dpdns.org/agency/): AI・テック企業と日本のYouTube／TikTokクリエイターをつなぐマッチングサービス。候補提示は無料、手数料は成立した案件金額の20%のみ。
