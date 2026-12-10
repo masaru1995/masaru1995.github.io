@@ -83,7 +83,8 @@
 * { box-sizing: border-box;}
 body {
 margin: 0; padding: 0;
-font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+font-family: system-ui, -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+font-size: 16px;
 line-height: 1.75; color: var(--text-main); background-color: var(--bg-body);
 -webkit-text-size-adjust: 100%;
 }
@@ -103,14 +104,14 @@ background-color: var(--bg-card); margin: 20px auto; padding: 24px 20px;
 border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04);
 }
 @media (min-width: 640px) { main { padding: 36px 40px; margin: 28px auto;}}
-h1 { font-size: 1.5rem; line-height: 1.4; margin-top: 0; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 3px solid var(--primary); color: #0f172a;}
-@media (min-width: 640px) { h1 { font-size: 1.85rem;}}
-h2 { font-size: 1.3rem; line-height: 1.4; margin-top: 40px; margin-bottom: 16px; padding: 10px 14px; background-color: var(--primary-light); border-left: 5px solid var(--primary); border-radius: 0 4px 4px 0; color: #0f172a;}
-h3 { font-size: 1.1rem; line-height: 1.45; margin-top: 28px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--primary-dark);}
+h1 { font-size: 26px; line-height: 34px; margin-top: 0; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 3px solid var(--primary); color: #0f172a;}
+@media (min-width: 768px) { h1 { font-size: 34px; line-height: 44px;}}
+h2 { font-size: 22px; line-height: 30px; margin-top: 40px; margin-bottom: 16px; padding: 10px 14px; background-color: var(--primary-light); border-left: 5px solid var(--primary); border-radius: 0 4px 4px 0; color: #0f172a;}
+h3 { font-size: 18px; line-height: 26px; margin-top: 28px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--primary-dark);}
 p { margin-top: 0; margin-bottom: 16px;}
 ul, ol { margin-top: 0; margin-bottom: 18px; padding-left: 22px;}
 li { margin-bottom: 8px;}
-.ad-notice { font-size: 0.85rem; color: var(--text-muted); background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; margin-bottom: 20px;}
+.ad-notice { font-size: 14px; line-height: 1.6; color: var(--text-muted); background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; margin-bottom: 20px;}
 .toc { background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 16px 20px; margin: 24px 0;}
 .toc-title { font-weight: 700; margin-bottom: 10px; font-size: 1rem; color: #0f172a;}
 .toc ul { margin-bottom: 0;}
@@ -123,7 +124,7 @@ li { margin-bottom: 8px;}
 .note-box { background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 16px 18px; margin: 18px 0; font-size: 0.95rem;}
 .note-box-title { font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; display: block;}
 .table-wrap { width: 100%; overflow-x: auto; margin: 20px 0; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 6px;}
-table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 0.94rem; background-color: #ffffff;}
+table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 0.94rem; line-height: 1.6; background-color: #ffffff;}
 th, td { padding: 12px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); text-align: left; vertical-align: top;}
 th:last-child, td:last-child { border-right: none;}
 tr:last-child td { border-bottom: none;}
@@ -134,6 +135,10 @@ th { background-color: #f1f5f9; font-weight: 700; color: #0f172a;}
 .btn-outline:hover { background-color: var(--primary-light);}
 .operator-notice { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-muted);}
 footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color: var(--text-muted);}
+main p, main ul, main ol { max-width: 720px;}
+.num { text-align: right;}
+@media (max-width: 640px) { th, td { padding: 8px 10px; }}
+@media (min-width: 768px) { body { font-size: 17px; line-height: 1.8; } h2 { font-size: 26px; line-height: 35px; margin-top: 48px; } h3 { font-size: 20px; line-height: 28px; } header .container { padding: 0 24px; } }
  </style>
 </head>
 <body>
@@ -152,19 +157,23 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
 </div>
 </header>
 <main class="container">
+<p class="breadcrumb"><a href="https://kurashinavi.dpdns.org/">くらしナビ</a> ＞ <a href="./">確定申告ガイド</a> ＞ 2026年分の確定申告</p>
 <h1>2026年分の確定申告｜2027年の期限・やり方・必要書類</h1>
 <p>2026年分（令和8年分）の確定申告について、申告期間、令和8年分で変わる点、初めての人が進める手順を、国税庁の公式情報をもとに整理しました。運営者は税理士ではないため、個別の税務判断は税務署または税理士にご相談ください。</p>
+<p><a class="btn-link" href="shorui.html">必要書類を確認</a><a class="btn-outline" href="etax.html">e-Taxの手順</a></p>
 
 <section id="deadline">
 <h2>2026年分（令和8年分）の確定申告はいつからいつまで？</h2>
 <p>2026年1月1日から12月31日までの所得についての確定申告の期限は、次のとおりです。</p>
 <div class="table-wrap">
 <table>
-<tr><th style="width:38%;">項目</th><th>期限</th></tr>
+<thead><tr><th scope="col" style="width:38%;">項目</th><th scope="col">期限</th></tr></thead>
+<tbody>
 <tr><td>所得税の確定申告</td><td>2027年2月16日（火）から3月15日（月）まで</td></tr>
 <tr><td>所得税の納付</td><td>原則として2027年3月15日（月）</td></tr>
 <tr><td>個人事業者の消費税・地方消費税の申告・納付</td><td>2027年3月31日（水）（対象者のみ）</td></tr>
 <tr><td>還付申告</td><td>原則として2027年1月1日から5年間</td></tr>
+</tbody>
 </table>
 </div>
 <p>税金が戻るだけの「還付申告」は、通常の申告期間とは別に、原則として翌年1月1日から5年間提出できます。医療費控除などで還付を受けるだけの人は、混み合う2月・3月を避けて早めに出すこともできます（出典：国税庁タックスアンサー No.2020）。</p>
