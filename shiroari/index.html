@@ -83,8 +83,8 @@
 * { box-sizing: border-box;}
 body {
 margin: 0; padding: 0;
-font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
-line-height: 1.75; color: var(--text-main); background-color: var(--bg-body);
+font-family: system-ui, -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+font-size: 16px; line-height: 1.75; color: var(--text-main); background-color: var(--bg-body);
 -webkit-text-size-adjust: 100%;
 }
 a { color: var(--primary-dark); text-decoration: underline;}
@@ -103,14 +103,14 @@ background-color: var(--bg-card); margin: 20px auto; padding: 24px 20px;
 border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04);
 }
 @media (min-width: 640px) { main { padding: 36px 40px; margin: 28px auto;}}
-h1 { font-size: 1.5rem; line-height: 1.4; margin-top: 0; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 3px solid var(--primary); color: #0f172a;}
-@media (min-width: 640px) { h1 { font-size: 1.85rem;}}
-h2 { font-size: 1.3rem; line-height: 1.4; margin-top: 40px; margin-bottom: 16px; padding: 10px 14px; background-color: var(--primary-light); border-left: 5px solid var(--primary); border-radius: 0 4px 4px 0; color: #0f172a;}
-h3 { font-size: 1.1rem; line-height: 1.45; margin-top: 28px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--primary-dark);}
+h1 { font-size: 26px; line-height: 1.31; font-weight: 700; margin-top: 0; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 3px solid var(--primary); color: #0f172a;}
+
+h2 { font-size: 22px; line-height: 1.36; font-weight: 700; margin-top: 40px; margin-bottom: 16px; padding: 10px 14px; background-color: var(--primary-light); border-left: 5px solid var(--primary); border-radius: 0 4px 4px 0; color: #0f172a;}
+h3 { font-size: 18px; line-height: 1.44; font-weight: 700; margin-top: 28px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--primary-dark);}
 p { margin-top: 0; margin-bottom: 16px;}
 ul, ol { margin-top: 0; margin-bottom: 18px; padding-left: 22px;}
 li { margin-bottom: 8px;}
-.ad-notice { font-size: 0.85rem; color: var(--text-muted); background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; margin-bottom: 20px;}
+.ad-notice { font-size: 14px; line-height: 1.6; color: var(--text-muted); background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; margin-bottom: 20px;}
 .toc { background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 16px 20px; margin: 24px 0;}
 .toc-title { font-weight: 700; margin-bottom: 10px; font-size: 1rem; color: #0f172a;}
 .toc ul { margin-bottom: 0;}
@@ -123,7 +123,7 @@ li { margin-bottom: 8px;}
 .note-box { background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 16px 18px; margin: 18px 0; font-size: 0.95rem;}
 .note-box-title { font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; display: block;}
 .table-wrap { width: 100%; overflow-x: auto; margin: 20px 0; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 6px;}
-table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 0.94rem; background-color: #ffffff;}
+table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 15px; line-height: 1.6; background-color: #ffffff;}
 th, td { padding: 12px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); text-align: left; vertical-align: top;}
 th:last-child, td:last-child { border-right: none;}
 tr:last-child td { border-bottom: none;}
@@ -135,8 +135,19 @@ th { background-color: #f1f5f9; font-weight: 700; color: #0f172a;}
 .pr-block { margin: 24px 0; padding: 16px 18px; border: 1px solid #d9e1ec; border-radius: 8px; background: #fbfcfe;}
 .pr-block.pr-label { margin: 0 0 10px; font-size: 0.85em; color: #888;}
 .pr-block p { margin: 0 0 8px;}
-.operator-notice { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-muted);}
+.operator-notice { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.6; color: var(--text-muted);}
 footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color: var(--text-muted);}
+main p, main ul, main ol { max-width: 720px;}
+.num { text-align: right;}
+@media (min-width: 768px) {
+body { font-size: 17px; line-height: 1.8;}
+h1 { font-size: 34px; line-height: 1.29;}
+h2 { font-size: 26px; line-height: 1.35; margin-top: 48px;}
+h3 { font-size: 20px; line-height: 1.4;}
+}
+@media (max-width: 640px) {
+th, td { padding: 8px 10px;}
+}
 </style>
 </head>
 <body>
@@ -155,19 +166,28 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
 </div>
 </header>
 <main class="container">
-<p class="ad-notice">当サイトはアフィリエイト広告を利用しています。ページ内の表記のあるリンクは広告リンクで、リンク先での申込み等により運営者が報酬を受け取る場合があります。</p>
+<p class="breadcrumb"><a href="index.html">くらしナビ シロアリ駆除ガイド</a> ＞ シロアリ駆除ガイド</p>
 <h1>シロアリ駆除ガイド｜羽アリ・蟻道・費用相場と業者の選び方</h1>
+<p class="ad-notice">当サイトはアフィリエイト広告を利用しています。ページ内の表記のあるリンクは広告リンクで、リンク先での申込み等により運営者が報酬を受け取る場合があります。</p>
 <p>春先に羽アリが大量に出た、床がきしむ、柱を叩くと空洞のような音がする――。シロアリの被害は、表面からは見えにくい場所で進みます。気づいたときには木材の内部が食べられていた、ということも珍しくありません。このページでは、シロアリ被害の見分け方、まずやること、業者に頼む場合の費用の考え方と選び方を、事業者の公式ページや公的機関の一次情報に基づいて整理しました。確認できなかった金額は載せていません。</p>
+<div class="note-box">
+<span class="note-box-title">工法の違い（要点）</span>
+バリア工法：薬剤を散布する工法で、費用は施工面積（床面積）で決まります<br>
+ベイト工法：建物の外周に設置する工法で、点検とエサの交換・補充による継続管理が前提です
+</div>
+<p><a class="btn-link" href="souba.html">工法別の費用条件</a></p>
 <section>
 <h2>シロアリ被害のサイン早見表</h2>
 <div class="table-wrap">
 <table>
-<tr><th>サイン</th><th>どんな状態か</th><th>どう見るか</th></tr>
+<thead><tr><th scope="col">サイン</th><th scope="col">どんな状態か</th><th scope="col">どう見るか</th></tr></thead>
+<tbody>
 <tr><td>羽アリの大量発生</td><td>4〜5月の昼間などに、家の中や周りから多数の羽アリが一斉に飛び出す</td><td>シロアリの羽アリなら、近くに巣があるサイン。触角・羽・胴でアリの羽アリと見分ける</td></tr>
 <tr><td>蟻道（ぎどう）</td><td>基礎や床下に、土でできたトンネル状の道がある</td><td>シロアリの通り道。見つけたら被害が進んでいる可能性が高い</td></tr>
 <tr><td>木材の空洞化</td><td>柱や土台を叩くと空洞のような音がする。表面は薄く残り、内部が食べられている</td><td>見た目では分かりにくい被害。専門家の調査が必要</td></tr>
 <tr><td>床のきしみ・浮き</td><td>床がふわふわする、きしむ、沈む感じがある</td><td>床下の木材が被害を受けている疑い。水回りの近くは特に注意</td></tr>
 <tr><td>羽の落とし物</td><td>窓ぎわなどに、群飛のあとに落とした羽がたくさん落ちている</td><td>羽アリが飛んだ証拠。飛んだ場所を記録しておくと巣の位置の手がかりになる</td></tr>
+</tbody>
 </table>
 </div>
 <p>詳しい見分け方は<a href="shindan.html">被害の自己診断</a>のページで、羽アリとアリの違いや種類ごとの発生時期とあわせて整理しています。</p>
@@ -188,9 +208,11 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
 <h2>駆除の2つの工法</h2>
 <div class="table-wrap">
 <table>
-<tr><th>工法</th><th>やり方</th><th>特長</th></tr>
+<thead><tr><th scope="col">工法</th><th scope="col">やり方</th><th scope="col">特長</th></tr></thead>
+<tbody>
 <tr><td>バリア工法</td><td>土壌や家の木部（床下など）に薬剤を散布して、シロアリの侵入をブロックする</td><td>発生箇所に直接薬剤を散布するため即効性がある。施工は基本的に1回で済む</td></tr>
 <tr><td>ベイト工法</td><td>薬剤入りのエサ（ベイト剤）を専用容器に入れて地面に埋め、シロアリに巣まで運ばせて巣ごと退治する</td><td>薬剤を散布しないため小さな子どもやペットがいる家庭でも使いやすい。即効性はなく、定期的な点検とエサの交換・補充で巣ごと根絶する</td></tr>
+</tbody>
 </table>
 </div>
 <p>料金の決まり方も工法で違います。バリア工法は床面積（㎡）で、ベイト工法は建物の外周（m）で決まるのが一般的です。詳しくは<a href="souba.html">費用相場</a>へ。</p>
