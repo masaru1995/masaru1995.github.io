@@ -2821,3 +2821,90 @@ a.pr-slot.pr-slot-sub:focus-visible {
   color: var(--cta, var(--accent-hover));
 }
 
+
+/* ==========================================================================
+   UI Rollout 2026-12-10 (dot spec A-P1): article typography alignment
+   本文 16px/1.75 → 768px以上 17px/1.8、見出し階層、長文幅720px、表 15px/1.6
+   ========================================================================== */
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "YuGothic", Meiryo, sans-serif;
+}
+
+.article-header h1 {
+  font-size: 26px;
+  line-height: 1.31;
+}
+
+.article-body p {
+  font-size: 16px;
+  line-height: 1.75;
+  margin: 16px 0;
+  max-width: 720px;
+}
+
+.article-body li {
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.article-body > h2 {
+  font-size: 22px;
+  line-height: 1.36;
+  margin: 40px 0 18px;
+}
+
+.article-body > h3 {
+  font-size: 18px;
+  line-height: 1.44;
+}
+
+.article-body table,
+.data-table {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.article-body th,
+.article-body td,
+.data-table th,
+.data-table td {
+  padding: 12px;
+}
+
+.article-meta {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+  .article-header h1 {
+    font-size: 34px;
+    line-height: 1.29;
+  }
+  .article-body p {
+    font-size: 17px;
+    line-height: 1.8;
+  }
+  .article-body li {
+    font-size: 17px;
+    line-height: 1.8;
+  }
+  .article-body > h2 {
+    font-size: 26px;
+    line-height: 1.35;
+    margin: 48px 0 18px;
+  }
+  .article-body > h3 {
+    font-size: 20px;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 640px) {
+  .article-body th,
+  .article-body td,
+  .data-table th,
+  .data-table td {
+    padding: 8px 10px;
+  }
+}
