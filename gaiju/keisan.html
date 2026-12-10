@@ -3,40 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>駆除費用の目安計算機｜害獣の種類・建物・面積から試算｜くらしナビ 害獣・害虫駆除ガイド</title>
-<meta name="description" content="害獣駆除の費用の目安を試算する計算機。ネズミはダスキンが公式に公開している料金例（戸建て100㎡）をもとに、建物種別と延床面積から目安レンジを計算します。ハクビシン等は公開料金が確認できないため、見積もりで確認すべき項目を表示します。">
+<title>ネズミ駆除の見積もり準備｜業者に伝える情報と確認項目｜くらしナビ</title>
+<meta name="description" content="ネズミ駆除の見積もりを頼む前に、建物の種類、被害箇所、作業範囲を整理。面積だけで料金を判断せず、捕獲・封鎖・清掃の内訳を確認できます。">
 <link rel="canonical" href="https://kurashinavi.dpdns.org/gaiju/keisan.html">
-<script type="application/ld+json">
-{
-"@context": "https://schema.org",
-"@type": "FAQPage",
-"mainEntity": [
-{
-"@type": "Question",
-"name": "計算機の金額はそのまま見積もりの金額になりますか？",
-"acceptedAnswer": {
-"@type": "Answer",
-"text": "なりません。この計算機は、ダスキンが公式サイトで公開している料金例（戸建て・対象面積100㎡の場合）をもとに、面積の比率で単純に試算した当サイト独自の目安です。実際の料金は被害の状況、訪問回数、封鎖の箇所数などで変わり、各社の現地調査による見積もりで決まります。"
-}
-},
-{
-"@type": "Question",
-"name": "ハクビシンの費用が計算できないのはなぜですか？",
-"acceptedAnswer": {
-"@type": "Answer",
-"text": "ハクビシン等の野生鳥獣の捕獲・駆除について、事業者や公的機関が公開している標準料金を本サイトの調査で確認できなかったためです。根拠のない金額を出す代わりに、費用が決まる要因と見積もりで確認すべき項目を表示しています。"
-}
-}
-]
-}
-</script>
 <script type="application/ld+json">
 {
 "@context": "https://schema.org",
 "@type": "BreadcrumbList",
 "itemListElement": [
 {"@type": "ListItem", "position": 1, "name": "くらしナビ 害獣・害虫駆除ガイド", "item": "https://kurashinavi.dpdns.org/gaiju/"},
-{"@type": "ListItem", "position": 2, "name": "駆除費用の目安計算機", "item": "https://kurashinavi.dpdns.org/gaiju/keisan.html"}
+{"@type": "ListItem", "position": 2, "name": "ネズミ駆除の見積もり準備", "item": "https://kurashinavi.dpdns.org/gaiju/keisan.html"}
 ]
 }
 </script>
@@ -107,59 +83,37 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
 <a href="nezumi-gyosha.html">業者の選び方</a>
 <a href="ashioto.html">天井裏の足音</a>
 <a href="hakubishin.html">ハクビシン駆除</a>
-<a href="keisan.html">費用の目安計算機</a>
+<a href="keisan.html">見積もり準備メモ</a>
 <a href="jibun-de.html">自分でできる対策</a>
 </nav>
 </div>
 </header>
 <main class="container">
-<p class="breadcrumb"><a href="index.html">くらしナビ 害獣・害虫駆除ガイド</a> ＞ 駆除費用の目安計算機</p>
+<p class="breadcrumb"><a href="index.html">くらしナビ 害獣・害虫駆除ガイド</a> ＞ ネズミ駆除の見積もり準備</p>
 <p class="ad-notice">当サイトはアフィリエイト広告を利用しています。ページ内の表記のあるリンクは広告リンクで、リンク先での申込み等により運営者が報酬を受け取る場合があります。</p>
-<h1>駆除費用の目安計算機｜種類・建物・面積から試算</h1>
-<p>害獣の種類、建物種別、延床面積を選ぶと、費用の目安を試算します。ネズミについては、ダスキンが公式サイトで公開している料金例（戸建て・サービス対象面積100㎡の場合）をもとにした試算です。<strong>表示される金額は公式料金ではなく、当サイトが面積の比率で単純計算した目安であり、実際の見積もり額とは異なります。</strong>ハクビシン等の野生鳥獣は、公開されている標準料金を確認できなかったため、金額ではなく見積もりで確認すべき項目を表示します。</p>
+<h1>ネズミ駆除の見積もり準備メモ</h1>
+<p>面積だけで駆除費用を計算する表示は停止しました。料金例で使われる「サービス対象面積」と住宅の延床面積は異なり、訪問回数や封鎖箇所も面積に比例するとは限りません。次の情報をまとめて、調査と見積もりを依頼してください。</p>
 <section>
-<h2>計算機</h2>
-<form class="calc-form" id="calcForm" onsubmit="return false;">
-<p><label for="animal">害獣の種類</label>
-<select id="animal">
-<option value="nezumi" selected>ネズミ</option>
-<option value="hakubishin">ハクビシン・アライグマ</option>
-<option value="other">イタチ・コウモリ・その他</option>
-</select></p>
-<p><label for="building">建物種別</label>
-<select id="building">
-<option value="detached" selected>戸建て</option>
-<option value="apartment">集合住宅（マンション・アパート）</option>
-</select></p>
-<p><label for="area">延床面積（㎡）</label>
-<input type="number" id="area" min="10" max="1000" step="10" value="100" inputmode="numeric"></p>
-<p><button type="button" class="calc-btn" id="calcBtn">目安を計算する</button></p>
-</form>
-<div class="result-box" id="result" aria-live="polite"></div>
-<div class="note-box">
-<span class="note-box-title">試算の前提（ネズミの場合）</span>
-基準はダスキン公式サイトの「標準料金の一例」です。戸建て・サービス対象面積100㎡で、ネズミ駆除基本料金（3回訪問）66,000円、捕獲サービス58,300円、侵入口閉鎖サービス41,140円、合計165,440円（いずれも税込）。この計算機では、面積に比例して変わる部分と、面積によらず一定の部分があると考え、下限を「面積比で計算した金額」、上限を「公式例の金額（面積が100㎡を超える場合は面積比で計算した金額）」とする幅で表示しています。訪問回数や被害の程度は考慮していません。
-</div>
+<h2>見積もり前に控えること</h2>
+<ul>
+<li><strong>建物</strong>：戸建て・集合住宅の別、持ち家か賃貸か。共用部が関係しそうか。</li>
+<li><strong>場所と状況</strong>：音がする場所・時間帯、かじり跡など、見える範囲の痕跡。最初に気づいた時期と頻度。</li>
+<li><strong>希望する範囲</strong>：調査のみか、捕獲、封鎖、清掃も相談したいか。</li>
+<li><strong>訪問前の確認</strong>：調査料、出張料、見積料と、依頼しなかった場合の支払い。</li>
+</ul>
 </section>
 <section>
-<h2>見積もりを取るときの使い方</h2>
-<p>この計算機の金額は、見積もりを比べるときの物差しとして使ってください。見積もりが目安より高い場合は、どの作業が多いのか（訪問回数、封鎖の箇所数、清掃の範囲）を内訳で確認します。逆に極端に安い見積もりは、国民生活センターが注意喚起している格安表示のトラブルもあるため、作業内容が不足していないかを慎重に確認してください。費用の考え方は<a href="nezumi-souba.html">ネズミ駆除の費用相場</a>、選び方は<a href="nezumi-gyosha.html">業者の選び方</a>にまとめています。</p>
+<h2>見積もりを受け取ったら</h2>
+<p>金額だけでなく、作業箇所、訪問回数、清掃・消毒が含まれるかを確認します。<a href="nezumi-souba.html#gaiju-price-example">公式料金例と作業範囲</a>は内訳を読む参考に、<a href="nezumi-gyosha.html#gaiju-quote-check">見積書チェックリスト</a>は複数社を比べるときに使えます。</p>
 </section>
 <section>
 <h2>見積もり・相談の窓口</h2>
 <aside class="pr-block">
 <p class="pr-label">【PR】</p>
 <p><a href="https://px.a8.net/svt/ejp?a8mat=4BGSTF+BXVKDM+4X26+TRVYQ" target="_blank" rel="nofollow sponsored noopener">害獣・害虫駆除の相談・見積もりはこちら</a></p>
-<p style="font-size:0.9em;color:#475569;">被害状況を調査し、作業内容と料金を見積もりで提示する駆除サービスの窓口です。試算の目安と内訳を見比べてから依頼してください。</p>
+<p style="font-size:0.9em;color:#475569;">被害状況を調査し、作業内容と料金を見積もりで提示する駆除サービスの窓口です。調査・出張・見積もりの条件を確認し、作業前に内訳と税込総額を書面で受け取ってください。</p>
 </aside>
 <!-- A8LINK:gaiju-kujyo -->
-</section>
-<section>
-<h2>よくある質問</h2>
-<h3>計算機の金額はそのまま見積もりの金額になりますか？</h3>
-<p>なりません。ダスキンが公開している料金例（戸建て・対象面積100㎡）をもとに面積の比率で単純に試算した当サイト独自の目安です。実際の料金は被害の状況、訪問回数、封鎖の箇所数などで変わり、各社の現地調査による見積もりで決まります。</p>
-<h3>ハクビシンの費用が計算できないのはなぜですか？</h3>
-<p>ハクビシン等の野生鳥獣の捕獲・駆除について、事業者や公的機関が公開している標準料金を本サイトの調査で確認できなかったためです。根拠のない金額を出す代わりに、費用が決まる要因と見積もりで確認すべき項目を表示しています。進め方は<a href="hakubishin.html">ハクビシン駆除</a>のページをご覧ください。</p>
 </section>
 <section>
 <h2>出典・公式情報</h2>
@@ -168,68 +122,12 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
 </section>
 <section>
 <h2>このページについて・免責事項</h2>
-<p>本ページの試算は一般的な目安の提示を目的としたもので、特定の事業者の料金を保証するものではありません。実際の料金と条件は、各社の公式サイトと見積もりでご確認ください。最終更新：2026年12月3日（一次情報の確認日：2026年12月3日）</p>
+<p>本ページは、見積もりを依頼する前の準備のための一般的な案内です。実際の料金と条件は、各社の公式サイトと見積もりでご確認ください。最終更新：2026年12月10日（一次情報の確認日：2026年12月10日）</p>
 </section>
 </main>
 <footer class="container">
 <p>&copy; くらしナビ 害獣・害虫駆除ガイド</p>
 <nav class="kurashinavi-network" aria-label="くらしナビの他のガイド" style="margin:1.5em 0;padding:1em;border-top:1px solid #cbd5e1;font-size:0.9em;line-height:1.9;"><strong>くらしナビの他のガイド：</strong> <a href="https://kurashinavi.dpdns.org/hitori/">一人暮らしの初期費用</a> ｜ <a href="https://kurashinavi.dpdns.org/bousai/">防災・備蓄</a> ｜ <a href="https://kurashinavi.dpdns.org/sougi/">葬儀の費用と手続き</a> ｜ <a href="https://kurashinavi.dpdns.org/furusato/">ふるさと納税</a> ｜ <a href="https://kurashinavi.dpdns.org/shaken/">車検の費用</a> ｜ <a href="https://kurashinavi.dpdns.org/mattress/">マットレスの選び方</a> ｜ <a href="https://kurashinavi.dpdns.org/kashitsuki/">加湿器の選び方</a> ｜ <a href="https://kurashinavi.dpdns.org/kakutei/">確定申告ガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/futon/">布団クリーニングガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/kyutoki/">給湯器ガイド</a></nav>
 </footer>
-<script>
-(function(){
-// 基準：ダスキン公式「標準料金の一例」（戸建て・対象面積100㎡、税込）
-var BASE_AREA = 100;
-var BASIC = 66000; // ネズミ駆除基本料金（3回訪問）
-var FULL = 165440; // 基本＋捕獲サービス58,300円＋侵入口閉鎖サービス41,140円の合計
-function round1000(n){ return Math.round(n/1000)*1000;}
-function yen(n){ return n.toLocaleString('ja-JP') + '円';}
-function range(base, area){
-var r = area / BASE_AREA;
-var lo = round1000(base * Math.min(r, 1));
-var hi = round1000(base * Math.max(r, 1));
-return [lo, hi];
-}
-document.getElementById('calcBtn').addEventListener('click', function(){
-var animal = document.getElementById('animal').value;
-var building = document.getElementById('building').value;
-var area = parseFloat(document.getElementById('area').value) || 0;
-var out = '';
-if (animal === 'nezumi') {
-if (area <= 0) {
-document.getElementById('result').innerHTML = '<p>延床面積を入力してください。</p>';
-return;
-}
-var b = range(BASIC, area);
-var f = range(FULL, area);
-out += '<h3>試算結果（ネズミ・延床面積' + area + '㎡）</h3>';
-out += '<div class="table-wrap"><table>';
-out += '<tr><th>範囲</th><th>目安レンジ（税込）</th></tr>';
-out += '<tr><td>駆除作業のみ（基本料金に相当する範囲）</td><td class="result-range">' + yen(b[0]) + '〜' + yen(b[1]) + '</td></tr>';
-out += '<tr><td>捕獲・侵入口封鎖まで含む場合</td><td class="result-range">' + yen(f[0]) + '〜' + yen(f[1]) + '</td></tr>';
-out += '</table></div>';
-out += '<p>基準にした公式料金例は、戸建て・対象面積100㎡で基本料金66,000円、合計165,440円（ダスキン公式・税込）です。この試算は当サイトが面積比で計算した目安で、公式料金ではありません。実際の料金は被害の状況や作業内容で変わります。</p>';
-if (building === 'apartment') {
-out += '<p><strong>集合住宅の場合の注意：</strong>基準の料金例は戸建てのものです。マンション・アパートでは天井裏や壁内が共用部分にあたることがあり、作業前に管理組合・管理会社・貸主への確認が必要です。試算金額は戸建てと同じ前提で表示しています。</p>';
-}
-} else {
-var name = (animal === 'hakubishin')? 'ハクビシン・アライグマ': 'イタチ・コウモリ・その他';
-out += '<h3>' + name + 'の場合</h3>';
-out += '<p>この種類については、事業者や公的機関が公開している標準料金を本サイトの調査で確認できなかったため、金額の目安は表示しません。野生鳥獣の捕獲には鳥獣保護管理法に基づく自治体の許可が必要で、費用は作業内容によって大きく変わります。見積もりでは次の項目を確認してください。</p>';
-out += '<ul>';
-out += '<li>捕獲許可の申請を代行するか、その費用が含まれるか</li>';
-out += '<li>捕獲器の設置期間・見回り回数と、捕獲できなかった場合の料金の扱い</li>';
-out += '<li>糞尿の撤去・清掃・消毒の範囲と、それが総額に含まれるか</li>';
-out += '<li>侵入口封鎖の箇所数と方法</li>';
-out += '<li>再発時の保証の有無と条件</li>';
-out += '</ul>';
-out += '<p>進め方は<a href="hakubishin.html">ハクビシン駆除</a>、業者の選び方は<a href="nezumi-gyosha.html">業者の選び方</a>のページをご覧ください。お住まいの自治体が捕獲対応や相談窓口を設けている場合もあります。</p>';
-if (building === 'apartment') {
-out += '<p><strong>集合住宅の場合の注意：</strong>天井裏などの共用部分に関わる作業は、管理組合・管理会社・貸主への確認が先に必要です。</p>';
-}
-}
-document.getElementById('result').innerHTML = out;
-});
-})();
-</script>
 </body>
 </html>
