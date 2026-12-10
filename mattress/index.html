@@ -24,7 +24,8 @@
 body {
   margin: 0;
   padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  font-size: 16px;
   line-height: 1.75;
   color: var(--text-main);
   background-color: var(--bg-light);
@@ -89,28 +90,29 @@ main {
 }
 
 h1 {
-  font-size: 1.65rem;
+  font-size: 26px;
+  line-height: 34px;
   color: var(--navy);
   border-bottom: 3px solid var(--navy);
   padding-bottom: 0.5rem;
   margin-top: 0;
   margin-bottom: 1.25rem;
-  line-height: 1.4;
 }
 
 h2 {
-  font-size: 1.35rem;
+  font-size: 22px;
+  line-height: 30px;
   color: var(--navy);
   background-color: var(--bg-light);
   border-left: 5px solid var(--navy);
   padding: 0.6rem 0.9rem;
   margin-top: 2.5rem;
   margin-bottom: 1rem;
-  line-height: 1.4;
 }
 
 h3 {
-  font-size: 1.1rem;
+  font-size: 18px;
+  line-height: 26px;
   color: var(--navy-light);
   border-bottom: 1px solid var(--border);
   padding-bottom: 0.3rem;
@@ -170,12 +172,13 @@ table {
   width: 100%;
   min-width: 640px;
   border-collapse: collapse;
-  font-size: 0.92rem;
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 th, td {
   border: 1px solid var(--border);
-  padding: 0.75rem 0.85rem;
+  padding: 12px;
   text-align: left;
   vertical-align: top;
 }
@@ -192,7 +195,8 @@ tbody tr:nth-child(even) {
 }
 
 .note {
-  font-size: 0.85rem;
+  font-size: 14px;
+  line-height: 1.6;
   color: var(--text-muted);
   margin-top: -0.5rem;
   margin-bottom: 1.5rem;
@@ -304,18 +308,53 @@ tbody tr:nth-child(even) {
   color: #cbd5e0;
 }
 
+@media (max-width: 640px) {
+  th, td {
+    padding: 8px 10px;
+  }
+}
+
 @media (max-width: 600px) {
   main {
     margin: 0.75rem auto;
     padding: 1.25rem 1rem;
   }
+}
+
+.breadcrumb {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.breadcrumb a {
+  color: var(--text-muted);
+}
+
+main p, main ul, main ol {
+  max-width: 720px;
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: 17px;
+    line-height: 1.8;
+  }
 
   h1 {
-    font-size: 1.35rem;
+    font-size: 34px;
+    line-height: 44px;
   }
 
   h2 {
-    font-size: 1.2rem;
+    font-size: 26px;
+    line-height: 35px;
+    margin-top: 48px;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 28px;
   }
 }
 </style>
@@ -349,12 +388,13 @@ tbody tr:nth-child(even) {
 
 <div class="container">
 <main>
+<p class="breadcrumb"><a href="https://kurashinavi.dpdns.org/">くらしナビ</a> ＞ <a href="index.html">マットレスの選び方ナビ</a> ＞ マットレスの選び方</p>
 <h1>マットレスおすすめの選び方｜種類・硬さ・サイズの違いを徹底比較</h1>
+<p class="updated-date" style="font-size:0.85em;color:#64748b;margin:0.5em 0;">最終更新日：2026年11月21日</p>
 <div style="border:2px solid #16264d;border-radius:10px;padding:14px 18px;margin:18px 0;background:#f2f5f9;">
 <strong>【無料診断】</strong>寝姿勢・体重・悩み・置き場所の4つの質問で、合いやすいマットレスのタイプがわかります → <a href="shindan.html">マットレス タイプ診断</a>
 </div>
 
-<p class="updated-date" style="font-size:0.85em;color:#64748b;margin:0.5em 0;">最終更新日：2026年11月21日</p>
 
 <div class="lead-box">
     <p>マットレスは毎日の睡眠環境を支える重要な寝具ですが、構造や素材、硬さ、サイズなど確認すべき項目が多岐にわたるため、何から比較すればよいか迷いやすいアイテムです。</p>
@@ -595,7 +635,8 @@ tbody tr:nth-child(even) {
     <p>保証年数の長さだけで比べるのではなく、どの程度のへたりや不具合が保証の対象範囲に含まれるのかを確かめておくことが大切です。対象外となる条件や、実際に保証を受けるための手続き・必要書類についても、販売店の案内を事前に確認しておくとよいでしょう。</p>
     <h3>購入する窓口（公式サイト・ECモール）で保証条件が変わる場合があります</h3>
     <p>同じメーカーの製品でも、購入する窓口によって付帯する保証やサポートの条件が異なる場合があります。特に返金保証（お試し期間）は、公式サイトからの購入を対象とする製品が多く、モール経由では対象外となるケースがあります。</p>
-    <table>
+    <div class="table-wrap">
+<table>
       <thead>
         <tr><th>確認項目</th><th>メーカー公式サイト（直販）の傾向</th><th>ECモール（楽天市場など）の傾向</th></tr>
       </thead>
@@ -605,6 +646,7 @@ tbody tr:nth-child(even) {
         <tr><th>価格・ポイント還元</th><td>限定クーポンやセット割引が適用されることがある</td><td>モール独自のポイント還元（楽天ポイント等）が貯まる・使える</td></tr>
       </tbody>
     </table>
+</div>
     <p>※返金保証の有無・日数・返品時の送料負担などの条件は、製品と購入窓口ごとに異なります。購入前に各公式サイトの案内や利用規約で確認してください。構造を大きく変える買い替えでは、ポイント還元率だけでなく、合わなかった場合に返品できる制度があるかも選定基準になります。</p>
   </section>
 
@@ -670,7 +712,8 @@ tbody tr:nth-child(even) {
 
   <div class="pr-media" style="margin:16px 0;padding:14px;border:1px solid #d9e1ec;border-radius:8px;background:#fbfcfe;text-align:center;"><p style="margin:0 0 10px;font-size:0.85em;color:#888;text-align:left;">【PR】</p><a href="https://hb.afl.rakuten.co.jp/ichiba/5995afbf.d12b0582.5995afc0.b07768a9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftansu%2F13810084%2F&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoicmlnaHQiLCJjb20iOjEsImNvbXAiOiJkb3duIiwicHJpY2UiOjEsImJvciI6MSwiY29sIjoxLCJiYnRuIjoxLCJwcm9kIjowLCJhbXAiOmZhbHNlfQ%3D%3D" target="_blank" rel="nofollow sponsored noopener"><img src="https://hbb.afl.rakuten.co.jp/hgb/5995afbf.d12b0582.5995afc0.b07768a9/?me_id=1199397&item_id=10043927&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Ftansu%2Fcabinet%2F00323179%2F13810084_10aa.jpg%3F_ex%3D240x240&s=240x240&t=picttext" alt="" width="240" height="240" style="max-width:100%;height:auto;"></a><p style="margin:8px 0 0;font-size:0.85em;color:#556070;">楽天市場の人気商品：タンスのゲン 高反発マットレス「純」（10cm厚・三つ折り）5,555円〜（2026/11/16時点）</p><p style="margin:8px 0 0;font-size:0.95em;"><a href="https://hb.afl.rakuten.co.jp/hgc/11e7c15e.43b4d992.11e7c15f.7b1e602a/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%259E%25E3%2583%2583%25E3%2583%2588%25E3%2583%25AC%25E3%2582%25B9%2F&link_type=text&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9" target="_blank" rel="nofollow sponsored noopener">楽天市場でマットレスを探す</a></p></div>
 
-  <section id="faq">
+  <p class="note">価格だけでなく、お試し・返品条件もあわせて確認してください。 → <a href="#purchase-checks">お試し・返金保証の確認ポイント</a></p>
+<section id="faq">
     <h2>よくある質問（FAQ）</h2>
 
     <div class="faq-item">
