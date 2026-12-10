@@ -22,7 +22,8 @@
 * { box-sizing: border-box;}
 body {
 margin: 0; padding: 0;
-font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+font-family: system-ui, -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+font-size: 16px;
 line-height: 1.75; color: var(--text-main); background-color: var(--bg-body);
 -webkit-text-size-adjust: 100%;
 }
@@ -42,14 +43,14 @@ background-color: var(--bg-card); margin: 20px auto; padding: 24px 20px;
 border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04);
 }
 @media (min-width: 640px) { main { padding: 36px 40px; margin: 28px auto;}}
-h1 { font-size: 1.5rem; line-height: 1.4; margin-top: 0; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 3px solid var(--primary); color: #0f172a;}
-@media (min-width: 640px) { h1 { font-size: 1.85rem;}}
-h2 { font-size: 1.3rem; line-height: 1.4; margin-top: 40px; margin-bottom: 16px; padding: 10px 14px; background-color: var(--primary-light); border-left: 5px solid var(--primary); border-radius: 0 4px 4px 0; color: #0f172a;}
-h3 { font-size: 1.1rem; line-height: 1.45; margin-top: 28px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--primary-dark);}
+h1 { font-size: 26px; line-height: 34px; margin-top: 0; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 3px solid var(--primary); color: #0f172a;}
+@media (min-width: 768px) { h1 { font-size: 34px; line-height: 44px;}}
+h2 { font-size: 22px; line-height: 30px; margin-top: 40px; margin-bottom: 16px; padding: 10px 14px; background-color: var(--primary-light); border-left: 5px solid var(--primary); border-radius: 0 4px 4px 0; color: #0f172a;}
+h3 { font-size: 18px; line-height: 26px; margin-top: 28px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--primary-dark);}
 p { margin-top: 0; margin-bottom: 16px;}
 ul, ol { margin-top: 0; margin-bottom: 18px; padding-left: 22px;}
 li { margin-bottom: 8px;}
-.ad-notice { font-size: 0.85rem; color: var(--text-muted); background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; margin-bottom: 20px;}
+.ad-notice { font-size: 14px; line-height: 1.6; color: var(--text-muted); background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; margin-bottom: 20px;}
 .toc { background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 16px 20px; margin: 24px 0;}
 .toc-title { font-weight: 700; margin-bottom: 10px; font-size: 1rem; color: #0f172a;}
 .toc ul { margin-bottom: 0;}
@@ -62,7 +63,7 @@ li { margin-bottom: 8px;}
 .note-box { background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 16px 18px; margin: 18px 0; font-size: 0.95rem;}
 .note-box-title { font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; display: block;}
 .table-wrap { width: 100%; overflow-x: auto; margin: 20px 0; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 6px;}
-table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 0.94rem; background-color: #ffffff;}
+table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 0.94rem; line-height: 1.6; background-color: #ffffff;}
 th, td { padding: 12px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); text-align: left; vertical-align: top;}
 th:last-child, td:last-child { border-right: none;}
 tr:last-child td { border-bottom: none;}
@@ -73,7 +74,11 @@ th { background-color: #f1f5f9; font-weight: 700; color: #0f172a;}
 .btn-outline:hover { background-color: var(--primary-light);}
 .operator-notice { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-muted);}
 footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color: var(--text-muted);}
- </style>
+ main p, main ul, main ol { max-width: 720px;}
+.branch-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0;}
+@media (max-width: 640px) { th, td { padding: 8px 10px; }}
+@media (min-width: 768px) { body { font-size: 17px; line-height: 1.8; } h2 { font-size: 26px; line-height: 35px; margin-top: 48px; } h3 { font-size: 20px; line-height: 28px; } header .container { padding: 0 24px; } }
+</style>
     <link rel="canonical" href="https://kurashinavi.dpdns.org/bouhan/">
     <meta property="og:title" content="住まいの防犯対策ガイド｜住居タイプ・悩み別に選ぶ防犯グッズと補助金｜くらし防犯ナビ">
     <meta property="og:description" content="住まいの防犯対策を、賃貸・一人暮らし／戸建て／高齢者世帯など住居タイプ別に整理。補助錠・防犯フィルム・センサーライト・防犯カメラ・宅配ボックスの役割と価格の目安、自治体の補助金・助成金の確認方法、防犯チェックリストまで解説します。">
@@ -115,6 +120,11 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
     <p>「防犯対策をしたいけれど、何から始めればいいかわからない」という方に向けて、このサイトでは住まいの防犯を「住居タイプ」と「悩み」の両面から整理します。警察庁の情報では、住宅を対象とした侵入窃盗の侵入口は窓と出入口（玄関など）が中心で、侵入手口では「無締り（鍵のかけ忘れ）」と「ガラス破り」が大きな割合を占めるとされています。つまり、防犯の第一歩は高額な機器ではなく、施錠の習慣と窓・玄関の補強です。</p>
     <p>そのうえで、防犯カメラや宅配ボックスなどには自治体の補助金・助成金が使える場合があります。購入前に補助制度を確認するだけで、負担が大きく変わることもあります。このページでは全体像を示し、詳しい内容は各ガイドへ案内します。</p>
 <div class="note-box"><span class="note-box-title">結論：住まいの防犯はこの順番で考える</span>①まず施錠の習慣と、窓・玄関の弱点を把握する（費用ゼロでできる対策が中心）。②次に補助錠・防犯フィルム・センサーライトなど、場所に合ったグッズで侵入に時間がかかる環境を作る。③防犯カメラや宅配ボックスなど比較的高額なものは、購入前に自治体の補助金・助成金を確認する。④それでも不安が残る場合は、警備会社によるホームセキュリティという選択肢もあります。防犯グッズは侵入を完全に防ぐものではなく、「侵入に時間がかかる・目立つ」環境づくりが目的です。</div>
+<div class="branch-nav" aria-label="目的別の入口">
+<a href="living-alone.html" class="btn-link">賃貸で許可を確認</a>
+<a href="goods.html" class="btn-outline">戸建ての侵入口を確認</a>
+<a href="#subsidy" class="btn-outline">助成は自治体公式で確認</a>
+</div>
 
     <div class="toc">
       <p class="toc-title">本ページの内容</p>
