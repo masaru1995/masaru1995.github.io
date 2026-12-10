@@ -25,7 +25,8 @@
     body {
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      font-size: 16px;
       line-height: 1.75;
       color: var(--text-main);
       background-color: var(--bg-body);
@@ -104,8 +105,8 @@
     }
 
     h1 {
-      font-size: 1.5rem;
-      line-height: 1.4;
+      font-size: 26px;
+      line-height: 34px;
       margin-top: 0;
       margin-bottom: 20px;
       padding-bottom: 14px;
@@ -113,15 +114,16 @@
       color: #0f172a;
     }
 
-    @media (min-width: 640px) {
+    @media (min-width: 768px) {
       h1 {
-        font-size: 1.85rem;
+        font-size: 34px;
+        line-height: 44px;
       }
     }
 
     h2 {
-      font-size: 1.3rem;
-      line-height: 1.4;
+      font-size: 22px;
+      line-height: 30px;
       margin-top: 40px;
       margin-bottom: 16px;
       padding: 10px 14px;
@@ -132,8 +134,8 @@
     }
 
     h3 {
-      font-size: 1.1rem;
-      line-height: 1.45;
+      font-size: 18px;
+      line-height: 26px;
       margin-top: 28px;
       margin-bottom: 12px;
       padding-bottom: 6px;
@@ -188,12 +190,13 @@
       width: 100%;
       min-width: 600px;
       border-collapse: collapse;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
+      line-height: 1.6;
       background-color: #ffffff;
     }
 
     th, td {
-      padding: 12px 10px;
+      padding: 12px;
       border-bottom: 1px solid var(--border);
       border-right: 1px solid var(--border);
       text-align: left;
@@ -312,7 +315,14 @@
       font-size: 0.85rem;
       color: var(--text-muted);
     }
-  </style>
+  
+    .breadcrumb { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;}
+    .breadcrumb a { color: var(--text-muted);}
+    main p, main ul, main ol { max-width: 720px;}
+    .branch-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0;}
+    @media (max-width: 640px) { th, td { padding: 8px 10px; }}
+    @media (min-width: 768px) { body { font-size: 17px; line-height: 1.8; } h2 { font-size: 26px; line-height: 35px; margin-top: 48px; } h3 { font-size: 20px; line-height: 28px; } header .container { padding: 0 24px; } }
+</style>
 <link rel="canonical" href="https://kurashinavi.dpdns.org/kashitsuki/">
 <meta property="og:title" content="加湿器の選び方｜4方式の違い・電気代・手入れを徹底比較｜加湿器の選び方ナビ">
 <meta property="og:description" content="加湿器の選び方を徹底解説。スチーム式・気化式・超音波式・ハイブリッド式の違い早見表、部屋の広さ（適用床面積）、電気代、お手入れの手間、寝室や卓上など目的別の選び方までわかりやすく紹介します。">
@@ -343,9 +353,10 @@
   </header>
 
   <main class="container">
+<p class="breadcrumb"><a href="https://kurashinavi.dpdns.org/">くらしナビ</a> ＞ <a href="index.html">加湿器の選び方ナビ</a> ＞ 加湿器の選び方ガイド</p>
     <h1>加湿器の選び方ガイド｜4つの方式比較と失敗しない選定ポイント</h1>
 <p class="updated-date" style="font-size:0.85em;color:#64748b;margin:0.5em 0;">最終更新日：2026年11月30日</p>
-<p style="background:#f0f7ff;border:1px solid #dbeafe;border-radius:8px;padding:12px;">加湿器は、室内に水分を放出して湿度を補い、快適な目安とされる40〜60%程度に近づけやすくするための家電です。当サイト「加湿器の選び方ナビ」では、5つの方式ごとの仕組みや部屋の広さに合わせた適用床面積の考え方、ランニングコスト、メンテナンス性を体系的に解説しており、ご自身の環境に合ったタイプを比較・検討できます。</p>
+<p style="background:#f0f7ff;border:1px solid #dbeafe;border-radius:8px;padding:12px;">加湿器は、室内に水分を放出して湿度を補い、快適な目安とされる40〜60%程度に近づけやすくするための家電です。当サイト「加湿器の選び方ナビ」では、4つの方式ごとの仕組みや部屋の広さに合わせた適用床面積の考え方、ランニングコスト、メンテナンス性を体系的に解説しており、ご自身の環境に合ったタイプを比較・検討できます。</p>
 
 
     <p>乾燥が気になる季節やエアコン使用時の室内環境を整えるうえで、加湿器は欠かせない家電のひとつです。「加湿器 おすすめ」と検索すると多種多様な製品が見つかりますが、<strong>設置する部屋の広さや優先したい条件（電気代・手入れのしやすさ・衛生面など）によって最適な機種は異なります</strong>。</p>
@@ -356,11 +367,16 @@
     <p>重視したい条件に合わせて、おすすめの加湿方式を選ぶ目安です。</p>
     <div class="table-wrap">
     <table>
+      <thead>
       <tr>
-        <th>重視する条件</th>
-        <th>おすすめの方式</th>
-        <th>選び方のポイント</th>
+        <th scope="col">重視する条件</th>
+        
+        <th scope="col">おすすめの方式</th>
+        
+        <th scope="col">選び方のポイント</th>
       </tr>
+      </thead>
+      <tbody>
       <tr>
         <td><strong>電気代を抑えたい</strong></td>
         <td>気化式</td>
@@ -386,7 +402,13 @@
         <td>スチーム式または気化式</td>
         <td>構造がシンプルなスチーム式や、フィルターを水洗いしやすい気化式など、手間を減らしやすい選択肢があります。</td>
       </tr>
+    </tbody>
     </table>
+    </div>
+
+    <div class="branch-nav" aria-label="電気代と機種仕様への入口">
+      <a href="#electricity" class="btn-link">電気代の計算式と単価の前提を見る</a>
+      <a href="#models" class="btn-outline">代表機種の仕様・消費電力（W数）を見る</a>
     </div>
 
     <div class="toc">
@@ -476,7 +498,8 @@
 
     <h2 id="diag-table">診断結果の早見表｜優先条件に合う加湿方式</h2>
     <p>上の診断で絞り込まれる4つの加湿方式について、重視するポイント別の向き・不向きを一覧にまとめました。「手入れの楽さ」「安全性」「電気代」のどれを最優先するかで、選ぶべき方式は明確に分かれます。</p>
-    <table>
+    <div class="table-wrap">
+<table>
       <thead>
         <tr><th>最優先したい条件・利用シーン</th><th>向いている加湿方式</th><th>理由と注意点</th></tr>
       </thead>
@@ -503,6 +526,7 @@
         </tr>
       </tbody>
     </table>
+    </div>
 
     <h2 id="methods">1. 加湿方式4種の違い早見表</h2>
     <p>このページでは、超音波式・スチーム式（加熱式）・気化式・ハイブリッド式の4方式について、加湿の仕組みや加湿力、静音性、手入れのしやすさなどの違いを比較しています。優先したい条件に合わせて、各方式の特徴や向き・不向きを整理する際の目安としてご活用ください。</p>
@@ -726,15 +750,24 @@
     <p>方式ごとの代表機種について、メーカー公式スペックと公式価格を確認しました（確認日：2026年11月30日）。価格は公式ストア・メーカー公式発表で確認できたものだけを載せ、公式に価格表示がない機種はその旨を明記しています。消費電力は運転モードや電源周波数で変わるため、条件を併記しています。各機種の消費電力は<a href="denki-simulator.html">電気代シミュレーター</a>の「代表機種プリセット」にも連携しており、表のリンクからそのまま試算できます。</p>
     <div class="table-wrap">
     <table>
+      <thead>
       <tr>
-        <th>機種（メーカー・型番）</th>
-        <th>方式</th>
-        <th>適用床面積（公式）</th>
-        <th>タンク容量</th>
-        <th>消費電力（公式）</th>
-        <th>公式価格（税込）</th>
-        <th>電気代試算</th>
+        <th scope="col">機種（メーカー・型番）</th>
+        
+        <th scope="col">方式</th>
+        
+        <th scope="col">適用床面積（公式）</th>
+        
+        <th scope="col">タンク容量</th>
+        
+        <th scope="col">消費電力（公式）</th>
+        
+        <th scope="col">公式価格（税込）</th>
+        
+        <th scope="col">電気代試算</th>
       </tr>
+      </thead>
+      <tbody>
       <tr>
         <td><strong>ダイニチ HD-LX1025</strong>（2025年モデル）</td>
         <td>ハイブリッド式</td>
@@ -780,6 +813,7 @@
         <td>6,580円（公式通販アイリスプラザ掲載価格）※確認時点で在庫切れ表示</td>
         <td><a href="denki-simulator.html?w=20">最大20Wで試算する</a></td>
       </tr>
+    </tbody>
     </table>
     </div>
     <ul>
