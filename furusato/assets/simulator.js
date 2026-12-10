@@ -24,12 +24,12 @@
     "600": { single_or_dual: 77000,  married_single_income: 69000,  dual_with_highschool_child: 69000 },
     "625": { single_or_dual: 81000,  married_single_income: 73000,  dual_with_highschool_child: 73000 },
     "650": { single_or_dual: 86000,  married_single_income: 78000,  dual_with_highschool_child: 78000 },
-    "675": { single_or_dual: 102000, married_single_income: 81000,  dual_with_highschool_child: 81000 },
+    "675": { single_or_dual: 103000, married_single_income: 82000,  dual_with_highschool_child: 82000 },
     "700": { single_or_dual: 108000, married_single_income: 86000,  dual_with_highschool_child: 86000 },
-    "725": { single_or_dual: 113000, married_single_income: 104000, dual_with_highschool_child: 104000 },
-    "750": { single_or_dual: 118000, married_single_income: 109000, dual_with_highschool_child: 109000 },
-    "775": { single_or_dual: 124000, married_single_income: 114000, dual_with_highschool_child: 114000 },
-    "800": { single_or_dual: 129000, married_single_income: 120000, dual_with_highschool_child: 120000 }
+    "725": { single_or_dual: 114000, married_single_income: 105000, dual_with_highschool_child: 105000 },
+    "750": { single_or_dual: 119000, married_single_income: 110000, dual_with_highschool_child: 110000 },
+    "775": { single_or_dual: 124000, married_single_income: 115000, dual_with_highschool_child: 115000 },
+    "800": { single_or_dual: 130000, married_single_income: 121000, dual_with_highschool_child: 121000 }
   };
 
   var INCOME_KEYS = [
@@ -46,7 +46,7 @@
     "450": { single_or_dual: 49000, married_single_income: 41000, married_with_highschool_child: 33000, married_with_two_children: 20000 },
     "500": { single_or_dual: 58000, married_single_income: 49000, married_with_highschool_child: 41000, married_with_two_children: 28000 },
     "550": { single_or_dual: 69000, married_single_income: 56000, married_with_highschool_child: 48000, married_with_two_children: 35000 },
-    "600": { single_or_dual: 77000, married_single_income: 69000, married_with_highschool_child: 56000, married_with_two_children: 43000 },
+    "600": { single_or_dual: 77000, married_single_income: 69000, married_with_highschool_child: 57000, married_with_two_children: 43000 },
     "650": { single_or_dual: 86000, married_single_income: 78000, married_with_highschool_child: 69000, married_with_two_children: 52000 },
     "700": { single_or_dual: 108000, married_single_income: 86000, married_with_highschool_child: 77000, married_with_two_children: 63000 },
     "750": { single_or_dual: 119000, married_single_income: 110000, married_with_highschool_child: 87000, married_with_two_children: 74000 },
