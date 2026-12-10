@@ -83,8 +83,8 @@
 * { box-sizing: border-box;}
 body {
 margin: 0; padding: 0;
-font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
-line-height: 1.75; color: var(--text-main); background-color: var(--bg-body);
+font-family: system-ui, -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+font-size: 16px; line-height: 1.75; color: var(--text-main); background-color: var(--bg-body);
 -webkit-text-size-adjust: 100%;
 }
 a { color: var(--primary-dark); text-decoration: underline;}
@@ -103,14 +103,14 @@ background-color: var(--bg-card); margin: 20px auto; padding: 24px 20px;
 border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04);
 }
 @media (min-width: 640px) { main { padding: 36px 40px; margin: 28px auto;}}
-h1 { font-size: 1.5rem; line-height: 1.4; margin-top: 0; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 3px solid var(--primary); color: #0f172a;}
-@media (min-width: 640px) { h1 { font-size: 1.85rem;}}
-h2 { font-size: 1.3rem; line-height: 1.4; margin-top: 40px; margin-bottom: 16px; padding: 10px 14px; background-color: var(--primary-light); border-left: 5px solid var(--primary); border-radius: 0 4px 4px 0; color: #0f172a;}
-h3 { font-size: 1.1rem; line-height: 1.45; margin-top: 28px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--primary-dark);}
+h1 { font-size: 26px; line-height: 1.31; font-weight: 700; margin-top: 0; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 3px solid var(--primary); color: #0f172a;}
+
+h2 { font-size: 22px; line-height: 1.36; font-weight: 700; margin-top: 40px; margin-bottom: 16px; padding: 10px 14px; background-color: var(--primary-light); border-left: 5px solid var(--primary); border-radius: 0 4px 4px 0; color: #0f172a;}
+h3 { font-size: 18px; line-height: 1.44; font-weight: 700; margin-top: 28px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--primary-dark);}
 p { margin-top: 0; margin-bottom: 16px;}
 ul, ol { margin-top: 0; margin-bottom: 18px; padding-left: 22px;}
 li { margin-bottom: 8px;}
-.ad-notice { font-size: 0.85rem; color: var(--text-muted); background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; margin-bottom: 20px;}
+.ad-notice { font-size: 14px; line-height: 1.6; color: var(--text-muted); background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; margin-bottom: 20px;}
 .toc { background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 16px 20px; margin: 24px 0;}
 .toc-title { font-weight: 700; margin-bottom: 10px; font-size: 1rem; color: #0f172a;}
 .toc ul { margin-bottom: 0;}
@@ -123,7 +123,7 @@ li { margin-bottom: 8px;}
 .note-box { background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 16px 18px; margin: 18px 0; font-size: 0.95rem;}
 .note-box-title { font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; display: block;}
 .table-wrap { width: 100%; overflow-x: auto; margin: 20px 0; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 6px;}
-table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 0.94rem; background-color: #ffffff;}
+table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 15px; line-height: 1.6; background-color: #ffffff;}
 th, td { padding: 12px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); text-align: left; vertical-align: top;}
 th:last-child, td:last-child { border-right: none;}
 tr:last-child td { border-bottom: none;}
@@ -135,8 +135,19 @@ th { background-color: #f1f5f9; font-weight: 700; color: #0f172a;}
 .pr-block { margin: 24px 0; padding: 16px 18px; border: 1px solid #d9e1ec; border-radius: 8px; background: #fbfcfe;}
 .pr-block.pr-label { margin: 0 0 10px; font-size: 0.85em; color: #888;}
 .pr-block p { margin: 0 0 8px;}
-.operator-notice { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-muted);}
+.operator-notice { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.6; color: var(--text-muted);}
 footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color: var(--text-muted);}
+main p, main ul, main ol { max-width: 720px;}
+.num { text-align: right;}
+@media (min-width: 768px) {
+body { font-size: 17px; line-height: 1.8;}
+h1 { font-size: 34px; line-height: 1.29;}
+h2 { font-size: 26px; line-height: 1.35; margin-top: 48px;}
+h3 { font-size: 20px; line-height: 1.4;}
+}
+@media (max-width: 640px) {
+th, td { padding: 8px 10px;}
+}
 </style>
 </head>
 <body>
@@ -156,20 +167,23 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
 </header>
 <main class="container">
 <p class="breadcrumb"><a href="index.html">くらしナビ 雨漏り修理ガイド</a> ＞ 雨漏り修理ガイド</p>
-<p class="ad-notice">当サイトはアフィリエイト広告を利用しています。ページ内の表記のあるリンクは広告リンクで、リンク先での申込み等により運営者が報酬を受け取る場合があります。</p>
 <h1>雨漏り修理ガイド｜原因の見分け方・費用相場と業者の選び方</h1>
+<p class="ad-notice">当サイトはアフィリエイト広告を利用しています。ページ内の表記のあるリンクは広告リンクで、リンク先での申込み等により運営者が報酬を受け取る場合があります。</p>
 <p>天井にシミが出た、壁紙が浮いてきた、雨の日にポタポタと水が落ちる――。雨漏りは、放っておくと木材の腐食やカビ、シロアリ被害につながります。ただ、雨漏りの原因は「屋根」だけとは限りません。ベランダの防水層、外壁のひび割れ、窓のサッシ、雨樋の詰まりなど、雨水の入る場所はいくつもあります。このページでは、雨漏りの原因の見分け方、まずやること、業者に頼む場合の費用の考え方と選び方を、事業者の公式ページや保険会社の一次情報に基づいて整理しました。確認できなかった金額は載せていません。なお、応急処置をするときは安全が先です。屋根には上らず、濡れた家電や電気設備には触れないでください。安全にできる応急処置の範囲は<a href="jibun-de.html">自分でできる対策</a>で整理しています。</p>
+<p><a class="btn-link" href="jibun-de.html">安全な応急処置</a><a class="btn-outline" href="souba.html">費用と施工例を見る</a></p>
 <section>
 <h2>雨漏りのサイン早見表</h2>
 <div class="table-wrap">
 <table>
-<tr><th>サイン</th><th>どんな状態か</th><th>疑う場所</th></tr>
+<thead><tr><th scope="col">サイン</th><th scope="col">どんな状態か</th><th scope="col">疑う場所</th></tr></thead>
+<tbody>
 <tr><td>天井のシミ・変色</td><td>天井に茶色や黄色の輪のようなシミが出る。雨のあとに広がる</td><td>屋根・ベランダの上の階。シミの真上が原因とは限らない</td></tr>
 <tr><td>壁のシミ・壁紙の浮き</td><td>壁の一部が濡れている、壁紙がはがれる・浮く、カビが出る</td><td>外壁のひび割れ、サッシ周りのシーリング、ベランダの笠木</td></tr>
 <tr><td>水滴が落ちる</td><td>雨の日に天井や窓の上から水がポタポタ落ちる</td><td>屋根・天窓・ベランダ。応急処置をして早めに業者へ</td></tr>
 <tr><td>屋根材のズレ・割れ</td><td>瓦がずれている・割れている、棟板金が浮いている</td><td>屋根そのもの。台風のあとは特に注意</td></tr>
 <tr><td>雨樋から水があふれる</td><td>雨の日に雨樋から水があふれる、樋が外れている・割れている</td><td>雨樋の詰まり・破損。外壁への水の回り込みの原因になる</td></tr>
 <tr><td>ベランダの床のひび割れ・水たまり</td><td>ベランダの床にひび割れやふくれがある、水はけが悪い</td><td>ベランダの防水層・ドレン（排水口）</td></tr>
+</tbody>
 </table>
 </div>
 <p>シミの場所と雨の降り方（横殴りの雨のときだけ漏れる、など）を記録しておくと、原因の特定が早くなります。詳しい切り分けは<a href="shindan.html">原因の切り分け</a>のページで整理しています。</p>
@@ -190,11 +204,13 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
 <h2>雨漏りの原因は4つの場所に分かれる</h2>
 <div class="table-wrap">
 <table>
-<tr><th>場所</th><th>主な原因</th><th>多い症状</th></tr>
+<thead><tr><th scope="col">場所</th><th scope="col">主な原因</th><th scope="col">多い症状</th></tr></thead>
+<tbody>
 <tr><td>屋根</td><td>瓦のズレ・割れ、棟板金の浮き、谷板金の劣化、ルーフィング（防水シート）の劣化、天窓のパッキン劣化</td><td>天井のシミ、水滴の落下</td></tr>
 <tr><td>ベランダ・バルコニー</td><td>防水層の劣化・ひび割れ、ドレンの詰まり、笠木のシーリング劣化</td><td>下の階の天井のシミ、壁のシミ</td></tr>
 <tr><td>外壁・窓・サッシ</td><td>外壁のひび割れ、シーリングの劣化、サッシ周りのすき間</td><td>壁のシミ、窓の上からの水の侵入</td></tr>
 <tr><td>雨樋</td><td>落ち葉などによる詰まり、破損・外れ、継ぎ目の劣化</td><td>外壁への水の回り込み、軒下の水漏れ</td></tr>
+</tbody>
 </table>
 </div>
 <p>雨漏りの原因は1か所とは限らず、複数箇所が重なっていることもあります。原因の特定には、散水調査などの専門的な調査が必要な場合があります。詳しくは<a href="shindan.html">原因の切り分け</a>へ。</p>
