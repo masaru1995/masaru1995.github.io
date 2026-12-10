@@ -322,7 +322,7 @@ color: var(--text-muted);
     .sim-table td:first-child, .sim-table th:first-child { text-align: left; }
 </style>
 <link rel="canonical" href="https://kurashinavi.dpdns.org/kashitsuki/denki-simulator.html">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "加湿器の電気代シミュレーター", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "description": "加湿器の消費電力と使用時間から、1日・1か月・1シーズンの電気代を試算する無料シミュレーター。スチーム式・気化式・超音波式・ハイブリッド式の比較表付き。", "url": "https://kurashinavi.dpdns.org/kashitsuki/denki-simulator.html", "dateModified": "2026-11-30"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "加湿器の電気代シミュレーター", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "description": "加湿器の消費電力と使用時間から、1日・1か月・1シーズンの電気代を試算する無料シミュレーター。スチーム式・気化式・超音波式・ハイブリッド式の比較表付き。", "url": "https://kurashinavi.dpdns.org/kashitsuki/denki-simulator.html", "dateModified": "2026-12-10"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "くらしナビ", "item": "https://kurashinavi.dpdns.org/"}, {"@type": "ListItem", "position": 2, "name": "加湿器の選び方ナビ", "item": "https://kurashinavi.dpdns.org/kashitsuki/"}, {"@type": "ListItem", "position": 3, "name": "加湿器の電気代シミュレーター", "item": "https://kurashinavi.dpdns.org/kashitsuki/denki-simulator.html"}]}</script>
 </head>
 <body>
@@ -347,10 +347,11 @@ color: var(--text-muted);
 
 <main class="container">
 <h1>加湿器の電気代シミュレーター｜方式と使い方から月額・シーズン額を試算</h1>
-<p>加湿器の電気代は「消費電力（W）× 使用時間 × 電気料金単価」で決まります。このシミュレーターでは、方式のプリセット（当サイトの<a href="denki.html">電気代まとめ</a>で使っている試算前提と同じ消費電力）か、お使いの製品の消費電力を入力すると、1日・1か月・1シーズンの電気代を自動計算します。</p>
+<p>加湿器の電気代は「消費電力（W）÷ 1,000 × 使用時間 × 電気料金単価」で決まります。このシミュレーターでは、方式のプリセットか、お使いの製品の消費電力を入力すると、1日・1か月・1シーズンの電気代を自動計算します。方式別の考え方は<a href="denki.html">電気代まとめ</a>で解説しています。</p>
 
 <div class="sim-box">
 <h2>電気代シミュレーター</h2>
+<p>電気代の試算は「消費電力（W）÷1,000×使用時間（h）×電気料金単価（円/kWh）」です。月額では1日あたりの使用時間に使用日数を掛けます。方式プリセットは計算方法を試すための仮定値で、方式の平均消費電力ではありません。機種の公式仕様を使う場合は「カスタム」に型番のW数を入力してください。</p>
 <div class="sim-grid">
   <div class="sim-field">
     <label for="preset">方式プリセット（消費電力の目安）</label>
@@ -399,13 +400,15 @@ color: var(--text-muted);
 <p style="font-size:0.88rem;color:var(--text-muted);">計算式：消費電力（W）÷ 1,000 × 1日の使用時間 × 使用日数 × 電気料金単価（円/kWh）。電気料金単価の初期値31円/kWhは、全国家庭電気製品公正取引協議会の電力料金目安単価です。方式プリセットの消費電力は方式ごとの一般的な目安で、実際の製品ごとに異なります。「代表機種プリセット」は各メーカー公式スペックの値（2026年11月30日確認）です。運転モードで消費電力が変わる機種は、プリセット名に条件（標準・強・最大など）を併記しています。お使いの製品の仕様（本体表示や取扱説明書の消費電力）で計算する場合は「カスタム」を選んでW数を入力してください。</p>
 </div>
 
+<p>下の方式比較は、固定の仮定値に同じ使用条件を当てた参考表示です。電気代解説ページの型番別の表とは異なります。代表機種プリセットの値は、掲載時に採用した仕様値です。手元の製品と型番や運転モードが違う場合は、「カスタム」に公式仕様のW数を入れてください。</p>
+
 <h2>同じ条件で4方式を比べる</h2>
 <p>上の「1日の使用時間・使用日数・電気料金単価」を変えると、下の比較表も連動して変わります（消費電力は方式プリセットの値で固定）。</p>
 <table class="sim-table">
 <thead><tr><th>方式（消費電力）</th><th>1日</th><th>1か月</th><th>1シーズン</th></tr></thead>
 <tbody id="compare-body"></tbody>
 </table>
-<p>方式ごとの電気代の考え方や、フィルター等の消耗品を含めた総ランニングコストについては<a href="denki.html">加湿器の電気代まとめ</a>で詳しく解説しています。</p>
+<p>方式ごとの電気代の考え方や、フィルター等の消耗品を含めた総ランニングコストについては<a href="denki.html">加湿器の電気代まとめ</a>で詳しく解説しています。型番・運転モード付きの公式仕様の比較は、<a href="denki.html#humidifier-cost-examples">型番・運転モード付きの公式仕様の比較</a>をご覧ください。</p>
 
 <h2>方式別の解説ページ</h2>
 <p>
