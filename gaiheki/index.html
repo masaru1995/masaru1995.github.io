@@ -36,7 +36,7 @@
 --warn-border: #fdba74;
 }
 * { box-sizing: border-box;}
-body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif; line-height: 1.75; color: var(--text-main); background-color: var(--bg-body); -webkit-text-size-adjust: 100%;}
+body { margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif; font-size: 16px; line-height: 1.75; color: var(--text-main); background-color: var(--bg-body); -webkit-text-size-adjust: 100%;}
 a { color: var(--primary-dark); text-decoration: underline;}
 a:hover { color: var(--primary); text-decoration: none;}
 header { background-color: var(--bg-card); border-bottom: 1px solid var(--border); padding: 16px 0;}
@@ -48,18 +48,18 @@ header { background-color: var(--bg-card); border-bottom: 1px solid var(--border
 .header-nav a:hover { color: var(--primary-dark); text-decoration: underline;}
 main { background-color: var(--bg-card); margin: 20px auto; padding: 24px 20px; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04);}
 @media (min-width: 640px) { main { padding: 36px 40px; margin: 28px auto;}}
-h1 { font-size: 1.5rem; line-height: 1.4; margin-top: 0; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 3px solid var(--primary); color: #0f172a;}
+h1 { font-size: 26px; line-height: 34px; margin-top: 0; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 3px solid var(--primary); color: #0f172a;}
 @media (min-width: 640px) { h1 { font-size: 1.85rem;}}
-h2 { font-size: 1.3rem; line-height: 1.4; margin-top: 40px; margin-bottom: 16px; padding: 10px 14px; background-color: var(--primary-light); border-left: 5px solid var(--primary); border-radius: 0 4px 4px 0; color: #0f172a;}
-h3 { font-size: 1.1rem; line-height: 1.45; margin-top: 28px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--primary-dark);}
+h2 { font-size: 22px; line-height: 30px; margin-top: 40px; margin-bottom: 16px; padding: 10px 14px; background-color: var(--primary-light); border-left: 5px solid var(--primary); border-radius: 0 4px 4px 0; color: #0f172a;}
+h3 { font-size: 18px; line-height: 26px; margin-top: 28px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--primary-dark);}
 p { margin-top: 0; margin-bottom: 16px;}
 ul, ol { margin-top: 0; margin-bottom: 18px; padding-left: 22px;}
 li { margin-bottom: 8px;}
-.ad-notice { font-size: 0.85rem; color: var(--text-muted); background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; margin-bottom: 20px;}
+.ad-notice { font-size: 14px; line-height: 1.6; color: var(--text-muted); background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; margin-bottom: 20px;}
 .note-box { background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 16px 18px; margin: 18px 0; font-size: 0.95rem;}
 .note-box-title { font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; display: block;}
 .table-wrap { width: 100%; overflow-x: auto; margin: 20px 0; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 6px;}
-table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 0.94rem; background-color: #ffffff;}
+table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 0.94rem; line-height: 1.6; background-color: #ffffff;}
 th, td { padding: 12px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); text-align: left; vertical-align: top;}
 th:last-child, td:last-child { border-right: none;}
 tr:last-child td { border-bottom: none;}
@@ -87,6 +87,18 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
 .sim-form legend { font-weight: 700; margin-bottom: 8px; color: #0f172a; padding: 0; }
 .sim-form .fgroup > label { display: block; font-weight: 700; margin-bottom: 8px; color: #0f172a; }
 #paintError { color: #b91c1c; font-weight: 700; margin-top: 12px; }
+
+.num { text-align: right; }
+.crumb { font-size: 14px; line-height: 1.6; color: var(--text-muted); margin-bottom: 16px; }
+main p, main ul, main ol { max-width: 720px; }
+@media (max-width: 640px) { th, td { padding: 8px 10px; } }
+@media (min-width: 768px) {
+body { font-size: 17px; line-height: 1.8; }
+h1 { font-size: 34px; line-height: 44px; }
+h2 { font-size: 26px; line-height: 35px; margin-top: 48px; }
+h3 { font-size: 20px; line-height: 28px; }
+.container { padding: 0 24px; }
+}
 </style>
 </head>
 <body>
@@ -100,8 +112,9 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
 </div>
 </header>
 <main class="container">
-<p class="ad-notice">当サイトはアフィリエイト広告を利用しています。ページ内の表記のあるリンクは広告リンクで、リンク先での申込み等により運営者が報酬を受け取る場合があります。</p>
+<p class="crumb"><a href="https://kurashinavi.dpdns.org/">くらしナビ</a> / <a href="/gaiheki/">外壁塗装費用ナビ</a> / 外壁塗装の費用相場</p>
 <h1>外壁塗装の費用相場｜坪数別の目安と助成金の調べ方</h1>
+<p class="ad-notice">当サイトはアフィリエイト広告を利用しています。ページ内の表記のあるリンクは広告リンクで、リンク先での申込み等により運営者が報酬を受け取る場合があります。</p>
 <p>延床30坪・シリコン系・外壁のみは、当サイトの簡易試算で<strong>87万〜118万円</strong>です。成約実績や正式な見積額ではありません。屋根も同時に塗る場合や下地補修が必要な場合は、工事範囲を分けて確認しましょう。</p>
 <p><a class="btn-link" href="/gaiheki/simulator.html#calculator">自宅の外壁塗装費用を試算する</a> <a class="btn-outline" href="#subsidy">外壁塗装の助成金の調べ方</a></p>
 <nav aria-label="目次">
@@ -119,13 +132,13 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
 <h2 id="cost-by-size">坪数別の費用目安｜外壁のみ・屋根込み</h2>
 <div class="table-wrap">
 <table>
-<tr><th>延床の坪数（換算㎡）</th><th>外壁のみ</th><th>外壁＋屋根</th></tr>
-<tr><td>20坪（約66㎡）</td><td>60万〜81万円</td><td>77万〜104万円</td></tr>
-<tr><td>25坪（約83㎡）</td><td>70万〜95万円</td><td>91万〜124万円</td></tr>
-<tr><td>30坪（約99㎡）</td><td>87万〜118万円</td><td>113万〜152万円</td></tr>
-<tr><td>35坪（約116㎡）</td><td>100万〜135万円</td><td>130万〜175万円</td></tr>
-<tr><td>40坪（約132㎡）</td><td>115万〜155万円</td><td>149万〜201万円</td></tr>
-<tr><td>50坪（約165㎡）</td><td>140万〜190万円</td><td>183万〜247万円</td></tr>
+<thead><tr><th scope="col">延床の坪数（換算㎡）</th><th scope="col">外壁のみ（当サイト試算）</th><th scope="col">外壁＋屋根（当サイト試算）</th></tr></thead>
+<tr><td>20坪（約66㎡）</td><td class="num">60万〜81万円</td><td class="num">77万〜104万円</td></tr>
+<tr><td>25坪（約83㎡）</td><td class="num">70万〜95万円</td><td class="num">91万〜124万円</td></tr>
+<tr><td>30坪（約99㎡）</td><td class="num">87万〜118万円</td><td class="num">113万〜152万円</td></tr>
+<tr><td>35坪（約116㎡）</td><td class="num">100万〜135万円</td><td class="num">130万〜175万円</td></tr>
+<tr><td>40坪（約132㎡）</td><td class="num">115万〜155万円</td><td class="num">149万〜201万円</td></tr>
+<tr><td>50坪（約165㎡）</td><td class="num">140万〜190万円</td><td class="num">183万〜247万円</td></tr>
 </table>
 </div>
 <p>※シリコン系の当サイト試算です。同じ算式を<a href="/gaiheki/simulator.html#calculator">シミュレーター</a>で使用しています。延床面積は各階の床面積の合計で、塗装面積・足場面積とは異なります。</p>
@@ -163,7 +176,7 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
 <h3>見積書チェック表</h3>
 <div class="table-wrap">
 <table>
-<tr><th>項目</th><th>記載を確認</th><th>差があれば質問</th></tr>
+<thead><tr><th scope="col">項目</th><th scope="col">記載を確認</th><th scope="col">差があれば質問</th></tr></thead>
 <tr><td>外壁・足場</td><td>塗装㎡と足場㎡、各単価が別々に記載されているか。延床㎡から直接見積額を計算していないか</td><td>「一式」とだけある場合は、含まれる作業や範囲を書面で確認する</td></tr>
 <tr><td>洗浄・養生・下地補修</td><td>どこまでが金額に含まれるか</td><td>ひび・浮き・傷み等の追加工事の判断方法と、追加連絡・承認の手順</td></tr>
 <tr><td>塗料・工程</td><td>メーカー、製品名、下塗り材、回数と仕様が書かれているか</td><td>グレード名だけの比較になっていないか。製品名と仕様が各社でそろっているか</td></tr>
