@@ -83,8 +83,8 @@
 * { box-sizing: border-box;}
 body {
 margin: 0; padding: 0;
-font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
-line-height: 1.75; color: var(--text-main); background-color: var(--bg-body);
+font-family: system-ui, -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+font-size: 16px; line-height: 1.75; color: var(--text-main); background-color: var(--bg-body);
 -webkit-text-size-adjust: 100%;
 }
 a { color: var(--primary-dark); text-decoration: underline;}
@@ -103,14 +103,14 @@ background-color: var(--bg-card); margin: 20px auto; padding: 24px 20px;
 border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04);
 }
 @media (min-width: 640px) { main { padding: 36px 40px; margin: 28px auto;}}
-h1 { font-size: 1.5rem; line-height: 1.4; margin-top: 0; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 3px solid var(--primary); color: #0f172a;}
-@media (min-width: 640px) { h1 { font-size: 1.85rem;}}
-h2 { font-size: 1.3rem; line-height: 1.4; margin-top: 40px; margin-bottom: 16px; padding: 10px 14px; background-color: var(--primary-light); border-left: 5px solid var(--primary); border-radius: 0 4px 4px 0; color: #0f172a;}
-h3 { font-size: 1.1rem; line-height: 1.45; margin-top: 28px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--primary-dark);}
+h1 { font-size: 26px; line-height: 1.31; font-weight: 700; margin-top: 0; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 3px solid var(--primary); color: #0f172a;}
+
+h2 { font-size: 22px; line-height: 1.36; font-weight: 700; margin-top: 40px; margin-bottom: 16px; padding: 10px 14px; background-color: var(--primary-light); border-left: 5px solid var(--primary); border-radius: 0 4px 4px 0; color: #0f172a;}
+h3 { font-size: 18px; line-height: 1.44; font-weight: 700; margin-top: 28px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--primary-dark);}
 p { margin-top: 0; margin-bottom: 16px;}
 ul, ol { margin-top: 0; margin-bottom: 18px; padding-left: 22px;}
 li { margin-bottom: 8px;}
-.ad-notice { font-size: 0.85rem; color: var(--text-muted); background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; margin-bottom: 20px;}
+.ad-notice { font-size: 14px; line-height: 1.6; color: var(--text-muted); background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; margin-bottom: 20px;}
 .toc { background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 16px 20px; margin: 24px 0;}
 .toc-title { font-weight: 700; margin-bottom: 10px; font-size: 1rem; color: #0f172a;}
 .toc ul { margin-bottom: 0;}
@@ -123,7 +123,7 @@ li { margin-bottom: 8px;}
 .note-box { background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 16px 18px; margin: 18px 0; font-size: 0.95rem;}
 .note-box-title { font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; display: block;}
 .table-wrap { width: 100%; overflow-x: auto; margin: 20px 0; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 6px;}
-table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 0.94rem; background-color: #ffffff;}
+table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 15px; line-height: 1.6; background-color: #ffffff;}
 th, td { padding: 12px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); text-align: left; vertical-align: top;}
 th:last-child, td:last-child { border-right: none;}
 tr:last-child td { border-bottom: none;}
@@ -135,8 +135,19 @@ th { background-color: #f1f5f9; font-weight: 700; color: #0f172a;}
 .pr-block { margin: 24px 0; padding: 16px 18px; border: 1px solid #d9e1ec; border-radius: 8px; background: #fbfcfe;}
 .pr-block.pr-label { margin: 0 0 10px; font-size: 0.85em; color: #888;}
 .pr-block p { margin: 0 0 8px;}
-.operator-notice { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-muted);}
+.operator-notice { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.6; color: var(--text-muted);}
 footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color: var(--text-muted);}
+main p, main ul, main ol { max-width: 720px;}
+.num { text-align: right;}
+@media (min-width: 768px) {
+body { font-size: 17px; line-height: 1.8;}
+h1 { font-size: 34px; line-height: 1.29;}
+h2 { font-size: 26px; line-height: 1.35; margin-top: 48px;}
+h3 { font-size: 20px; line-height: 1.4;}
+}
+@media (max-width: 640px) {
+th, td { padding: 8px 10px;}
+}
 </style>
 </head>
 <body>
@@ -155,20 +166,24 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
 </div>
 </header>
 <main class="container">
-<p class="ad-notice">当サイトはアフィリエイト広告を利用しています。ページ内の表記のあるリンクは広告リンクで、リンク先での申込み等により運営者が報酬を受け取る場合があります。</p>
+<p class="breadcrumb"><a href="index.html">くらしナビ 害獣・害虫駆除ガイド</a> ＞ 害獣・害虫駆除ガイド</p>
 <h1>害獣・害虫駆除ガイド｜天井裏の物音・ネズミ・ハクビシンの対処と費用</h1>
+<p class="ad-notice">当サイトはアフィリエイト広告を利用しています。ページ内の表記のあるリンクは広告リンクで、リンク先での申込み等により運営者が報酬を受け取る場合があります。</p>
 <p>夜中に天井裏で物音がする、食材にかじられた跡がある、糞が落ちている――。害獣の被害は、まず「何の動物か」で対処がまったく変わります。自分で捕まえてよい動物と、法律で捕獲に許可が要る動物がいるためです。このページでは、被害の種類ごとの見分け方、最初にやること、業者に頼む場合の費用の考え方を、自治体や公的機関が公開している一次情報に基づいて整理しました。確認できなかった金額は載せていません。</p>
+<p><a class="btn-outline" href="ashioto.html">種類が不明：音と糞で見分ける</a><a class="btn-link" href="nezumi-souba.html">ネズミで間違いない：費用と内訳を見る</a></p>
 <section>
 <h2>家に出る害獣の種類と被害</h2>
 <div class="table-wrap">
 <table>
-<tr><th>動物</th><th>主な被害・サイン</th><th>捕獲の許可</th></tr>
+<thead><tr><th scope="col">動物</th><th scope="col">主な被害・サイン</th><th scope="col">捕獲の許可</th></tr></thead>
+<tbody>
 <tr><td>ネズミ（ドブネズミ・クマネズミ・ハツカネズミ）</td><td>天井裏や壁の中の物音、食材・柱のかじり跡、小さな糞。病原菌やダニを媒介する</td><td>不要（鳥獣保護管理法の対象外）</td></tr>
 <tr><td>ハクビシン</td><td>天井裏に棲みつき、糞尿の悪臭・天井のしみ・夜間の騒音。果樹や農作物の食害</td><td>必要（自治体の許可）</td></tr>
 <tr><td>アライグマ</td><td>天井裏への侵入、糞尿被害、家屋の破損。特定外来生物に指定されている</td><td>必要（自治体の許可）</td></tr>
 <tr><td>イタチ</td><td>天井裏を素早く走る音、強い臭いの糞尿、断熱材の荒らし</td><td>必要（自治体の許可）</td></tr>
 <tr><td>コウモリ</td><td>屋根の隙間や戸袋への営巣、糞の蓄積</td><td>必要（自治体の許可）</td></tr>
 <tr><td>鳥（ムクドリ・スズメ等）</td><td>換気口や屋根の隙間への営巣、鳴き声・糞</td><td>必要（巣だけの撤去は許可不要の場合がある）</td></tr>
+</tbody>
 </table>
 </div>
 <p>許可の要否は対処の出発点です。家ネズミ3種は鳥獣保護管理法の対象外で、捕獲に許可は要りません（鳥取県・浜松市などの自治体が公式に案内しています）。一方、ハクビシンなどの野生鳥獣は同法で保護され、許可なく捕獲することは禁止されています。詳しくは<a href="hakubishin.html">ハクビシン駆除</a>と<a href="jibun-de.html">自分でできる対策</a>のページで線引きを整理しています。</p>
