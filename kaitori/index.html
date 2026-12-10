@@ -25,7 +25,8 @@
     body {
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      font-size: 16px;
       line-height: 1.75;
       color: var(--text-main);
       background-color: var(--bg-body);
@@ -104,8 +105,8 @@
     }
 
     h1 {
-      font-size: 1.5rem;
-      line-height: 1.4;
+      font-size: 26px;
+      line-height: 34px;
       margin-top: 0;
       margin-bottom: 20px;
       padding-bottom: 14px;
@@ -113,15 +114,16 @@
       color: #0f172a;
     }
 
-    @media (min-width: 640px) {
+    @media (min-width: 768px) {
       h1 {
-        font-size: 1.85rem;
+        font-size: 34px;
+        line-height: 44px;
       }
     }
 
     h2 {
-      font-size: 1.3rem;
-      line-height: 1.4;
+      font-size: 22px;
+      line-height: 30px;
       margin-top: 40px;
       margin-bottom: 16px;
       padding: 10px 14px;
@@ -132,8 +134,8 @@
     }
 
     h3 {
-      font-size: 1.1rem;
-      line-height: 1.45;
+      font-size: 18px;
+      line-height: 26px;
       margin-top: 28px;
       margin-bottom: 12px;
       padding-bottom: 6px;
@@ -188,12 +190,13 @@
       width: 100%;
       min-width: 600px;
       border-collapse: collapse;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
+      line-height: 1.6;
       background-color: #ffffff;
     }
 
     th, td {
-      padding: 12px 10px;
+      padding: 12px;
       border-bottom: 1px solid var(--border);
       border-right: 1px solid var(--border);
       text-align: left;
@@ -313,7 +316,14 @@
       color: var(--text-muted);
     }
   
-  </style>
+  
+    .breadcrumb { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;}
+    .breadcrumb a { color: var(--text-muted);}
+    main p, main ul, main ol { max-width: 720px;}
+    .branch-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0;}
+    @media (max-width: 640px) { th, td { padding: 8px 10px; }}
+    @media (min-width: 768px) { body { font-size: 17px; line-height: 1.8; } h2 { font-size: 26px; line-height: 35px; margin-top: 48px; } h3 { font-size: 20px; line-height: 28px; } header .container { padding: 0 24px; } }
+</style>
   <link rel="canonical" href="https://kurashinavi.dpdns.org/kaitori/">
   <meta property="og:title" content="車買取のおすすめな選び方｜一括査定・オークション式・下取りの違いを比較｜車買取の選び方ナビ">
   <meta property="og:description" content="車買取の主な方式（一括査定・オークション式・出張査定・店頭持込・下取り）を、査定社数・電話連絡・手間の面から比較。目的別の選び方、相場の調べ方、高く売るコツまで整理した総合ガイドです。">
@@ -344,22 +354,12 @@
   </header>
 
   <main class="container">
+<p class="breadcrumb"><a href="https://kurashinavi.dpdns.org/">くらしナビ</a> ＞ <a href="index.html">車買取の選び方ナビ</a> ＞ 車買取の選び方ガイド</p>
     <h1>車買取の選び方ガイド｜方式の違いと比較のポイント</h1>
     <p class="updated-date" style="font-size:0.85em;color:#64748b;margin:0.5em 0;">最終更新日：2026年12月10日</p>
     <p style="background:#eff6ff;border:1px solid #dbeafe;border-radius:8px;padding:12px;">車買取とは、買取業者に車を売却することです。当サイト「車買取の選び方ナビ」では、一括査定やオークション式など売却方式ごとの仕組みと向き不向き、相場の調べ方、必要書類や手続きの流れを体系的に解説し、自分の条件に合った売り方を比較・検討できます。</p>
 
-    <div class="toc">
-<p class="toc-title">本記事の内容</p>
-<ul>
-<li><a href="#sec-1">結論：迷ったらこの選び方</a></li>
-<li><a href="#sec-2">車買取の方式を比較</a></li>
-<li><a href="#sec-3">目的別に探す</a></li>
-<li><a href="#sec-4">車買取で損をしないための3原則</a></li>
-<li><a href="#sec-policy">当サイトの編集方針と情報の信頼性について</a></li>
-<li><a href="#sec-5">よくある質問</a></li>
-</ul>
-</div>
-<p>車を売りたいと思ったとき、まず悩むのは「どこで、どうやって売ればいいのか」という点ではないでしょうか。車の売却方法には、買取業者への売却やディーラーでの下取り、オークション式のサービスなど、複数の選択肢があります。</p>
+    <p>車を売りたいと思ったとき、まず悩むのは「どこで、どうやって売ればいいのか」という点ではないでしょうか。車の売却方法には、買取業者への売却やディーラーでの下取り、オークション式のサービスなど、複数の選択肢があります。</p>
 <p>どの方法を選ぶかによって、かかる手間や連絡の量、査定額の比較のしやすさが変わります。たとえば、複数の業者を比べたい人と、電話対応を少なくしたい人では、向いている方法が異なります。</p>
 <p>このページでは、車買取の主な方式を整理し、目的に合った選び方を紹介します。売却の流れや書類についても、関連ページへのリンクをまとめました。</p>
 
@@ -389,18 +389,37 @@
 </div>
 </div>
 
+<div class="branch-nav" aria-label="売却方法を選ぶ入口">
+<a href="#sec-2" class="btn-link">方式ごとの連絡・契約の違いを比べる</a>
+<a href="nagare.html#car-sale-contract-check" class="btn-outline">売却に同意する前に確認する契約条件</a>
+<a href="https://www.kokusen.go.jp/" class="btn-outline">国民生活センターの注意喚起</a>
+</div>
+<div class="toc">
+<p class="toc-title">本記事の内容</p>
+<ul>
+<li><a href="#sec-1">結論：迷ったらこの選び方</a></li>
+<li><a href="#sec-2">車買取の方式を比較</a></li>
+<li><a href="#sec-3">目的別に探す</a></li>
+<li><a href="#sec-4">車買取で損をしないための3原則</a></li>
+<li><a href="#sec-policy">当サイトの編集方針と情報の信頼性について</a></li>
+<li><a href="#sec-5">よくある質問</a></li>
+</ul>
+</div>
 <h2 id="sec-2">車買取の方式を比較</h2>
 <p>車買取の主な方式を、査定する社数や連絡の量、手間の面から比較しました。</p>
 
 <div class="table-wrap">
 <table>
+<thead>
 <tr>
-<th>方式</th>
-<th>査定社数</th>
-<th>電話連絡</th>
-<th>手間</th>
-<th>向いている人</th>
+<th scope="col">方式</th>
+<th scope="col">査定社数</th>
+<th scope="col">電話連絡</th>
+<th scope="col">手間</th>
+<th scope="col">向いている人</th>
 </tr>
+</thead>
+<tbody>
 <tr>
 <td>一括査定</td>
 <td>複数社</td>
@@ -436,6 +455,7 @@
 <td>購入手続きとまとめて進められる</td>
 <td>乗り換えと同時に売りたい人</td>
 </tr>
+</tbody>
 </table>
 </div>
 
