@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ネズミ駆除の見積もり準備｜業者に伝える情報と確認項目｜くらしナビ</title>
-<meta name="description" content="ネズミ駆除の見積もりを頼む前に、建物の種類、被害箇所、作業範囲を整理。面積だけで料金を判断せず、捕獲・封鎖・清掃の内訳を確認できます。">
+<title>ネズミ駆除の費用シミュレーター｜概算レンジと見積もり準備｜くらしナビ</title>
+<meta name="description" content="ネズミ駆除の概算費用を、駆除対象面積帯の相場と侵入口封鎖の加算でレンジ表示。出典つきの目安と、見積もり前に伝える情報・確認項目が分かります。">
 <link rel="canonical" href="https://kurashinavi.dpdns.org/gaiju/keisan.html">
 <script type="application/ld+json">
 {
@@ -20,7 +20,7 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "ネズミ駆除の見積もり準備",
+      "name": "ネズミ駆除の費用シミュレーター",
       "item": "https://kurashinavi.dpdns.org/gaiju/keisan.html"
     }
   ]
@@ -90,19 +90,105 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
 <nav class="header-nav" aria-label="メインナビゲーション">
 <a href="index.html">トップページ</a>
 <a href="nezumi-souba.html">ネズミ駆除の費用相場</a>
+<a href="keisan.html">費用シミュレーター</a>
 <a href="nezumi-gyosha.html">業者の選び方</a>
 <a href="ashioto.html">天井裏の足音</a>
 <a href="hakubishin.html">ハクビシン駆除</a>
-<a href="keisan.html">見積もり準備メモ</a>
 <a href="jibun-de.html">自分でできる対策</a>
 </nav>
 </div>
 </header>
 <main class="container">
-<p class="breadcrumb"><a href="index.html">くらしナビ 害獣・害虫駆除ガイド</a> ＞ ネズミ駆除の見積もり準備</p>
+<p class="breadcrumb"><a href="index.html">くらしナビ 害獣・害虫駆除ガイド</a> ＞ ネズミ駆除の費用シミュレーター</p>
 <p class="ad-notice">当サイトはアフィリエイト広告を利用しています。ページ内の表記のあるリンクは広告リンクで、リンク先での申込み等により運営者が報酬を受け取る場合があります。</p>
-<h1>ネズミ駆除の見積もり準備メモ</h1>
-<p>面積だけで駆除費用を計算する表示は停止しました。料金例で使われる「サービス対象面積」と住宅の延床面積は異なり、訪問回数や封鎖箇所も面積に比例するとは限りません。次の情報をまとめて、調査と見積もりを依頼してください。</p>
+<h1>ネズミ駆除の費用シミュレーター</h1>
+<p>駆除対象面積帯の相場（ミツモア公表値）に、侵入口封鎖の加算（ヵ所数×2,200円〜）を足した概算レンジを表示します。単一金額の断定ではなく、見積もりを取る前の目安として使ってください。面積は住宅の延床面積ではなく「駆除エリアの広さ」で選んでください。訪問回数や被害の程度で実際の金額は変わります。</p>
+<section>
+<h2>概算レンジを計算する</h2>
+<form class="calc-form" id="nezumi-calc">
+<label for="house-type">住宅タイプ</label>
+<select id="house-type">
+<option value="kodate">戸建て</option>
+<option value="shugo">集合住宅（マンション・アパート）</option>
+</select>
+<label for="area-band">駆除対象面積帯（駆除エリアの広さ）</label>
+<select id="area-band">
+<option value="0">〜30㎡</option>
+<option value="1">30〜50㎡</option>
+<option value="2" selected>50〜70㎡</option>
+<option value="3">70〜100㎡</option>
+<option value="4">100〜150㎡</option>
+</select>
+<label for="damage">被害状況</label>
+<select id="damage">
+<option value="sound">音のみ（姿・痕跡は未確認）</option>
+<option value="trace" selected>フン・かじり跡あり</option>
+<option value="seen">姿を見た・巣の疑い</option>
+</select>
+<label for="seal">侵入口の封鎖</label>
+<select id="seal">
+<option value="yes" selected>希望する</option>
+<option value="unknown">分からない（5ヵ所で試算）</option>
+<option value="no">希望しない</option>
+</select>
+<label for="seal-count">封鎖ヵ所数（希望する場合、1〜10）</label>
+<input type="number" id="seal-count" min="1" max="10" value="5">
+<button type="button" class="calc-btn" id="calc-btn">概算レンジを表示</button>
+</form>
+<div class="result-box" id="result" aria-live="polite"></div>
+<script>
+(function() {
+var bands = [
+{label: "〜30㎡", low: 25600, high: 25600},
+{label: "30〜50㎡", low: 31200, high: 39000},
+{label: "50〜70㎡", low: 36000, high: 45000},
+{label: "70〜100㎡", low: 41600, high: 52000},
+{label: "100〜150㎡", low: 49600, high: 62000}
+];
+function yen(n) { return n.toLocaleString("ja-JP") + "円";}
+function calc() {
+var house = document.getElementById("house-type").value;
+var band = bands[parseInt(document.getElementById("area-band").value, 10)];
+var damage = document.getElementById("damage").value;
+var seal = document.getElementById("seal").value;
+var count = parseInt(document.getElementById("seal-count").value, 10);
+if (isNaN(count) || count < 1) count = 1;
+if (count > 10) count = 10;
+var sealLow = 0, sealNote = "";
+if (seal === "yes") {
+sealLow = count * 2200;
+sealNote = "封鎖" + count + "ヵ所 × 2,200円〜 = " + yen(sealLow) + "〜（上限は材料・場所で変動するため、見積もりで確認してください）";
+} else if (seal === "unknown") {
+sealLow = 5 * 2200;
+sealNote = "封鎖ヵ所数が不明のため5ヵ所で試算：5ヵ所 × 2,200円〜 = " + yen(sealLow) + "〜（実際のヵ所数は調査で決まります）";
+} else {
+sealNote = "封鎖なしで試算しています。侵入口が残ると再侵入の可能性があるため、封鎖の要否は調査時に確認してください。";
+}
+var totalLow = band.low + sealLow;
+var totalHigh = band.high + sealLow;
+var html = "";
+html += '<p class="result-range">概算レンジ：' + yen(totalLow) + " 〜 " + yen(totalHigh) + (seal === "no"? "": "（封鎖の上限分は別途）") + "</p>";
+html += "<ul>";
+html += "<li>捕獲＋清掃・消毒（" + band.label + "）：" + (band.low === band.high? yen(band.low): yen(band.low) + "〜" + yen(band.high)) + "（ミツモア公表相場、2026年11月26日更新。発生源特定・駆除・死骸回収・フン清掃と消毒・忌避剤散布を含み、侵入口封鎖は別）</li>";
+html += "<li>侵入口封鎖の加算：" + sealNote + "（単価はダスキン加盟店の料金表例、2026年12月11日確認）</li>";
+html += "</ul>";
+html += '<div class="note-box"><span class="note-box-title">参考値との位置関係</span>';
+html += "戸建て平均57,475円（ねずみ110番公式集計、228件、2021年11月〜2023年10月、予防施工含む）。捕獲・封鎖・清掃まで含むフル施工の公式例は戸建て100㎡で165,440円（ダスキン公式、2026年12月11日確認）です。";
+if (house === "shugo") {
+html += "<br>集合住宅では、共用部からの侵入が疑われる場合に管理会社・管理組合への確認が必要です。賃貸の場合は発注前に貸主・管理会社へ相談してください。";
+}
+if (damage === "seen") {
+html += "<br>姿を見た・巣の疑いがある場合は、清掃・消毒の範囲が広がる可能性があります。追加費用の有無は見積もりで確認してください。";
+}
+html += "</div>";
+html += "<p>再発防止・保証の金額は公表情報で確認できていないため計算に入れていません。下のチェックリストで確認してください。</p>";
+document.getElementById("result").innerHTML = html;
+}
+document.getElementById("calc-btn").addEventListener("click", calc);
+calc();
+})();
+</script>
+</section>
 <section>
 <h2>見積もり前に控えること</h2>
 <ul>
@@ -113,26 +199,40 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
 </ul>
 </section>
 <section>
-<h2>見積もりを受け取ったら</h2>
-<p>金額だけでなく、作業箇所、訪問回数、清掃・消毒が含まれるかを確認します。<a href="nezumi-souba.html#gaiju-price-example">公式料金例と作業範囲</a>は内訳を読む参考に、<a href="nezumi-gyosha.html#gaiju-quote-check">見積書チェックリスト</a>は複数社を比べるときに使えます。</p>
+<h2>見積もりを受け取ったら（チェックリスト）</h2>
+<ul>
+<li>調査料・出張料・見積料の有無と、契約しない場合の支払い</li>
+<li>訪問回数と、捕獲物の回収・最終確認が含まれるか</li>
+<li>封鎖する場所・箇所数・材料と、施工できない場所</li>
+<li>清掃・消毒の範囲（死骸回収、フン清掃、消毒がそれぞれ込みか別料金か）</li>
+<li>再訪・保証の期間と対象範囲、除外条件</li>
+<li>税込総額と、増額時に作業前に書面で知らせるか</li>
+</ul>
+<p>金額の内訳の読み方は<a href="nezumi-souba.html#gaiju-price-example">公式料金例と作業範囲</a>、複数社の比較は<a href="nezumi-gyosha.html#gaiju-quote-check">見積書チェックリスト</a>が参考になります。</p>
 </section>
 <section>
 <h2>見積もり・相談の窓口</h2>
 <aside class="pr-block">
-<p class="pr-label">【PR】</p>
+<p class="pr-label"></p>
 <p><a href="https://px.a8.net/svt/ejp?a8mat=4BGSTF+BXVKDM+4X26+TRVYQ" target="_blank" rel="nofollow sponsored noopener">害獣・害虫駆除の相談・見積もりはこちら</a></p>
 <p style="font-size:0.9em;color:#475569;">被害状況を調査し、作業内容と料金を見積もりで提示する駆除サービスの窓口です。調査・出張・見積もりの条件を確認し、作業前に内訳と税込総額を書面で受け取ってください。</p>
 </aside>
 <!-- A8LINK:gaiju-kujyo -->
 </section>
 <section>
+<h2>費用の確認から見積もりまでの進め方</h2>
+<p><a href="nezumi-souba.html">ネズミ駆除の費用相場</a>で作業範囲ごとの目安を確認し、<a href="keisan.html">費用シミュレーター</a>で自宅の場合の概算レンジを出し、<a href="nezumi-gyosha.html#gaiju-quote-check">見積書チェックリスト</a>で複数社の見積もりを比べてから依頼する流れがおすすめです。</p>
+</section>
+<section>
 <h2>出典・公式情報</h2>
-<p>・<a href="https://www.duskin.jp/special/rat/" target="_blank" rel="noopener">ダスキン公式スペシャルサイト「侵入させないダスキンのネズミ駆除」</a>（標準料金の一例、2026年12月3日に確認）<br>
+<p>・<a href="https://meetsmore.com/services/rat-control" target="_blank" rel="noopener">ミツモア「ネズミ駆除の費用・相場」</a>（面積帯別の見積もり相場、2026年11月26日更新を2026年12月11日に確認）<br>
+・<a href="https://www.duskin.jp/special/rat/" target="_blank" rel="noopener">ダスキン公式スペシャルサイト「侵入させないダスキンのネズミ駆除」</a>（標準料金の一例、2026年12月11日に確認）<br>
+・<a href="https://www.sharing-tech.co.jp/nezumi/nezumi-kujo-cost/" target="_blank" rel="noopener">ねずみ110番公式集計</a>（戸建て平均57,475円、228件、2021年11月〜2023年10月）<br>
 ・<a href="https://www.kokusen.go.jp/pdf/n-20240424_1.pdf" target="_blank" rel="noopener">国民生活センター報道発表資料「ネットの価格と全然違う！？害虫・害獣駆除のトラブルにご注意」（2024年4月24日）</a></p>
 </section>
 <section>
 <h2>このページについて・免責事項</h2>
-<p>本ページは、見積もりを依頼する前の準備のための一般的な案内です。実際の料金と条件は、各社の公式サイトと見積もりでご確認ください。最終更新：2026年12月10日（一次情報の確認日：2026年12月10日）</p>
+<p>本シミュレーターは、事業者が公開している相場・料金例を組み合わせた概算レンジの表示です。実際の料金は建物と被害の状況、作業範囲で変わります。申込み前に、必ず公式サイトと見積もりで最新の料金と条件をご確認ください。最終更新：2026年12月11日（一次情報の確認日：2026年12月11日）</p>
 </section>
 </main>
 <footer class="container">
