@@ -27,6 +27,8 @@
 - [屋根裏・天井裏のネズミ駆除](https://kurashinavi.dpdns.org/gaiju/nezumi-yaneura.html): 進め方と費用目安（捕獲のみ22,000円〜、清掃・消毒込み25,600〜62,000円）。
 - [ネズミの侵入口封鎖の費用](https://kurashinavi.dpdns.org/gaiju/nezumi-fusagi.html): 単価目安2,200円〜/ヵ所の根拠と材料別の向き不向き。
 - [ネズミ駆除業者の選び方](https://kurashinavi.dpdns.org/gaiju/nezumi-gyosha.html): 見積書チェックリスト、保証・追加料金の確認、高額請求への対処。
+- [ネズミ駆除の助成金・自治体支援](https://kurashinavi.dpdns.org/gaiju/nezumi-joseikin.html): 個人宅の駆除費に出る助成金はほぼなし。中央区団体向け補助（3分の2・上限100万円）、千代田区巣穴工事助成（4分の3・上限10万円、駆除費対象外）、保健所の無料支援。
+- [ネズミ駆除の超音波・駆除剤](https://kurashinavi.dpdns.org/gaiju/nezumi-chouonpa.html): 超音波は東京都資料で実用効果に否定的意見が多い。殺鼠剤の注意点と市販品の限界。
 - [くらしナビ シロアリ駆除ガイド](https://kurashinavi.dpdns.org/shiroari/): シロアリ駆除の費用と業者の選び方。シロアリ110番とダスキンの公式料金に基づく費用の目安、被害の見分け方、予防の方法。
 - [くらしナビ 雨漏り修理ガイド](https://kurashinavi.dpdns.org/amamori/): 雨漏り修理の費用と業者の選び方。雨漏り修理110番の公式料金と施工事例に基づく費用、原因の切り分け、自分でできる応急処置。
 - [くらしナビ 外壁塗装ガイド](https://kurashinavi.dpdns.org/gaiheki/): 外壁塗装の費用相場。20〜50坪の当サイト試算による目安、見積もりの内訳、契約前に自治体の助成金を確認する手順。
