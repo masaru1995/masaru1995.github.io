@@ -20,6 +20,13 @@
 - [くらしナビ 布団クリーニングガイド](https://kurashinavi.dpdns.org/futon/): 宅配布団クリーニングの料金と選び方。1・2・3枚の通常料金早見表、送料・集荷キット・保管料を含めた費用の見方と申込の流れ。
 - [くらしナビ 給湯器ガイド](https://kurashinavi.dpdns.org/kyutoki/): 給湯器の交換費用と選び方。本体・リモコン・基本工事の内訳と追加工事の確認、修理か交換かの判断、号数の選び方、国の補助金。
 - [くらしナビ 害獣・害虫駆除ガイド](https://kurashinavi.dpdns.org/gaiju/): ネズミ・ハクビシンなど害獣駆除の費用と業者の選び方。公式料金例に基づく費用の目安、天井裏の足音の見分け方、捕獲許可の仕組み、自分でできる対策と業者に頼むライン。
+- [ネズミ駆除の費用相場](https://kurashinavi.dpdns.org/gaiju/nezumi-souba.html): ダスキン公式料金例（戸建て100㎡で165,440円）、ミツモア面積帯相場、ねずみ110番公式集計（戸建て平均57,475円）に基づく費用の内訳と見積もり確認項目。
+- [ネズミ駆除の費用シミュレーター](https://kurashinavi.dpdns.org/gaiju/keisan.html): 面積帯相場＋侵入口封鎖加算（2,200円〜/ヵ所）で概算レンジを表示。
+- [ネズミ駆除業者おすすめの選び方](https://kurashinavi.dpdns.org/gaiju/nezumi-osusume.html): 提携4社の現地調査費・保証・封鎖対応・エリア・受付時間を公式情報で比較し、状況別の選び方を提示（順位付けなし）。
+- [一軒家のネズミ駆除費用相場](https://kurashinavi.dpdns.org/gaiju/nezumi-ikkodate.html): 戸建て平均57,475円と費用帯、捕獲のみと封鎖・清掃込みの違い。
+- [屋根裏・天井裏のネズミ駆除](https://kurashinavi.dpdns.org/gaiju/nezumi-yaneura.html): 進め方と費用目安（捕獲のみ22,000円〜、清掃・消毒込み25,600〜62,000円）。
+- [ネズミの侵入口封鎖の費用](https://kurashinavi.dpdns.org/gaiju/nezumi-fusagi.html): 単価目安2,200円〜/ヵ所の根拠と材料別の向き不向き。
+- [ネズミ駆除業者の選び方](https://kurashinavi.dpdns.org/gaiju/nezumi-gyosha.html): 見積書チェックリスト、保証・追加料金の確認、高額請求への対処。
 - [くらしナビ シロアリ駆除ガイド](https://kurashinavi.dpdns.org/shiroari/): シロアリ駆除の費用と業者の選び方。シロアリ110番とダスキンの公式料金に基づく費用の目安、被害の見分け方、予防の方法。
 - [くらしナビ 雨漏り修理ガイド](https://kurashinavi.dpdns.org/amamori/): 雨漏り修理の費用と業者の選び方。雨漏り修理110番の公式料金と施工事例に基づく費用、原因の切り分け、自分でできる応急処置。
 - [くらしナビ 外壁塗装ガイド](https://kurashinavi.dpdns.org/gaiheki/): 外壁塗装の費用相場。20〜50坪の当サイト試算による目安、見積もりの内訳、契約前に自治体の助成金を確認する手順。
