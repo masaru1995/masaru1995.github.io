@@ -87,6 +87,9 @@ th { background-color: #f1f5f9; font-weight: 700; color: #0f172a;}
 .pr-block { margin: 24px 0; padding: 16px 18px; border: 1px solid #d9e1ec; border-radius: 8px; background: #fbfcfe;}
 .pr-block.pr-label { margin: 0 0 10px; font-size: 0.85em; color: #888;}
 .pr-block p { margin: 0 0 8px;}
+.request-gen { margin-top: 24px; padding: 16px 18px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc;}
+.request-gen textarea { width: 100%; font: inherit; font-size: 0.95rem; line-height: 1.7; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;}
+.request-gen.copied { font-size: 0.85rem; color: var(--accent);}
 footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color: var(--text-muted);}
 </style>
 <script type="application/ld+json">
@@ -97,7 +100,7 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
   "description": "ネズミ駆除の概算費用を、駆除対象面積帯の相場と侵入口封鎖の加算でレンジ表示。出典つきの目安と、見積もり前に伝える情報・確認項目が分かります。",
   "url": "https://kurashinavi.dpdns.org/gaiju/keisan.html",
   "inLanguage": "ja",
-  "dateModified": "2026-12-11",
+  "dateModified": "2026-12-12",
   "isPartOf": {
     "@type": "WebSite",
     "name": "くらしナビ",
@@ -195,6 +198,13 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
 <button type="button" class="calc-btn" id="calc-btn">概算レンジを表示</button>
 </form>
 <div class="result-box" id="result" aria-live="polite"></div>
+<div class="request-gen">
+<h3>見積もり依頼文ジェネレーター</h3>
+<p>上の試算条件から、業者への見積もり依頼文を自動生成します。コピーして、相談フォームやメールに貼り付けて使えます。内容は送信されず、このページ内でのみ生成されます。</p>
+<textarea id="request-text" rows="12" readonly></textarea>
+<p><button type="button" class="calc-btn" id="copy-request-btn">依頼文をコピー</button> <span class="copied" id="copy-request-status" style="display:none">コピーしました。うまくいかない場合は上のテキストを選んでコピーしてください。</span></p>
+<p>依頼先を比べる場合は<a href="nezumi-osusume.html">ネズミ駆除業者おすすめの選び方（提携業者の比較）</a>もあわせてご覧ください。</p>
+</div>
 <script>
 (function() {
 var bands = [
@@ -243,7 +253,35 @@ html += "</div>";
 html += "<p>再発防止・保証の金額は公表情報で確認できていないため計算に入れていません。下のチェックリストで確認してください。</p>";
 html += '<p>試算結果をもとに業者を比べる場合は、<a href="nezumi-osusume.html">ネズミ駆除業者おすすめの選び方（提携業者の比較）</a>をご覧ください。</p>';
 document.getElementById("result").innerHTML = html;
+var houseLabel = house === "shugo"? "集合住宅（マンション・アパート）": "戸建て";
+var damageLabel = {"sound":"音のみ（姿・痕跡は未確認）","trace":"フン・かじり跡あり","seen":"姿を見た・巣の疑い"}[damage];
+var sealLabel = seal === "yes"? ("希望する（想定" + count + "ヵ所）"): (seal === "unknown"? "分からないため調査で確認したい": "希望しない（要否は調査で相談したい）");
+var rangeText = yen(totalLow) + "〜" + yen(totalHigh) + (seal === "no"? "": "（封鎖の上限分は別途）");
+document.getElementById("request-text").value =
+"ネズミ駆除の見積もりをお願いします。\n\n" +
+"■住居・状況\n" +
+"・住居形態：" + houseLabel + "\n" +
+"・駆除エリアの広さの目安：" + band.label + "\n" +
+"・被害状況：" + damageLabel + "\n" +
+"・侵入口の封鎖：" + sealLabel + "\n" +
+"・自分で試算した概算レンジ：" + rangeText + "（相場をもとにした目安で、確定額ではありません）\n\n" +
+"■確認したい項目\n" +
+"1. 調査料・出張料・見積料の有無と、契約しない場合の支払い\n" +
+"2. 侵入口封鎖の費用が見積もりに含まれるか（箇所数・材料・施工できない場所）\n" +
+"3. 追加料金が発生する条件と、増額時に作業前に知らせるか\n" +
+"4. 訪問回数と、捕獲物の回収・清掃・消毒の範囲\n" +
+"5. 再訪・保証の期間と対象範囲、除外条件\n" +
+"6. 税込総額の内訳\n\n" +
+"上記を踏まえた見積もりを、書面でいただけますでしょうか。よろしくお願いいたします。";
 }
+document.getElementById("copy-request-btn").addEventListener("click", function(){
+var ta = document.getElementById("request-text");
+var st = document.getElementById("copy-request-status");
+function done(){ st.style.display = "inline";}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(ta.value).then(done, function(){ ta.focus(); ta.select(); done();});
+} else { ta.focus(); ta.select(); try { document.execCommand("copy");} catch(e){} done();}
+});
 document.getElementById("calc-btn").addEventListener("click", calc);
 calc();
 })();
@@ -288,19 +326,19 @@ calc();
 <h2>見積もり・相談の窓口</h2>
 <aside class="pr-block">
 <p class="pr-label">【PR】</p>
-<p><a href="https://px.a8.net/svt/ejp?a8mat=4BIHVP+ER397U+39GM+6M5TEQ" target="_blank" rel="nofollow sponsored noopener">アズサポート害獣駆除｜無料現地調査・最長10年保証の相談窓口</a><img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIHVP+ER397U+39GM+6M5TEQ" alt=""></p>
+<p><a data-pr-case="azsupport-gaiju" data-pr-page="gaiju/keisan" href="https://px.a8.net/svt/ejp?a8mat=4BIHVP+ER397U+39GM+6M5TEQ" target="_blank" rel="nofollow sponsored noopener">アズサポート害獣駆除｜無料現地調査・最長10年保証の相談窓口</a><img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIHVP+ER397U+39GM+6M5TEQ" alt=""></p>
 <p style="font-size:0.9em;color:#475569;">無料の現地調査で被害状況と侵入経路を確認し、作業内容と料金を見積もりで提示する駆除サービスの窓口です。最長10年保証の条件はリンク先でご確認ください。見積もりの内訳と総額を確認してから依頼してください。</p>
 </aside>
 <!-- A8LINK:gaiju-azsupport -->
 <aside class="pr-block">
 <p class="pr-label">【PR】</p>
-<p><a href="https://px.a8.net/svt/ejp?a8mat=4BIO5J+4Y17HM+4QDW+609HU" target="_blank" rel="nofollow sponsored noopener">ハウスプロテクト｜侵入経路の徹底封鎖・現地調査見積り無料</a><img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIO5J+4Y17HM+4QDW+609HU" alt=""></p>
+<p><a data-pr-case="houseprotect-gaiju" data-pr-page="gaiju/keisan" href="https://px.a8.net/svt/ejp?a8mat=4BIO5J+4Y17HM+4QDW+609HU" target="_blank" rel="nofollow sponsored noopener">ハウスプロテクト｜侵入経路の徹底封鎖・現地調査見積り無料</a><img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIO5J+4Y17HM+4QDW+609HU" alt=""></p>
 <p style="font-size:0.9em;color:#475569;">侵入経路の徹底封鎖を掲げる駆除サービスの窓口です。現地調査と見積もりは無料と案内されています。作業範囲と総額を見積もりで確認してから依頼してください。</p>
 </aside>
 <!-- A8LINK:gaiju-houseprotect -->
 <aside class="pr-block">
 <p class="pr-label">【PR】</p>
-<p><a href="https://px.a8.net/svt/ejp?a8mat=4BIO5I+F6KIY2+39GM+1HL85U" target="_blank" rel="nofollow sponsored noopener">ねずみ110番｜今すぐ相談したい方の窓口</a><img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIO5I+F6KIY2+39GM+1HL85U" alt=""></p>
+<p><a data-pr-case="nezumi110" data-pr-page="gaiju/keisan" href="https://px.a8.net/svt/ejp?a8mat=4BIO5I+F6KIY2+39GM+1HL85U" target="_blank" rel="nofollow sponsored noopener">ねずみ110番｜今すぐ相談したい方の窓口</a><img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIO5I+F6KIY2+39GM+1HL85U" alt=""></p>
 <p style="font-size:0.9em;color:#475569;">ネズミ被害で今すぐ相談したい方向けの窓口です。対応エリアと料金体系はリンク先でご確認ください。</p>
 </aside>
 <!-- A8LINK:gaiju-nezumi110 -->
@@ -335,5 +373,19 @@ calc();
 <p>&copy; くらしナビ 害獣・害虫駆除ガイド（運営：くらしナビ。自治体・公的機関・公式料金表等の一次情報を出典として整理しています）</p>
 <nav class="kurashinavi-network" aria-label="くらしナビの他のガイド" style="margin:1.5em 0;padding:1em;border-top:1px solid #cbd5e1;font-size:0.9em;line-height:1.9;"><strong>くらしナビの他のガイド：</strong> <a href="https://kurashinavi.dpdns.org/hitori/">一人暮らしの初期費用</a> ｜ <a href="https://kurashinavi.dpdns.org/bousai/">防災・備蓄</a> ｜ <a href="https://kurashinavi.dpdns.org/sougi/">葬儀の費用と手続き</a> ｜ <a href="https://kurashinavi.dpdns.org/furusato/">ふるさと納税</a> ｜ <a href="https://kurashinavi.dpdns.org/shaken/">車検の費用</a> ｜ <a href="https://kurashinavi.dpdns.org/mattress/">マットレスの選び方</a> ｜ <a href="https://kurashinavi.dpdns.org/kashitsuki/">加湿器の選び方</a> ｜ <a href="https://kurashinavi.dpdns.org/kakutei/">確定申告ガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/futon/">布団クリーニングガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/kyutoki/">給湯器ガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/uchimado/">内窓リフォームガイド</a></nav>
 </footer>
+
+<script>
+/* PRリンククリック計測（外部送信なし：console＋localStorage集計のみ） */
+(function(){
+var KEY="kurashinavi_pr_clicks";
+document.querySelectorAll("a[data-pr-case]").forEach(function(a){
+a.addEventListener("click",function(){
+var rec={case:a.getAttribute("data-pr-case"),page:a.getAttribute("data-pr-page")||location.pathname,at:new Date().toISOString()};
+try{var arr=JSON.parse(localStorage.getItem(KEY)||"[]");arr.push(rec);if(arr.length>200)arr=arr.slice(-200);localStorage.setItem(KEY,JSON.stringify(arr));}catch(e){}
+if(window.console&&console.info)console.info("[PR click]",rec);
+});
+});
+})();
+</script>
 </body>
 </html>

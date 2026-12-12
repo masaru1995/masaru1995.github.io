@@ -59,6 +59,37 @@
 </div>
 <p class="fhint">※オプション料金の目安は<a href="souba.html#s2">費用相場ページのオプション表</a>に基づきます。ハウスクリーニングは相場ページに金額の目安がないため、合計には含めず注意書きのみ表示します。</p>
 </div>
+<div class="fgroup">
+<span id="carryLabel">④ 搬出条件（金額には反映せず、依頼メモに記載します）</span>
+<label class="lab" for="carryElevator">エレベーター</label>
+<select id="carryElevator">
+<option value="不明">分からない</option>
+<option value="あり">あり</option>
+<option value="なし（階段のみ）">なし（階段のみ）</option>
+<option value="戸建てで不要">戸建てで不要</option>
+</select>
+<label class="lab" for="carryFloor">作業する階数・階段の状況</label>
+<select id="carryFloor">
+<option value="不明">分からない</option>
+<option value="1階">1階</option>
+<option value="2階">2階</option>
+<option value="3階以上">3階以上</option>
+</select>
+<label class="lab" for="carryParking">駐車スペース・車両からの距離</label>
+<select id="carryParking">
+<option value="不明">分からない</option>
+<option value="敷地内・玄関近くに駐車可">敷地内・玄関近くに駐車できる</option>
+<option value="近隣のコインパーキング等を利用">近隣のコインパーキング等を利用する</option>
+<option value="車両を近くに停められない">車両を近くに停められない</option>
+</select>
+<label class="lab" for="carryDistance">現地までの距離・立会い</label>
+<select id="carryDistance">
+<option value="不明">分からない</option>
+<option value="近隣で立会い可能">近隣で、立会いが可能</option>
+<option value="遠方で立会いが難しい">遠方で、立会いが難しい</option>
+</select>
+<p class="fhint">※搬出条件は作業時間や車両手配に影響しますが、金額への換算根拠がないため合計には反映せず、見積もり依頼メモにのみ記載します。</p>
+</div>
 <button type="button" id="calcBtn">費用の目安を表示する</button>
 </form>
 
@@ -67,7 +98,7 @@
 <p class="total" id="totalRange"></p>
 <div class="tablewrap"><table><thead><tr><th scope="col">内訳</th><th scope="col">目安</th><th scope="col">備考</th></tr></thead><tbody id="breakdownBody"></tbody></table></div>
 <p class="note-small" id="resultNotes"></p><p class="note-small">この金額は契約額ではありません。買取額は反映していません。ハウスクリーニングは選択しても合計に含めません。</p>
-<div class="memobox"><h4>見積もり依頼メモ</h4><p>選んだ条件と試算結果をメモとしてコピーできます。見積もりを依頼するときに、そのまま貼り付けて使えます。</p><textarea id="memoText" rows="4" readonly></textarea><button type="button" id="copyMemoBtn">見積もり依頼メモをコピー</button><p class="copied" id="copyStatus" style="display:none">コピーしました。うまくいかない場合は、上のテキストを選んでコピーしてください。</p></div><p><a href="checklist.html#s4">見積書の比較表を使う</a></p><div class="quote-guide">
+<div class="memobox"><h4>見積もり依頼メモ</h4><p>選んだ条件と試算結果をメモとしてコピーできます。見積もりを依頼するときに、そのまま貼り付けて使えます。</p><textarea id="memoText" rows="6" readonly></textarea><button type="button" id="copyMemoBtn">見積もり依頼メモをコピー</button><p class="copied" id="copyStatus" style="display:none">コピーしました。うまくいかない場合は、上のテキストを選んでコピーしてください。</p></div><p><a href="checklist.html#s4">見積書の比較表を使う</a></p><div class="quote-guide">
 <h4>費用の目安が分かったら、実際の見積もりで比較</h4>
 <p>シミュレーターの試算結果は、遺品整理にかかる費用の目安です。実際の料金は、遺品の量や搬出経路などの作業条件、依頼する業者によって異なります。</p>
 <ol>
@@ -77,7 +108,7 @@
 </ol>
 <p>見積もり時には、提示された金額以外に追加料金がかかることはないか、発生する場合はどのような条件なのかを確認しておきましょう。</p>
 <p class="pr">【PR】優良遺品整理業者紹介サービス「遺品整理110番」</p>
-<p><a class="cta" href="https://px.a8.net/svt/ejp?a8mat=4BGPOU+71N3WY+39GM+5MIDPE" target="_blank" rel="nofollow sponsored noopener">無料見積もりを取る</a></p>
+<p><a data-pr-case="ihin110" data-pr-page="ihin/simulator" class="cta" href="https://px.a8.net/svt/ejp?a8mat=4BGPOU+71N3WY+39GM+5MIDPE" target="_blank" rel="nofollow sponsored noopener">無料見積もりを取る</a></p>
 </div>
 </div>
 
@@ -154,7 +185,8 @@ if (document.getElementById("optKuyo").checked) { opts.push("お焚き上げ・�
 if (document.getElementById("optClean").checked) { opts.push("ハウスクリーニング"); }
 if (document.getElementById("optSpecial").checked) { opts.push("特殊清掃"); }
 var totalText = totalEl.textContent.replace(/^合計の目安：/, "");
-document.getElementById("memoText").value = "間取り：" + room.label + "／物量：" + volLabel + "／希望オプション：" + (opts.length ? opts.join("、") : "なし") + "／予算の目安：" + totalText + "／見積書に税込総額・追加費用の条件・回収担当会社を記載してください。";
+var carry = "エレベーター：" + document.getElementById("carryElevator").value + "／階数：" + document.getElementById("carryFloor").value + "／駐車：" + document.getElementById("carryParking").value + "／距離・立会い：" + document.getElementById("carryDistance").value;
+document.getElementById("memoText").value = "間取り：" + room.label + "／物量：" + volLabel + "／希望オプション：" + (opts.length ? opts.join("、") : "なし") + "／搬出条件（" + carry + "）／予算の目安：" + totalText + "／見積書に税込総額・追加費用の条件・回収担当会社を記載してください。";
 var box = document.getElementById("resultBox");
 box.style.display = "block";
 box.scrollIntoView({behavior:"smooth", block:"start"});
@@ -170,6 +202,20 @@ ta.focus(); ta.select();
 try { document.execCommand("copy"); } catch (e) {}
 done();
 }
+});
+})();
+</script>
+
+<script>
+/* PRリンククリック計測（外部送信なし：console＋localStorage集計のみ） */
+(function(){
+var KEY="kurashinavi_pr_clicks";
+document.querySelectorAll("a[data-pr-case]").forEach(function(a){
+a.addEventListener("click",function(){
+var rec={case:a.getAttribute("data-pr-case"),page:a.getAttribute("data-pr-page")||location.pathname,at:new Date().toISOString()};
+try{var arr=JSON.parse(localStorage.getItem(KEY)||"[]");arr.push(rec);if(arr.length>200)arr=arr.slice(-200);localStorage.setItem(KEY,JSON.stringify(arr));}catch(e){}
+if(window.console&&console.info)console.info("[PR click]",rec);
+});
 });
 })();
 </script>
