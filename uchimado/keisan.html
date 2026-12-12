@@ -54,7 +54,7 @@
    "@type": "ListItem",
    "position": 1,
    "name": "くらしナビ 内窓リフォームガイド",
-   "item": "https://kurashinavi.dpdns.org/uchimado/index.html"
+   "item": "https://kurashinavi.dpdns.org/uchimado/"
   },
   {
    "@type": "ListItem",
@@ -189,7 +189,7 @@ th, td { padding: 8px 10px;}
     <h1>内窓の費用シミュレーター｜補助金込みの概算レンジ</h1>
     <p class="ad-notice">当サイトはアフィリエイト広告を利用しています。ページ内の表記のあるリンクは広告リンクで、リンク先での申込み等により運営者が報酬を受け取る場合があります。</p>
     
-<p>内窓リフォームの概算レンジを、メーカー参考価格と国の補助単価から計算します。商品価格はLIXILインプラス（Low-E複層ガラス）のメーカー希望小売価格（税別・取付費別）をサイズ区分ごとに当てはめ、工事費は施工例の目安を加算しています。補助額は先進的窓リノベ2026事業の公式単価（戸建住宅）です。実際の金額は製品仕様・窓枠の状態・施工業者で変わるため、結果は単一金額ではなくレンジで表示します。</p>
+<p>内窓リフォームの概算レンジを、メーカー参考価格と国の補助単価から計算します。商品価格はLIXILインプラス（Low-E複層ガラス）のメーカー希望小売価格（税別・取付費別）をサイズ区分ごとに当てはめ、工事費は施工例の目安を加算しています。補助額は先進的窓リノベ2026事業の公式単価です。低層集合住宅（3階以下）の内窓設置は、公式交付規程で中高層集合住宅と同じ単価区分とされています。実際の金額は製品仕様・窓枠の状態・施工業者で変わるため、結果は単一金額ではなくレンジで表示します。</p>
 <section>
 <h2>概算シミュレーター</h2>
 <form class="sim-form" id="sim">
@@ -210,8 +210,9 @@ th, td { padding: 8px 10px;}
 </select>
 <label for="building">建物の種類</label>
 <select id="building">
-<option value="house" selected>戸建住宅・低層集合住宅</option>
-<option value="mid">中高層集合住宅（4階以上）</option>
+<option value="house" selected>戸建住宅</option>
+<option value="low">低層集合住宅（3階以下の建物）</option>
+<option value="mid">中高層集合住宅（4階以上の建物）</option>
 </select>
 </form>
 <div class="sim-result" id="result" aria-live="polite"></div>
@@ -225,9 +226,9 @@ th, td { padding: 8px 10px;}
 <tr><td>小（0.2〜1.6㎡未満）</td><td>52,000〜92,000円</td><td class="num">22,000円</td><td class="num">36,000円</td></tr>
 <tr><td>中（1.6〜2.8㎡未満）</td><td>82,000〜104,000円</td><td class="num">34,000円</td><td class="num">58,000円</td></tr>
 <tr><td>大（2.8〜4.0㎡未満）</td><td>142,000〜176,000円</td><td class="num">52,000円</td><td class="num">89,000円</td></tr>
-<tr><td>特大（4.0㎡以上）</td><td>176,000円〜（要見積もり）</td><td class="num">76,000円</td><td class="num">140,000円</td></tr>
+<tr><td>特大（4.0㎡以上）</td><td>176,000〜243,000円（代表サイズの参考レンジ。サイズ・仕様により要見積もり）</td><td class="num">76,000円</td><td class="num">140,000円</td></tr>
 </tbody></table></div>
-<p>商品参考価格はLIXILインプラスの公表価格（複層ガラス〜Low-E複層ガラス、2026年10月時点のメーカー希望小売価格）から、代表サイズを各区分に当てはめたレンジです。補助額は先進的窓リノベ2026事業の公式単価（戸建住宅）で、中高層集合住宅は単価が異なります（小24,000/40,000円、中37,000/64,000円、大57,000/98,000円、特大83,000/152,000円）。詳しくは<a href="hojokin.html">補助金2026の記事</a>と<a href="hiyou.html">費用・相場の記事</a>をご覧ください。</p>
+<p>商品参考価格はLIXILインプラスの公表価格（複層ガラス〜Low-E複層ガラス、2026年10月時点のメーカー希望小売価格）から、代表サイズを各区分に当てはめたレンジです。補助額は先進的窓リノベ2026事業の公式単価（戸建住宅）で、低層集合住宅（3階以下）と中高層集合住宅（4階以上）は同じ単価区分です（小24,000/40,000円、中37,000/64,000円、大57,000/98,000円、特大83,000/152,000円）。詳しくは<a href="hojokin.html">補助金2026の記事</a>と<a href="hiyou.html">費用・相場の記事</a>をご覧ください。</p>
 <!-- PR導線プレースホルダー: リショップナビ（A8 s00000013511001、10,000円/新規見積申込）は2026-12-11申請・審査中。承認後にこのaside内へ広告リンク（a8mat＋計測img、rel="nofollow sponsored noopener"）を設置すること。内窓単独工事が成果対象かも承認後に要確認。 -->
 <aside class="pr-block">
 <p class="pr-label"></p>
@@ -237,7 +238,7 @@ th, td { padding: 8px 10px;}
 </section>
 <script>
 var PRICE={S:[52000,92000],M:[82000,104000],L:[142000,176000],G:[176000,243000]};
-var SUB={house:{S:{S:22000,M:34000,L:52000,G:76000},P:{S:36000,M:58000,L:89000,G:140000}},mid:{S:{S:24000,M:37000,L:57000,G:83000},P:{S:40000,M:64000,L:98000,G:152000}}};
+var SUB={house:{S:{S:22000,M:34000,L:52000,G:76000},P:{S:36000,M:58000,L:89000,G:140000}},low:{S:{S:24000,M:37000,L:57000,G:83000},P:{S:40000,M:64000,L:98000,G:152000}},mid:{S:{S:24000,M:37000,L:57000,G:83000},P:{S:40000,M:64000,L:98000,G:152000}}};
 function yen(n){return n.toLocaleString('ja-JP')+'円';}
 function calc(){
  var size=document.getElementById('size').value;
@@ -249,11 +250,11 @@ function calc(){
  var low=Math.round(p[0]*1.1)*count+install;
  var high=Math.round(p[1]*1.1)*count+install;
  var sub=0;
- if(grade!=='none'){sub=Math.min(1000000,SUB[b][grade][size]*count);}
+ var rawSub=0; if(grade!=='none'){rawSub=SUB[b][grade][size]*count; sub=Math.min(1000000,rawSub);}
  var html='<p>工事費込み概算（商品＋工事・税込）：<span class="big">'+yen(low)+'〜'+yen(high)+'</span></p>';
  if(grade==='none'){html+='<p>補助金を使わない前提の概算です。対象仕様にすれば、サイズと性能区分に応じた定額補助が受けられる場合があります。</p>';}
  else if(sub<50000){html+='<p>補助見込額は'+yen(sub)+'で、1申請あたり合計5万円未満のため、このままでは申請対象外です。窓の数を増やすか、性能区分を上げると対象になる場合があります。</p>';}
- else{html+='<p>補助見込額：<strong>'+yen(sub)+'</strong>（上限100万円/戸）<br>実質負担の目安：<span class="big">'+yen(Math.max(0,low-sub))+'〜'+yen(Math.max(0,high-sub))+'</span></p>';}
+ else{html+='<p>補助見込額：<strong>'+yen(sub)+'</strong>'+(rawSub>1000000?'（単価×箇所数は'+yen(rawSub)+'ですが、上限100万円/戸を適用）':'（上限100万円/戸）')+'<br>実質負担の目安：<span class="big">'+yen(Math.max(0,low-sub))+'〜'+yen(Math.max(0,high-sub))+'</span></p>';}
  html+='<p style="font-size:0.9em;">※概算レンジです。実際の金額は現地調査後の見積もりでご確認ください。交付申請は遅くとも2026年12月31日まで（予算上限で早期終了）。</p>';
  document.getElementById('result').innerHTML=html;
 }
@@ -287,7 +288,7 @@ calc();
     </main><section id="sister-links" style="border-top:1px solid #b8c4ba;margin-top:36px;padding-top:18px"><h2 style="font-size:20px">あわせて読みたい（くらしナビの関連ガイド）</h2><ul><li><a href="https://kurashinavi.dpdns.org/gaiheki/">外壁塗装ガイド</a> ― 外壁塗装の費用相場と見積もりの内訳</li><li><a href="https://kurashinavi.dpdns.org/kyutoki/">給湯器ガイド</a> ― 給湯器の交換費用と国の補助金</li><li><a href="https://kurashinavi.dpdns.org/amamori/">雨漏り修理ガイド</a> ― 雨漏り修理の費用相場と業者の選び方</li><li><a href="https://kurashinavi.dpdns.org/kashitsuki/">加湿器の選び方</a> ― 結露と湿度管理の考え方</li><li><a href="https://kurashinavi.dpdns.org/bousai/">防災・備蓄</a> ― 停電時の寒さ対策と備蓄の目安</li></ul></section>
     <footer class="container">
     <p>&copy; くらしナビ 内窓リフォームガイド（運営：くらしナビ。国・メーカーの公式情報・公式価格表等の一次情報を出典として整理しています）</p>
-    <nav class="kurashinavi-network" aria-label="くらしナビの他のガイド" style="margin:1.5em 0;padding:1em;border-top:1px solid #cbd5e1;font-size:0.9em;line-height:1.9;"><strong>くらしナビの他のガイド：</strong> <a href="https://kurashinavi.dpdns.org/hitori/">一人暮らしの初期費用</a> ｜ <a href="https://kurashinavi.dpdns.org/sougi/">葬儀の費用と手続き</a> ｜ <a href="https://kurashinavi.dpdns.org/furusato/">ふるさと納税</a> ｜ <a href="https://kurashinavi.dpdns.org/shaken/">車検の費用</a> ｜ <a href="https://kurashinavi.dpdns.org/bousai/">防災・備蓄</a> ｜ <a href="https://kurashinavi.dpdns.org/kashitsuki/">加湿器の選び方</a> ｜ <a href="https://kurashinavi.dpdns.org/mattress/">マットレスの選び方</a> ｜ <a href="https://kurashinavi.dpdns.org/kaitori/">車買取の選び方ナビ</a> ｜ <a href="https://kurashinavi.dpdns.org/fuyouhin/">不用品回収の選び方ナビ</a> ｜ <a href="https://kurashinavi.dpdns.org/ihin/">遺品整理・生前整理ナビ</a> ｜ <a href="https://kurashinavi.dpdns.org/souzoku/">相続相談ナビ</a> ｜ <a href="https://kurashinavi.dpdns.org/houmon/">訪問ケアの選び方ナビ</a> ｜ <a href="https://kurashinavi.dpdns.org/bouhan/">防犯ガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/kakutei/">確定申告ガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/futon/">布団クリーニングガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/kyutoki/">給湯器ガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/gaiju/">害獣・害虫駆除ガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/shiroari/">シロアリ駆除ガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/amamori/">雨漏り修理ガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/gaiheki/">外壁塗装ガイド</a></nav>
+    <nav class="kurashinavi-network" aria-label="くらしナビの他のガイド" style="margin:1.5em 0;padding:1em;border-top:1px solid #cbd5e1;font-size:0.9em;line-height:1.9;"><strong>くらしナビの他のガイド：</strong> <a href="https://kurashinavi.dpdns.org/hitori/">一人暮らしの初期費用</a> ｜ <a href="https://kurashinavi.dpdns.org/sougi/">葬儀の費用と手続き</a> ｜ <a href="https://kurashinavi.dpdns.org/furusato/">ふるさと納税</a> ｜ <a href="https://kurashinavi.dpdns.org/shaken/">車検の費用</a> ｜ <a href="https://kurashinavi.dpdns.org/bousai/">防災・備蓄</a> ｜ <a href="https://kurashinavi.dpdns.org/kashitsuki/">加湿器の選び方</a> ｜ <a href="https://kurashinavi.dpdns.org/mattress/">マットレスの選び方</a> ｜ <a href="https://kurashinavi.dpdns.org/kaitori/">車買取の選び方ナビ</a> ｜ <a href="https://kurashinavi.dpdns.org/fuyouhin/">不用品回収の選び方ナビ</a> ｜ <a href="https://kurashinavi.dpdns.org/ihin/">遺品整理・生前整理ナビ</a> ｜ <a href="https://kurashinavi.dpdns.org/souzoku/">相続相談ナビ</a> ｜ <a href="https://kurashinavi.dpdns.org/houmon/">訪問ケアの選び方ナビ</a> ｜ <a href="https://kurashinavi.dpdns.org/bouhan/">防犯ガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/kakutei/">確定申告ガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/futon/">布団クリーニングガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/kyutoki/">給湯器ガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/gaiju/">害獣・害虫駆除ガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/shiroari/">シロアリ駆除ガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/amamori/">雨漏り修理ガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/gaiheki/">外壁塗装ガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/uchimado/">内窓リフォームガイド</a></nav>
     </footer>
     </body>
     </html>
