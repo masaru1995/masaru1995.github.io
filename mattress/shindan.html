@@ -220,7 +220,7 @@ table.quick th { background: var(--navy-pale); }
 </style>
 <link rel="canonical" href="https://kurashinavi.dpdns.org/mattress/shindan.html">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"マットレス タイプ診断","applicationCategory":"UtilityApplication","operatingSystem":"Web","dateModified":"2026-11-21","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"マットレスの選び方ナビ","url":"https://kurashinavi.dpdns.org/mattress/"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"マットレス タイプ診断","applicationCategory":"UtilityApplication","operatingSystem":"Web","dateModified":"2026-12-14","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"マットレスの選び方ナビ","url":"https://kurashinavi.dpdns.org/mattress/"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://kurashinavi.dpdns.org/mattress/"},{"@type":"ListItem","position":2,"name":"マットレス タイプ診断","item":"https://kurashinavi.dpdns.org/mattress/shindan.html"}]}
@@ -248,7 +248,7 @@ table.quick th { background: var(--navy-pale); }
 </div>
 
 <h1>マットレス タイプ診断｜4つの質問でわかる素材の目安</h1>
-<p class="updated-date" style="font-size:0.85em;color:#64748b;margin:0.5em 0;">最終更新日：2026年11月21日</p>
+<p class="updated-date" style="font-size:0.85em;color:#64748b;margin:0.5em 0;">最終更新日：2026年12月14日</p>
 
 <div class="lead-box">
 <p>マットレスは素材ごとに「体の支え方」が大きく異なります。この診断では、寝姿勢・体重・気になる悩み・設置環境の4つの質問から、ポケットコイル／高反発ウレタン／低反発ウレタン／ファイバー系のうち、あなたに合いやすいタイプの目安を表示します。</p>
@@ -305,6 +305,7 @@ table.quick th { background: var(--navy-pale); }
 <p id="result-sub"></p>
 <h3>このタイプが挙がった理由</h3>
 <ul id="result-reasons"></ul>
+<p class="cta-result" id="fit-guide" style="padding:14px;border-left:4px solid #7c3aed;background:#f5f3ff"><a id="fit-link" href="./#purchase-checks">注文前の確認ポイントを見る</a></p>
 <h3>次に確認したいページ</h3>
 <ul id="result-links"></ul>
 <p style="font-size:0.9em;color:var(--text-muted);">※この診断は素材選びの目安です。同じタイプでも製品によって硬さ・厚み・価格帯は大きく異なります。最終的には硬さの表記（ニュートン値など）と、お試し期間・返品条件を確認して選んでください。</p>
@@ -349,6 +350,7 @@ table.quick th { background: var(--navy-pale); }
       opt.addEventListener('click', function () {
         block.querySelectorAll('.q-opt').forEach(function (o) { o.classList.remove('selected'); });
         opt.classList.add('selected');
+        document.getElementById('result').style.display = 'none';
         answers[q] = opt.getAttribute('data-v');
         var n = Object.keys(answers).length;
         btn.disabled = n < total;
@@ -422,6 +424,15 @@ table.quick th { background: var(--navy-pale); }
     });
 
     var res = document.getElementById('result');
+    var nextStep = {
+      coil: ['fit-example', 'ポケットコイルの製品例で、床から寝る面までの高さを計算する'],
+      high: ['spec-criteria', '高反発ウレタンの硬さ・密度の表示を読み解く'],
+      low: ['purchase-checks', '低反発の寝心地を試す前に、お試し・返品条件を確認する'],
+      fiber: ['usage-environment', 'ファイバー系を置く前に、床置きとベッドの違いを確認する']
+    }[top];
+    var guide = document.getElementById('fit-link');
+    guide.href = './#' + nextStep[0];
+    guide.textContent = nextStep[1];
     res.style.display = 'block';
     res.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -429,5 +440,5 @@ table.quick th { background: var(--navy-pale); }
   btn.addEventListener('click', diagnose);
 })();
 </script>
-<div class="cta-result" style="border:2px solid #7c3aed;border-radius:12px;padding:16px;margin:16px 0;background:#f5f3ff"><p style="margin:0 0 8px;font-weight:bold">#PR 診断結果のタイプが候補になった方へ</p><p style="margin:0"><a href="https://px.a8.net/svt/ejp?a8mat=4BGMKB+BWOHGA+2DDC+4MQNOH" rel="nofollow sponsored">おすすめマットレスの公式サイトで詳細を確認</a></p></div></body>
+</body>
 </html>
