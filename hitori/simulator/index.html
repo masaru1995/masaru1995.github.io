@@ -20,7 +20,7 @@
   "description": "家賃・地域・引越し時期・家具家電の準備方針から、一人暮らしの初期費用（賃貸契約費＋引越し費用＋家具家電費）の目安総額と内訳をレンジで試算するシミュレーターです。",
   "inLanguage": "ja",
   "datePublished": "2026-11-11",
-  "dateModified": "2026-11-30",
+  "dateModified": "2026-12-14",
   "author": {
     "@type": "Organization",
     "name": "ひとり暮らし初期費用ナビ編集部"
@@ -297,6 +297,7 @@
       <div class="bd-item">
         <div class="row"><span class="name">③ 家具家電・生活雑貨費</span><span class="amt" id="amt-furniture">―</span></div>
         <p class="basis" id="basis-furniture"></p>
+        <div class="cta-result" id="furniture-offer" hidden style="border:2px solid #2563eb;border-radius:12px;padding:16px;margin:16px 0;background:#eff6ff"><p style="margin:0 0 8px;font-weight:bold">#PR ベッドや机を買う前に</p><p style="margin:0 0 8px">上の金額は家電・雑貨も含む合計です。家具に使えるのは、そこから家電・日用品の予算を引いた分。設置場所を測り、送料・組立費込みで比べましょう。</p><p style="margin:0"><a href="../index.html#pr-furniture">家具350の広告を見る（ガイド内）</a></p></div>
       </div>
     </div>
     <div class="advice" id="advice-box"></div>
@@ -700,6 +701,9 @@ const ATTR = {
     $("mv-busy-note").className = "badge-note" + (state.mv.indexOf("busy") === 0 ? " show" : "");
     // 比較カード
     renderCompare(r);
+    $("furniture-offer").hidden = state.mode === "detail"
+      ? !state.det.items.some(id => id === "bedding" || id === "desk")
+      : state.fn === "equipped";
     renderPR();
     // URLクエリ更新
     try{
@@ -752,16 +756,16 @@ const ATTR = {
     const boxes = [];
     if(state.mode === "detail" || state.fn === "minimal" || state.fn === "standard" || state.fn === "rich"){
       let furnSlots = '<a class="pr-slot" href="https://hb.afl.rakuten.co.jp/hgc/11e7c15e.43b4d992.11e7c15f.7b1e602a/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E4%25B8%2580%25E4%25BA%25BA%25E6%259A%25AE%25E3%2582%2589%25E3%2581%2597%2B%25E5%25AE%25B6%25E9%259B%25BB%25E3%2582%25BB%25E3%2583%2583%25E3%2583%2588%2F&amp;link_type=text&amp;ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9" target="_blank" rel="nofollow sponsored noopener">楽天市場で一人暮らし家電セットを探す</a>' +
-        '<a class="pr-slot pr-slot-sub" href="https://px.a8.net/svt/ejp?a8mat=4BGJFU+1CTSVE+20EY+BWVTE" target="_blank" rel="nofollow sponsored noopener">家具350で一人暮らし向け家具を探す</a>';
+        '<a class="pr-slot pr-slot-sub" href="../index.html#pr-furniture">家具350の広告を見る（ガイド内）</a>';
       if(state.region === "tokyo"){
-        furnSlots += '<a class="pr-slot pr-slot-sub" href="https://px.a8.net/svt/ejp?a8mat=4BGJFU+1C8D9M+5MMG+5YRHE" target="_blank" rel="nofollow sponsored noopener">家電レンタル「みんなのHappy」を見る（東京23区対象）</a>';
+        furnSlots += '<a class="pr-slot pr-slot-sub" href="../kaden-rental/index.html#sec-2">家電レンタルと購入の総額を期間別に比べる</a>';
       }
       boxes.push({ head:"新生活向け家電セット・家具の価格比較", text:"設置スペースの採寸と入居日指定配送の条件を見比べて予算を整えられます。", slots:furnSlots });
     }
     boxes.push({
       head:"入居日に間に合わせるインターネット回線・Wi-Fi確認",
       text:"2〜4月の繁忙期は開通工事の予約が混み合うため、物件決定後すぐの提供エリア・工事費条件の確認が有効です。",
-      slots:'<a class="pr-slot" href="https://px.a8.net/svt/ejp?a8mat=4BC7V6+679T4A+50+6M5TEQ" target="_blank" rel="nofollow sponsored noopener">GMO光アクセスの詳細を確認する</a>'
+      slots:'<a class="pr-slot" href="../index.html#pr-internet">光回線の広告を見る（ガイド内）</a>'
     });
     if(state.mv !== "self"){
       boxes.push({
@@ -980,5 +984,5 @@ const ATTR = {
   onScroll();
 })();
 </script>
-<div class="cta-result" style="border:2px solid #2563eb;border-radius:12px;padding:16px;margin:16px 0;background:#eff6ff"><p style="margin:0 0 8px;font-weight:bold">#PR 家具の購入費用を抑えたい方へ</p><p style="margin:0"><a href="https://px.a8.net/svt/ejp?a8mat=4BGJFU+1CTSVE+20EY+BXYE9" rel="nofollow sponsored">家具350で一人暮らし向け家具を探す</a></p></div></body>
+</body>
 </html>
