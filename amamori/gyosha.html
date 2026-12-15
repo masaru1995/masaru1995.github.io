@@ -16,7 +16,7 @@
    "name": "雨漏り修理はどこに頼めばいいですか？",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "選択肢は、雨漏り修理の紹介サービス、屋根工事業者、リフォーム会社、建てた会社（ハウスメーカー・工務店）です。どこに頼めばいいか分からない場合は紹介サービス、原因が屋根だと分かっている場合は屋根工事業者、築年数が浅い・保証期間内ならまず建てた会社に相談するのが目安です。いずれの場合も、2〜3社から見積もりを取って比べてください。"
+    "text": "賃貸は大家または管理会社、分譲マンションは管理会社または管理組合へ。持ち家で保証を確認できるときは施工会社・売主・保証窓口が先です。自分で修理業者を探す場合は、原因調査の範囲と費用を確認し、内訳のある見積書を比べてください。"
    }
   },
   {
@@ -153,6 +153,12 @@ th { background-color: #f1f5f9; font-weight: 700; color: #0f172a;}
 .pr-block p { margin: 0 0 8px;}
 .operator-notice { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-muted);}
 footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color: var(--text-muted);}
+
+/* 相談先チェック：くらしナビの青を行動色に固定し、警告は別の意味色にする。 */
+.rain-route{--rr-ink:#172d42;--rr-action:#145d6e;--rr-surface:#f0f7f8;--rr-warning:#fff3e3;color:var(--rr-ink);margin:1.25rem 0 2rem;padding:clamp(1rem,3vw,1.75rem);border:1px solid #cbdde1;border-radius:16px;background:var(--rr-surface)}
+.rain-route h2,.rain-route h3{margin:0 0 .55rem;line-height:1.4;color:var(--rr-ink);padding:0;border:0}.rain-route h3{font-size:1.14rem}.rain-route p{margin:.55rem 0}.rain-route .rr-alert{padding:.75rem;border-radius:8px;color:#633911;background:var(--rr-warning)}
+.rain-route .rr-controls{display:grid;gap:.55rem;grid-template-columns:repeat(2,minmax(0,1fr));margin:1rem 0}.rain-route button{background:#fff;color:var(--rr-action);font:inherit;font-weight:700;border:1px solid #6693a0;border-radius:9px;min-height:48px;padding:.6rem .75rem;text-align:left;cursor:pointer;overflow-wrap:anywhere}.rain-route button[aria-pressed="true"]{background:var(--rr-action);color:#fff;border-color:var(--rr-action)}.rain-route button:focus-visible,.rain-route a:focus-visible,.rain-route summary:focus-visible{outline:3px solid #9c4d10;outline-offset:3px}.rain-route .rr-result{padding:1rem;background:white;border:1px solid #cbdde1;border-radius:11px}.rain-route .rr-actions a{display:inline-flex;align-items:center;min-height:44px;margin-right:1rem;color:#145263;font-weight:700;text-underline-offset:.2em}.rain-route details{margin-top:.8rem}.rain-route summary{cursor:pointer;font-weight:700}.rain-route [hidden]{display:none!important}
+@media(max-width:480px){.rain-route .rr-controls{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -174,6 +180,15 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
 <p class="breadcrumb"><a href="index.html">くらしナビ 雨漏り修理ガイド</a> ＞ 雨漏り修理の業者の選び方</p>
 <p class="ad-notice">当サイトはアフィリエイト広告を利用しています。ページ内の表記のあるリンクは広告リンクで、リンク先での申込み等により運営者が報酬を受け取る場合があります。</p>
 <h1>雨漏り修理業者の選び方｜調査と見積書の確認事項</h1>
+<section id="amamori-first-contact" class="rain-route" aria-labelledby="rr-title">
+<h2 id="rr-title">雨漏りはどこに頼む？ 最初の相談先を確認</h2>
+<p>賃貸は大家・管理会社、分譲マンションは管理会社・管理組合へ。持ち家なら、保証の窓口があるかで連絡先を選びます。</p>
+<p class="rr-alert"><strong>まず安全を確保：</strong>屋根には上らず、濡れた家電・コンセント・照明や配線には触らないでください。</p>
+<div id="rr-widget" hidden><div class="rr-controls" role="group" aria-label="住まいの種類を選択"><button type="button" aria-pressed="false" data-rain-route="0">賃貸</button><button type="button" aria-pressed="false" data-rain-route="1">分譲マンション</button><button type="button" aria-pressed="false" data-rain-route="2">持ち家・保証を確認したい</button><button type="button" aria-pressed="false" data-rain-route="3">持ち家・調査先を探している</button></div>
+<div class="rr-result"><div aria-live="polite" aria-atomic="true"><h3 id="rr-result-title">住まいの種類を選んでください</h3><p id="rr-result-body">選ぶと最初に連絡する相手と、伝えることが表示されます。</p><p id="rr-result-next"></p></div><div class="rr-actions" id="rr-actions" hidden><a href="#amamori-quote-check">見積書の確認項目</a> <a href="#amamori-repair-contact">修理の相談窓口（広告を含む）</a></div></div></div>
+<details id="rr-all" open><summary>4つの相談先を一覧で読む</summary><dl><dt><strong>賃貸：大家・管理会社へ連絡</strong></dt><dd>雨漏りに気づいたら、契約書などにある連絡先へ。修理を自分で手配する前に、管理側の指示を確認してください。</dd><dt><strong>分譲マンション：管理会社・管理組合へ連絡</strong></dt><dd>専有部か共用部か、上階・外壁・配管など、どこを調べるかは管理側と確認します。原因や費用負担を先に決めつけないでください。</dd><dt><strong>持ち家・保証を確認したい：施工会社・売主・保証窓口へ</strong></dt><dd>保証書や契約書で窓口・対象・期限を確認し、調査を頼む前に連絡します。保険を検討する場合は、契約中の保険会社に必要な資料を確認してください。</dd><dt><strong>持ち家・調査先を探している：原因調査ができる業者を比較</strong></dt><dd>調査方法と報告、見積もり費、修理範囲、足場や処分、追加費用の条件を、同じ条件で書面にしてもらいます。外から見ただけで原因や費用を断定できません。</dd></dl></details>
+<p><a href="https://www.mlit.go.jp/common/001220443.pdf#page=106">賃貸の連絡先：国土交通省の入居案内</a></p>
+</section>
 <p>原因の調査と修理見積もりを分けて頼み、相見積もりを取って比べてから決めてください。比較の要点は、金額よりも「どこまで調べて、どこを直し、どう確認するか」です。このページのチェックリストと依頼文を使えば、複数社に同じ条件で出せます。</p>
 <section>
 <h2>調査を頼む前に確認すること</h2>
@@ -235,7 +250,7 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
 <p>修理の相談先は、<a href="souba.html#amamori-insurance-check">費用のページの保険・瑕疵の確認手順</a>も併せて確認してください。</p>
 </section>
 <section>
-<h2>修理の相談・見積もりの窓口</h2>
+<h2 id="amamori-repair-contact">修理の相談・見積もりの窓口</h2>
 <p>雨漏り修理110番は、全国の加盟店の中から依頼者の地域に合った雨漏り修理業者を紹介するサービスです。相談は24時間365日受け付けています。見積もりを取るときは、担当する加盟店の名前と、見積もりの内訳・保証の内容を確認してください。</p>
 <aside class="pr-block">
 <p class="pr-label">【PR】</p>
@@ -247,7 +262,7 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
 <section>
 <h2>よくある質問</h2>
 <h3>雨漏り修理はどこに頼めばいいですか？</h3>
-<p>選択肢は、雨漏り修理の紹介サービス、屋根工事業者、リフォーム会社、建てた会社（ハウスメーカー・工務店）です。どこに頼めばいいか分からない場合は紹介サービス、原因が屋根だと分かっている場合は屋根工事業者、築年数が浅い・保証期間内ならまず建てた会社に相談するのが目安です。いずれの場合も、2〜3社から見積もりを取って比べてください。</p>
+<p>賃貸は大家または管理会社、分譲マンションは管理会社または管理組合へ。持ち家で保証を確認できるときは施工会社・売主・保証窓口が先です。自分で修理業者を探す場合は、原因調査の範囲と費用を確認し、内訳のある見積書を比べてください。</p>
 <h3>見積もりは複数社から取るべきですか？</h3>
 <p>はい。1社だけの見積もりでは、金額と作業内容が適正かどうか判断できません。2〜3社から見積もりを取り、総額だけでなく作業の範囲・材料・保証の内容を比べてください。</p>
 <h3>雨漏り診断士とは何ですか？</h3>
@@ -280,5 +295,23 @@ footer { text-align: center; padding: 20px 16px 36px; font-size: 0.85rem; color:
 <nav class="kurashinavi-network" aria-label="くらしナビの他のガイド" style="margin:1.5em 0;padding:1em;border-top:1px solid #cbd5e1;font-size:0.9em;line-height:1.9;"><strong>くらしナビの他のガイド：</strong> <a href="https://kurashinavi.dpdns.org/hitori/">一人暮らしの初期費用</a> ｜ <a href="https://kurashinavi.dpdns.org/sougi/">葬儀の費用と手続き</a> ｜ <a href="https://kurashinavi.dpdns.org/furusato/">ふるさと納税</a> ｜ <a href="https://kurashinavi.dpdns.org/shaken/">車検の費用</a> ｜ <a href="https://kurashinavi.dpdns.org/bousai/">防災・備蓄</a> ｜ <a href="https://kurashinavi.dpdns.org/kashitsuki/">加湿器の選び方</a> ｜ <a href="https://kurashinavi.dpdns.org/mattress/">マットレスの選び方</a> ｜ <a href="https://kurashinavi.dpdns.org/kaitori/">車買取の選び方ナビ</a> ｜ <a href="https://kurashinavi.dpdns.org/fuyouhin/">不用品回収の選び方ナビ</a> ｜ <a href="https://kurashinavi.dpdns.org/ihin/">遺品整理・生前整理ナビ</a> ｜ <a href="https://kurashinavi.dpdns.org/souzoku/">相続相談ナビ</a> ｜ <a href="https://kurashinavi.dpdns.org/houmon/">訪問ケアの選び方ナビ</a> ｜ <a href="https://kurashinavi.dpdns.org/bouhan/">防犯ガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/kakutei/">確定申告ガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/futon/">布団クリーニングガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/kyutoki/">給湯器ガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/gaiju/">害獣・害虫駆除ガイド</a> ｜ <a href="https://kurashinavi.dpdns.org/shiroari/">シロアリ駆除ガイド</a></nav>
 </footer>
 
+<script>
+(function(){'use strict';
+const options=[["賃貸","大家・管理会社へ連絡","雨漏りに気づいたら、契約書などにある連絡先へ。修理を自分で手配する前に、管理側の指示を確認してください。","発生した日時・場所・雨との関係を伝えてください。"],["分譲マンション","管理会社・管理組合へ連絡","専有部か共用部か、上階・外壁・配管など、どこを調べるかは管理側と確認します。原因や費用負担を先に決めつけないでください。","共用部でも見つけた場所と時間を伝え、調査の手配先を確認してください。"],["持ち家・保証を確認したい","施工会社・売主・保証窓口へ","保証書や契約書で窓口・対象・期限を確認し、調査を頼む前に連絡します。保険を検討する場合は、契約中の保険会社に必要な資料を確認してください。","確認先が分からない場合は、住宅の引き渡し書類や保証書を見てください。"],["持ち家・調査先を探している","原因調査ができる業者を比較","調査方法と報告、見積もり費、修理範囲、足場や処分、追加費用の条件を、同じ条件で書面にしてもらいます。外から見ただけで原因や費用を断定できません。","先に見積書の確認項目を見て、必要に応じてページ内の既存の相談窓口へ。"]];
+const by=id=>document.getElementById(id);
+const buttons=Array.from(document.querySelectorAll('#rr-widget [data-rain-route]'));
+function choose(i){
+ const x=options[i]; if(!x)return;
+ buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+ by('rr-result-title').textContent=x[1];
+ by('rr-result-body').textContent=x[2];
+ by('rr-result-next').textContent=x[3];
+ by('rr-actions').hidden=i!==3;
+}
+buttons.forEach((b,i)=>b.addEventListener('click',()=>choose(i)));
+by('rr-all').open=false;
+by('rr-widget').hidden=false;
+})();
+</script>
 </body>
 </html>
