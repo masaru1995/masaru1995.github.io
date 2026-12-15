@@ -478,6 +478,24 @@ details[open] p{animation:arrive .32s var(--ease)}
  .scale .num{font-size:2rem}
  .btn{display:none}
 }
+
+/* Consultation shortcuts and optional brief. */
+.consult-hint,.works-caption{color:var(--muted);font-size:.9rem;line-height:1.65}
+.consult-hint{margin-top:12px}
+.consult-hint a{text-decoration:underline;text-underline-offset:3px}
+.works-caption{margin-top:9px;max-width:33rem}
+.consult-steps{display:grid;gap:8px;margin:22px 0;color:#303b54}
+.consult-steps li{display:flex;align-items:center;gap:11px;min-height:36px;font-weight:700}
+.consult-steps span{display:inline-grid;place-items:center;border-radius:9px;background:#e9eeff;color:#1c3dbb;min-width:36px;min-height:29px;font:700 .85rem/1 Inter,JP,sans-serif}
+.optional{padding:2px 7px;margin-left:5px;border-radius:6px;background:#eef1f7;color:#45516a;font-size:.75rem;font-weight:normal}
+.consult-dock{display:none}
+@media(max-width:700px){
+ .hero-actions{flex-wrap:wrap;gap:12px 20px}
+ body.dock-active .bar>.btn:not(:focus){display:none}
+ .consult-dock:not([hidden]){display:block;position:fixed;inset:auto 0 0;z-index:20;padding:9px max(14px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 18px #17285512}
+ .consult-dock .btn{min-height:48px;display:flex;width:min(100%,480px);margin:auto}
+ html{scroll-padding-bottom:76px}
+}
 </style>
 <!-- Webfont subsets licensed under the SIL Open Font License.
 Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
@@ -592,9 +610,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <div class="bar">
   <a class="wordmark" href="#top" aria-label="Webデザイン橋本 トップ"><svg class="brandmark" aria-hidden="true"><use href="#logo"/></svg><span><b>Web</b>デザイン橋本</span></a>
   <nav id="nav" aria-label="ページ内メニュー">
-   <a href="#services">できること</a><a href="#works">制作実績</a><a href="#plans">料金プラン</a><a href="#flow">制作の流れ</a><a href="#faq">よくある質問</a>
+   <a href="#services">できること</a><a href="#works">制作サンプル</a><a href="#plans">料金プラン</a><a href="#flow">制作の流れ</a><a href="#faq">よくある質問</a>
   </nav>
-  <a class="btn dark sm" data-consult="direct" href="https://coconala.com/users/4101485" target="_blank" rel="noopener noreferrer" title="ココナラの公開プロフィールを別タブで開く"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>制作を相談する</a>
+  <a class="btn dark sm" href="#contact" data-contact><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>制作を相談する</a>
   <button type="button" id="toggle" aria-label="メニューを開く" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
  </div>
 </header>
@@ -606,9 +624,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <h1 id="headline"><span>見積もりを、</span><span><b class="latin">Web</b>で自動化。</span></h1>
     <p class="lead"><span>外壁塗装・不用品回収・清掃の料金表を、</span><span>スマホで試せる料金シミュレーターに。</span><span>LP制作やSEO記事の執筆も承ります。</span></p>
     <div class="hero-actions">
-     <a class="btn" href="#works"><svg class="icon" style="width:23px;height:23px" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-width="1.65"/><path fill="currentColor" stroke="none" d="M10 7.95a.45.45 0 0 1 .68-.38l6.03 4.04a.45.45 0 0 1 0 .78l-6.03 4.04a.45.45 0 0 1-.68-.38Z"/></svg>デモを試す</a>
-     <a class="under" href="#plans">料金プランを見る</a>
+     <a class="btn" id="hero-consult" href="#contact" data-contact><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>制作を相談する</a>
+     <a class="under" href="#works">操作デモを見る</a>
     </div>
+    <p class="consult-hint">料金表だけでも相談できます。<a href="#plans">料金の目安を見る</a></p>
    </div>
    <div class="stage">
     <div class="machine" role="group" aria-label="操作できる電卓。数字を押して計算できます">
@@ -655,7 +674,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <section id="works" class="section" aria-labelledby="works-title">
   <div class="wrap">
    <div class="heading" data-appear>
-    <div><p class="eyebrow" lang="en">Selected Works</p><h2 id="works-title">制作実績</h2></div>
+    <div><p class="eyebrow" lang="en">Selected Works</p><h2 id="works-title">制作サンプル</h2><p class="works-caption">掲載しているのは、自主制作と自社サイトの公開例です。入力から結果表示まで、操作して確かめられます。</p></div>
     <div class="work-tabs" role="tablist" aria-label="試算デモを選択">
      <button role="tab" id="paint-tab" aria-controls="paint" aria-selected="true">外壁塗装</button>
      <button role="tab" id="moving-tab" aria-controls="moving" aria-selected="false" tabindex="-1">不用品回収</button>
@@ -682,7 +701,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      <label class="switch" for="roof">屋根も一緒に塗装する<input type="checkbox" id="roof" role="switch"></label>
      <div class="price-result"><span>費用の目安</span><output id="paint-sum" aria-live="polite" aria-atomic="true"><span class="num">87<span class="symbol">〜</span>118</span>万円</output></div>
      <p class="demo-note">公開版の計算式を使った簡易デモです。足場・洗浄・養生を含み、下地補修などは別途。正式な見積額は現地調査で決まります。</p>
-     <a class="btn sample-consult" data-consult="direct" href="https://coconala.com/users/4101485" target="_blank" rel="noopener noreferrer" title="ココナラの公開プロフィールを別タブで開く" data-demo="外壁塗装">このデモをもとに制作を相談する</a>
+     <a class="btn sample-consult" href="#contact" data-contact data-topic="paint">このデモに近い制作を相談する</a>
     </div>
    </article>
    <article class="demo" id="moving" role="tabpanel" aria-labelledby="moving-tab" hidden>
@@ -704,7 +723,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      <div class="price-result"><span>合計の目安</span><output id="items-sum" aria-live="polite" aria-atomic="true"><span class="num">18,000</span>円</output></div>
      <p class="demo-note" id="detail">基本料 3,000円 ＋ 品目 15,000円 ＋ 加算 0円</p>
      <p class="demo-note">公開版の一部を使ったデモです。実際の回収料金は現場条件によって変わります。</p>
-     <a class="btn sample-consult" data-consult="direct" href="https://coconala.com/users/4101485" target="_blank" rel="noopener noreferrer" title="ココナラの公開プロフィールを別タブで開く" data-demo="不用品回収">このデモをもとに制作を相談する</a>
+     <a class="btn sample-consult" href="#contact" data-contact data-topic="moving">このデモに近い制作を相談する</a>
     </div>
    </article>
    <div class="subworks" data-appear>
@@ -732,21 +751,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      <p class="amount"><span class="num">15,000</span>円</p>
      <p class="explain">単価と数量から、シンプルに合計を出したい方へ。</p>
      <ul><li>単価と数量による料金計算</li><li>合計金額の自動表示</li><li>スマホ対応のHTML納品</li></ul>
-     <a class="btn outline" data-consult="direct" href="https://coconala.com/users/4101485" target="_blank" rel="noopener noreferrer" title="ココナラの公開プロフィールを別タブで開く" data-plan="light" aria-label="ライトプランで相談する">このプランで相談する</a>
+     <a class="btn outline" href="#contact" data-contact data-topic="light" aria-label="ライトプランで相談する">このプランで相談する</a>
     </article>
     <article class="plan main">
      <div class="lineup"><h3>スタンダード</h3><span class="micro" lang="en">Standard</span></div>
      <p class="amount"><span class="num">30,000</span>円</p>
      <p class="explain">面積や作業条件、オプションで金額が変わる事業者さまへ。</p>
      <ul><li>条件別の単価や追加料金の計算</li><li>概算と内訳の表示</li><li>既存の問い合わせ先への案内</li><li>スマホ対応のHTML納品</li></ul>
-     <a class="btn light" data-consult="direct" href="https://coconala.com/users/4101485" target="_blank" rel="noopener noreferrer" title="ココナラの公開プロフィールを別タブで開く" data-plan="standard" aria-label="スタンダードプランで相談する">このプランで相談する</a>
+     <a class="btn light" href="#contact" data-contact data-topic="standard" aria-label="スタンダードプランで相談する">このプランで相談する</a>
     </article>
     <article class="plan">
      <div class="lineup"><h3>プレミアム</h3><span class="micro" lang="en">Premium</span></div>
      <p class="amount"><span class="num">80,000</span>円</p>
      <p class="explain">サービス紹介から試算、問い合わせまでをLPにまとめたい方へ。</p>
      <ul><li>スタンダードの計算機能</li><li>LPの構成・原稿・デザイン</li><li>料金表とよくある質問の掲載</li><li>スマホ対応のLP一式を納品</li></ul>
-     <a class="btn outline" data-consult="direct" href="https://coconala.com/users/4101485" target="_blank" rel="noopener noreferrer" title="ココナラの公開プロフィールを別タブで開く" data-plan="premium" aria-label="プレミアムプランで相談する">このプランで相談する</a>
+     <a class="btn outline" href="#contact" data-contact data-topic="premium" aria-label="プレミアムプランで相談する">このプランで相談する</a>
     </article>
    </div>
    <p class="meta">表示は制作料金の目安です。計算条件や設置環境を確認し、着手前に金額と対応範囲をお伝えします。LP・SEO記事のみのご依頼もご相談ください。 <a href="#contact" style="color:var(--deep);text-decoration:underline;text-underline-offset:3px">相談文の下書きを作る</a></p>
@@ -775,8 +794,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div class="wrap contact-grid">
    <div data-appear>
     <p class="eyebrow" lang="en">Contact</p>
-    <h2 id="contact-title">いつもの料金表から、<br>相談を始めませんか。</h2>
-    <p class="info">「この条件ならいくら？」とよく聞かれる場面を教えてください。Webで自動計算できる範囲と、現地で確認すべき項目を一緒に整理します。</p>
+    <h2 id="contact-title" tabindex="-1">制作について相談する</h2>
+    <p class="info">プランや計算式が決まっていなくても大丈夫です。お手元の料金表や「この条件だといくら？」とよく聞かれる例があれば、相談の出発点にできます。</p>
+    <ol class="consult-steps" aria-label="相談の流れ">
+     <li><span aria-hidden="true">01</span>相談内容を選ぶ</li>
+     <li><span aria-hidden="true">02</span>必要なら下書きを整える</li>
+     <li><span aria-hidden="true">03</span>ココナラで相談する</li>
+    </ol>
     <p class="author"><svg class="brandmark" aria-hidden="true"><use href="#logo"/></svg>Webデザイン橋本｜LP・記事制作</p>
    </div>
    <div class="brief">
@@ -792,7 +816,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      <option value="seo">SEO記事制作のみ</option>
      <option value="agency">制作会社からの部分外注</option>
     </select>
-    <label for="message">相談文の下書き</label>
+    <label for="message">相談文の下書き <span class="optional">任意</span></label>
     <textarea id="message" spellcheck="false" maxlength="2500" aria-describedby="howto">橋本さん、ポートフォリオを拝見しました。
 自社の料金表をWebで自動計算できるか相談したいです。
 業種・サービス名：
@@ -803,11 +827,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      <a class="btn" data-consult="direct" href="https://coconala.com/users/4101485" target="_blank" rel="noopener noreferrer" id="to-coco"><span id="coco-action">ココナラで相談する</span><svg class="icon" aria-hidden="true"><use href="#outside"/></svg></a>
     </div>
     <p id="copy-note" class="meta" role="status" hidden></p>
-    <p class="meta" id="howto">相談文をコピーして、ココナラのメッセージまたは見積り相談に貼り付けてください。このページから自動送信はされません。</p>
+    <p class="meta" id="howto">下書きは任意です。使う場合はコピーし、ココナラの「無料で見積り相談」またはメッセージに貼り付けてください。このページから自動送信されることはありません。</p>
    </div>
   </div>
  </section>
 </main>
+<div class="consult-dock" id="consult-dock" hidden>
+ <a class="btn" href="#contact" data-contact><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>制作を相談する</a>
+</div>
 <footer class="wrap footbar">
  <a class="wordmark" href="#top" aria-label="Webデザイン橋本 トップ"><svg class="brandmark" aria-hidden="true"><use href="#logo"/></svg><span><b>Web</b>デザイン橋本</span></a>
  <small lang="en">© Hashimoto Web Design</small>
@@ -960,12 +987,28 @@ function choose(t){
 }
 kind.onchange=()=>choose(kind.value);
 message.oninput=()=>{note.hidden=true};
-$$('[data-demo],[data-plan]').forEach(a=>a.addEventListener('click',()=>choose(a.dataset.plan||a.closest('.demo').id)));
+ $$('[data-contact]').forEach(link=>link.addEventListener('click',event=>{
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
+  if(link.dataset.topic&&Object.prototype.hasOwnProperty.call(templates,link.dataset.topic)) choose(link.dataset.topic);
+  requestAnimationFrame(()=>$('#contact-title').focus({preventScroll:true}));
+ }));
+ const dock=$('#consult-dock'), hero=$('#hero-consult'), contact=$('#contact');
+ const narrow=matchMedia('(max-width:700px)');
+ let dockFrame=0;
+ function dockState(){
+  dockFrame=0;
+  const inFlow=hero.getBoundingClientRect().bottom<0&&contact.getBoundingClientRect().top>innerHeight-75;
+  dock.hidden=!narrow.matches||!inFlow;
+  document.body.classList.toggle('dock-active',!dock.hidden);
+ }
+ function scheduleDock(){if(!dockFrame)dockFrame=requestAnimationFrame(dockState)}
+ addEventListener('scroll',scheduleDock,{passive:true});
+ addEventListener('resize',scheduleDock);
+ dockState();
 const contactURL=$('meta[name="coconala-url"]').content.trim();
 if(/^https:\/\/coconala\.com\/(users|services)\/\d+\/?$/.test(contactURL)){
  $$('[data-consult]').forEach(link=>{link.href=contactURL});
  $('#coco-action').textContent='ココナラで相談する';
- $('#howto').textContent='相談文をコピーして、ココナラのメッセージまたは見積り相談に貼り付けてください。このページから自動送信はされません。';
 }
 $('#copy-button').onclick=async()=>{
  let done=false;
