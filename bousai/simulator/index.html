@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>防災備蓄シミュレーター｜水・食料・携帯トイレの必要量と不足分を計算</title>
-<meta name="description" content="1〜6人の3日分・7日分の水（L・2Lボトル換算）、食料（食）、携帯トイレ（回分）の目安を計算。自宅の在庫を入力すると不足分がわかります。全12通りの印刷用早見表付き。">
+<title>備蓄量カリキュレーター｜世帯人数（1〜6人）×日数（3日／7日）で必要量を試算</title>
+<meta name="description" content="世帯人数（1〜6人）と備蓄日数（最低3日分／推奨7日分）を選ぶだけで、水（リットル数・2Lペットボトル換算本数）・食料・携帯トイレ目安を即時算出する備蓄量カリキュレーターです。">
 <link rel="canonical" href="https://kurashinavi.dpdns.org/bousai/simulator/">
-<meta property="og:title" content="防災備蓄シミュレーター｜水・食料・携帯トイレの必要量と不足分を計算">
-<meta property="og:description" content="1〜6人の3日分・7日分の水（L・2Lボトル換算）、食料（食）、携帯トイレ（回分）の目安を計算。自宅の在庫を入力すると不足分がわかります。全12通りの印刷用早見表付き。">
+<meta property="og:title" content="備蓄量カリキュレーター｜世帯人数（1〜6人）×日数（3日／7日）で必要量を試算">
+<meta property="og:description" content="世帯人数（1〜6人）と備蓄日数（最低3日分／推奨7日分）を選ぶだけで、水（リットル数・2Lペットボトル換算本数）・食料・携帯トイレ目安を即時算出する備蓄量カリキュレーターです。">
 <meta property="og:url" content="https://kurashinavi.dpdns.org/bousai/simulator/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="くらしの防災備蓄ナビ">
@@ -16,11 +16,11 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "防災備蓄シミュレーター｜必要量と買い足す量を計算",
-  "description": "1〜6人の3日分・7日分の水（L・2Lボトル換算）、食料（食）、携帯トイレ（回分）の目安を計算。自宅の在庫を入力すると不足分がわかります。全12通りの印刷用早見表付き。",
+  "headline": "備蓄量カリキュレーター（人数×日数別シミュレーション）",
+  "description": "世帯人数（1〜6人）と備蓄日数（最低3日分／推奨7日分）を選ぶだけで、水（リットル数・2Lペットボトル換算本数）・食料・携帯トイレ目安を即時算出する備蓄量カリキュレーターです。",
   "inLanguage": "ja",
   "datePublished": "2026-11-12",
-  "dateModified": "2026-12-14",
+  "dateModified": "2026-11-16",
   "author": {
     "@type": "Organization",
     "name": "くらしの防災備蓄ナビ編集部"
@@ -98,15 +98,12 @@
   ]
 }
 </script>
-<style>
-#stock-gap{margin:1.2rem 0;padding:1rem;background:#f0f8f7;color:#183f40;border-radius:12px;border:1px solid #b9d9d7}
-#stock-gap .stock-fields{display:flex;gap:12px;flex-wrap:wrap}
-#stock-gap label{flex:1 1 9rem;font-size:15px}
-#stock-gap input{display:block;box-sizing:border-box;width:100%;min-height:44px;font-size:16px;padding:8px;border:1px solid #657779;border-radius:6px;background:white;color:#123}
-#stock-gap output{display:block;margin:12px 0;font-weight:700}
-#stock-gap a{color:#075763;text-decoration:underline}
-@media print{#stock-gap{display:none}}
-</style>
+<meta property="og:image" content="https://kurashinavi.dpdns.org/hitori/assets/img/hero.webp">
+<meta property="og:image:width" content="2048">
+<meta property="og:image:height" content="1152">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:alt" content="くらしナビ">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar" id="reading-progress-bar"></div></div>
@@ -158,7 +155,7 @@
   <section class="sim-hero-panel" aria-label="備蓄量カリキュレーター概要">
     <header class="top">
       <p class="pr-notice-top">※本ページにはプロモーション（#PR）が含まれます。広告リンクを含む場合があります。</p>
-      <h1>防災備蓄シミュレーター｜必要量と買い足す量を計算</h1>
+      <h1>備蓄量カリキュレーター（人数×日数別シミュレーション）</h1>
       <p class="lead">世帯人数（1〜6人）と目標備蓄日数（最低限の目安：3日分／できれば1週間分：7日分）を選択するだけで、基本3品目（水・食料・携帯トイレ）の必要量と2Lペットボトル換算本数を即座に算出します。</p>
     </header>
     <div class="sim-hero-banner">
@@ -268,19 +265,6 @@
       </div>
 
     </div>
-
-    <section id="stock-gap" hidden>
-      <h3>家にある分を引くと、あとどれだけ必要？</h3>
-      <p>使える在庫を入力してください。空欄は在庫ゼロとして計算します。例：2人で3日分の水は18L。家に6Lあれば、あと12L（2Lボトル6本）です。</p>
-      <div class="stock-fields">
-        <label>水（L）<input type="number" min="0" step="0.1" inputmode="decimal" placeholder="例：6"></label>
-        <label>食料（食）<input type="number" min="0" step="1" inputmode="numeric" placeholder="例：9"></label>
-        <label>携帯トイレ（回分）<input type="number" min="0" step="1" inputmode="numeric" placeholder="例：10"></label>
-      </div>
-      <output id="gap-result" aria-live="polite"></output>
-      <p id="gap-options">不足が一部なら単品で。まとめて揃える場合は、セットの点数よりも各品目の入り数を比べましょう。<a href="#stock-offers">防災セットなどの内容を確認する（広告・PR）</a></p>
-      <a href="../checklist/index.html">ほかの備蓄品もチェックリストで確認する</a>
-    </section>
 
     <!-- 同一人数での3日分・7日分比較カード -->
     <div class="compare-grid" aria-label="3日分と7日分の段階比較">
@@ -439,10 +423,10 @@
       <h2 id="sec-next-guide">試算した数量を無理なく揃えるためのステップと関連ガイド</h2>
       <p>試算結果のすべてを一度に購入しようとすると保管場所の確保が負担になりやすいため、まずは<strong>「3日分（最低限の目安）」</strong>を自宅の低い収納やトイレ棚に収め、そのあと普段の食品や飲料水を少し多めに買い置きする<strong>ローリングストック</strong>で<strong>「7日分（1週間分）」</strong>へ広げていく方法が管理しやすくなります。</p>
 
-      <aside id="stock-offers" style="scroll-margin-top:6rem" class="pr-box" aria-label="プロモーション案内">
+      <aside class="pr-box" aria-label="プロモーション案内">
         <div class="pr-box-head"><span class="pr-badge">【#PR】</span>防災・備蓄の基本アイテム仕様比較のご案内</div><div class="pr-media" data-media="bousai39" style="text-align:center;margin:12px 0;"><a href="https://px.a8.net/svt/ejp?a8mat=4BEMLS+APT8CQ+328C+1HLVB5" target="_blank" rel="nofollow sponsored noopener"><img border="0" width="300" height="250" alt="" src="https://www21.a8.net/svt/bgt?aid=261022960648&wid=016&eno=01&mid=s00000014286009004000&mc=1" style="max-width:100%;height:auto;"></a><img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BEMLS+APT8CQ+328C+1HLVB5" alt=""></div>
         <ul>
-          <li>保存水・長期保存食・携帯トイレを段階的に揃える際は、試算した不足分と収納場所の寸法を照らし合わせ、入り数や保存期間表示を見比べて選ぶと無理なく管理できます。</li>
+          <li>保存水・長期保存食・携帯トイレ・カセットボンベなどを段階的に揃える際は、試算した必要数と収納場所の寸法を照らし合わせ、入り数や保存期間表示を見比べて選ぶと無理なく管理できます。</li>
           <li>一式セットの構成・明細を確認したい場合や、不足品目を個別に選びたい場合は以下から仕様を見比べられます。<div class="pr-slot-group"><a class="pr-slot" href="https://room.rakuten.co.jp/osusumedougadayo" target="_blank" rel="nofollow sponsored noopener">楽天ROOM「防災・備蓄の基本グッズ」を見る</a> <a class="pr-slot pr-slot-sub" href="https://px.a8.net/svt/ejp?a8mat=4BEMLS+APT8CQ+328C+1HOFWI" target="_blank" rel="nofollow sponsored noopener">防災グッズ39点セットの構成・仕様を確認する</a></div></li>
         </ul>
       </aside>
@@ -670,25 +654,6 @@ window.calculateStockpile = calculateStockpile;
   var cmp7dTitle = document.getElementById("cmp-7d-title");
   var cmp7dBody = document.getElementById("cmp-7d-body");
 
-  var gap = document.getElementById("stock-gap");
-  var fields = Array.from(gap.querySelectorAll("input"));
-  var gapResult = document.getElementById("gap-result");
-  var gapOptions = document.getElementById("gap-options");
-  var target;
-  function updateGap() {
-    if (fields.some(function(field) { return !field.validity.valid; })) {
-      gapResult.textContent = "0以上の数値を入力してください。水は0.1L単位、食料と携帯トイレは整数です。";
-      gapOptions.hidden = true;
-      return;
-    }
-    var liters = Math.max(0, Math.round((target.waterLiters - Number(fields[0].value)) * 10) / 10);
-    var meals = Math.max(0, target.foodMeals - Number(fields[1].value));
-    var uses = Math.max(0, target.toiletCount - Number(fields[2].value));
-    gapOptions.hidden = !(liters || meals || uses);
-    gapResult.textContent = gapOptions.hidden ? "この3品目は試算の目安を満たしています。期限や保管状態も確認しましょう。" :
-      "買い足しの目安：水 " + liters + "L（2Lなら" + Math.ceil(liters / 2) + "本）／食料 " + meals + "食／携帯トイレ " + uses + "回分";
-  }
-  fields.forEach(function(field) { field.addEventListener("input", updateGap); });
   function sanitizeAndRender(rawPeople, rawDays) {
     var p = Number(rawPeople);
     var d = Number(rawDays);
@@ -711,9 +676,6 @@ window.calculateStockpile = calculateStockpile;
     }
 
     var res = calculateStockpile(p, d);
-    target = res;
-    updateGap();
-    gap.hidden = false;
     var res3 = calculateStockpile(p, 3);
     var res7 = calculateStockpile(p, 7);
 
